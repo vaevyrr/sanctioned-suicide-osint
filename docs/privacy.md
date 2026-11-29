@@ -50,6 +50,16 @@ Links to Discord, GitHub and other external services take visitors away from thi
 
 GitHub and Cloudflare may process technical information such as IP addresses, request details and security logs as part of hosting, service delivery and abuse prevention. The publication does not have direct access to or control over all infrastructure-level processing.
 
+## Website feedback
+
+If you use the feedback form, it is designed to collect the category of feedback, the message you provide and an optional email address if you request a reply. Feedback is intended to be stored privately and reviewed to improve the website. An optional reply email is not used for newsletter marketing and is not automatically added to any mailing list. Do not include sensitive personal information or information about other people. The feedback feature will remain unavailable until its secure submission service is configured.
+
+## Newsletter
+
+Newsletter sign-up is optional and separate from applications and feedback. If you subscribe, the service will process your email address and your consent status to send occasional publication updates. Sign-up is intended to use double opt-in: no newsletter messages should be sent until you confirm the request using the confirmation email. Each newsletter email must include an unsubscribe link, and you can opt out at any time. A minimal suppression record may be retained to prevent an unsubscribed address from being accidentally added again. The newsletter will remain unavailable until the secure subscription service, confirmation email and unsubscribe process are configured and tested.
+
+The final service provider, retention period and operational details will be added to this notice before either feature is enabled. Do not submit an email address until the newsletter form is active and the privacy information is complete.
+
 ## Changes
 
 This notice may be updated if the website, application system, hosting or third-party services change. Material changes will be reflected in the publication's change log.
