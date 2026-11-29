@@ -15,7 +15,7 @@ For a proposed factual correction or right-of-reply request, please use the proc
   **Please keep your submission safe:** Do not include passwords, private messages, identity documents, home addresses, telephone numbers, financial details, information identifying private individuals, or sensitive personal information. Do not submit details about suicide or self-harm methods, graphic material, threats or allegations that cannot be substantiated.
 </div>
 
-<form class="public-form" data-feedback-form data-api-base="https://REPLACE_WITH_WORKER_SUBDOMAIN.workers.dev">
+<form class="public-form" data-feedback-form data-api-base="https://YOUR_PROJECT_REF.supabase.co" data-api-key="YOUR_SUPABASE_PUBLISHABLE_KEY">
   <div class="form-field">
     <label for="feedback-category">What is your feedback about? <span aria-hidden="true">*</span></label>
     <select id="feedback-category" name="category" required>
