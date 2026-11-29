@@ -53,6 +53,18 @@ export default {
       if (!discord || !intro || !roles.length || !availability || examples === null || body.standards_agreed !== true) {
         return response({ error: "Please complete the required fields and agree to the contributor standards." }, 400, cors);
       }
+      // Limit repeat submissions without storing raw IP addresses.
+      const sourceIp = request.headers.get("CF-Connecting-IP") || "";
+      if (sourceIp) {
+        const salt = env.RATE_LIMIT_SALT || env.ADMIN_TOKEN || "elarumi-application-rate-limit";
+        const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + sourceIp));
+        const ipHash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
+        const day = new Date().toISOString().slice(0, 10);
+        await env.DB.prepare("DELETE FROM submission_limits WHERE day < date(?, '-14 days')").bind(day).run();
+        const limited = await env.DB.prepare(`INSERT INTO submission_limits (ip_hash, day, count) VALUES (?, ?, 1)
+          ON CONFLICT(ip_hash, day) DO UPDATE SET count = count + 1 RETURNING count`).bind(ipHash, day).first();
+        if (limited && limited.count > 5) return response({ error: "Submission limit reached. Please try again tomorrow." }, 429, cors);
+      }
       const now = new Date().toISOString();
       const reference = makeReference();
       const id = crypto.randomUUID();
