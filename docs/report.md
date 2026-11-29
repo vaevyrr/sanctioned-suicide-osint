@@ -299,9 +299,20 @@ Safety Act 2023, stated that the restriction was not the result of a
 government request or enforcement action, and referred to the platform
 being US-based and to First Amendment protections.
 
-Wording observed on `sanctioned-suicide.net` matched this distinctive
-text. This was the strongest circumstantial attribution indicator
-identified in the investigation.
+The underlying case materials record an observation of wording on
+`sanctioned-suicide.net` matching this distinctive text. This was the
+strongest circumstantial attribution indicator identified in the
+investigation.
+
+**Reproducibility limitation:** the public edition does not publish the
+exact capture date, requested URL path, raw response metadata or complete
+text capture for this 451 wording observation. The separate live requests
+described in Section 4.2 received Cloudflare 403 challenge responses and
+did not reproduce the 451 page. Readers therefore cannot independently
+reproduce this specific wording comparison from the currently released
+materials. The assessment relies on the investigator-held record
+summarised here; that limitation should be considered when weighing the
+attribution.
 
 Ofcom recorded the wording as a message displayed by the provider. Its
 inclusion in the decision does not mean Ofcom independently endorsed
@@ -800,7 +811,7 @@ This register identifies the principal source families and the public locator wh
 | S11 | SpiderFoot export | Local source file documented by hash in the evidence inventory; interpretation in Reports 001 and 002 | Scan 28 November 2026, 17:40:58–18:01:58 | 511 rows; SHA-256 a57c1ded2813fd42fee56147ecf563f0f5a384049a1471572d1c216b7d71ba9b. Raw CSV is not committed here. Includes outputs from an active TCP port-scan module. |
 | S12 | Historical DNS export | VuiZ / mnemonic PassiveDNS export retained in the internal case evidence | Observations reported 22 March 2019–4 January 2024 | Third-party historical dataset; full export/source query locator is not published in this report. It does not establish ownership or purpose. |
 | S13 | Case integrity records | Internal case manifest and detached SHA-256 records; methodology in the repository methodology file | Final verification 29 November 2026 | Hashes support file-integrity checks against recorded digests, not truth or source authenticity. |
-| S14 | Public HTTP response observations | Internal request/response records and page-text captures described in Sections 4.2 and 7 | Collection dates recorded in the underlying case materials | Full raw request/response files are not publicly released. Cloudflare challenge responses establish only what the edge returned at collection time, not origin-server behaviour. |
+| S14 | Internal HTTP response and page-text observations | Investigator-held request/response records described in Sections 4.2 and 7 | Exact capture date for the 451 wording observation is not stated in this public edition; separate live challenge requests were made during the 28–29 November 2026 collection | Raw files are not publicly released. The public edition does not provide the exact 451 request path or response metadata, so readers cannot reproduce that wording comparison. Cloudflare 403 challenge responses establish only what the edge returned at collection time, not origin-server behaviour. |
 
 **Source access and preservation note:** The dates above distinguish publication/capture dates from the later date on which the investigator retrieved or reviewed a source. Where the exact original URL, API query, resolver transcript, or vendor export endpoint is not available in the public repository, this register says so rather than supplying a reconstructed or guessed locator. A future public evidence release should include only reviewed, safe-to-publish source files and their verified hashes.
 
@@ -885,6 +896,7 @@ This wording supersedes any broader description elsewhere in repository document
 | Public edition 1.0 | 29 November 2026 | Original committed public report. Preserved in the repository's Git history. |
 | Public edition 1.1 | 29 November 2026 | Added a prominent non-endorsement notice; source register; investigation timeline; confidence-rating methodology; public evidence/release index; explicit active/passive methodology clarification; corrections/version policy; and improved Markdown lists/tables. No new attribution claim is introduced by these editorial additions. |
 | Public edition 1.2 | 29 November 2026 | Added a research-purpose and reuse notice explaining the online-harm identification and online-safety purpose, while clarifying that it is not an open-source/Creative Commons licence and does not grant blanket reuse rights. |
+| Public edition 1.3 | 29 November 2026 | Clarified that the 451 wording comparison relies on an investigator-held capture whose exact date, request path and response metadata are not included in the public release; distinguished it from later live 403 Cloudflare challenge responses. | Improves disclosure of a material reproducibility limitation; does not add evidence or change the analyst's stated confidence assessment. |
 
 ### Corrections policy
 
@@ -898,7 +910,7 @@ Corrections will be assessed against the underlying evidence. Material changes s
 
 ### Publication status and scope
 
-**Public edition 1.2 — 29 November 2026.** This is a public-facing summary and assessment, not a complete disclosure of the internal case file. The source register and public evidence index describe those boundaries. The report should be revisited if new authoritative material becomes available or if a documented factual correction materially changes an assessment.
+**Public edition 1.3 — 29 November 2026.** This is a public-facing summary and assessment, not a complete disclosure of the internal case file. The source register and public evidence index describe those boundaries. The report should be revisited if new authoritative material becomes available or if a documented factual correction materially changes an assessment.
 
 
 ## 26. Research purpose and licence notice
