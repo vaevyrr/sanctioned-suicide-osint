@@ -6,6 +6,11 @@ baseurl: "/sanctioned-suicide-osint"
 theme: minima
 markdown: kramdown
 permalink: pretty
+author:
+  name: "Elarumi"
+  url: "https://github.com/ItsElarumi"
+twitter:
+  card: summary
 header_pages:
   - report.md
   - methodology.md
