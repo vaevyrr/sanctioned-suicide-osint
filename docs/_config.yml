@@ -1,4 +1,5 @@
-title: "Elarumi | Independent OSINT Investigation"
+title: "SS-2026-001 | Elarumi Investigations"
+tagline: "Evidence. Context. Accountability."
 description: "Evidence-led public-interest research into publicly available domain, infrastructure, archived website and UK online-safety regulatory records, with clear sourcing and attribution limits."
 lang: en-GB
 url: "https://vaevyrr.github.io"
@@ -11,6 +12,13 @@ author:
   url: "https://github.com/ItsElarumi"
 twitter:
   card: summary
+social:
+  name: "Elarumi"
+  links:
+    - "https://github.com/ItsElarumi"
+    - "https://github.com/vaevyrr"
+logo: "/favicon.svg"
+lang: en-GB
 header_pages:
   - report.md
   - methodology.md
@@ -24,3 +32,5 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  - node_modules
+  - tmp
