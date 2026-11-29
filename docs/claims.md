@@ -13,7 +13,7 @@ Confidence applies only to the exact proposition in that row. It must not be tra
 
 ## Key propositions
 
-<div class="table-explorer" data-table-explorer="claims">
+<div markdown="1" class="table-explorer" data-table-explorer="claims">
 
 <label class="explorer-search">Filter propositions
 <input type="search" data-table-filter placeholder="Search claim IDs, propositions, evidence or limitations…" autocomplete="off"></label>
