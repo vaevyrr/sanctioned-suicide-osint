@@ -1,0 +1,100 @@
+const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
+const STATUSES = new Set(["pending", "reviewing", "waitlisted", "accepted", "declined"]);
+const ROLES = new Set(["Open-source Research", "Source Verification", "Research Writing", "Technical Research", "Website Development", "Editorial Review", "Community Support"]);
+
+function response(data, status = 200, headers = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { ...JSON_HEADERS, ...headers } });
+}
+function corsHeaders(origin, env) {
+  if (origin !== env.ALLOWED_ORIGIN) return {};
+  return { "access-control-allow-origin": env.ALLOWED_ORIGIN, "access-control-allow-methods": "GET,POST,PATCH,OPTIONS", "access-control-allow-headers": "content-type,authorization", "vary": "Origin" };
+}
+function clean(value, max = 2000) {
+  return typeof value === "string" ? value.trim().slice(0, max) : "";
+}
+function validUrl(value) {
+  if (!value) return "";
+  try { const u = new URL(value); return ["https:", "http:"].includes(u.protocol) ? u.toString().slice(0, 500) : null; }
+  catch { return null; }
+}
+function admin(request, env) {
+  const token = request.headers.get("authorization") || "";
+  return Boolean(env.ADMIN_TOKEN && token === `Bearer ${env.ADMIN_TOKEN}`);
+}
+function makeReference() {
+  const bytes = new Uint8Array(4);
+  crypto.getRandomValues(bytes);
+  return "EI-" + Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+}
+
+export default {
+  async fetch(request, env) {
+    const origin = request.headers.get("origin") || "";
+    const cors = corsHeaders(origin, env);
+    if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "access-control-max-age": "86400" } });
+    if (origin && origin !== env.ALLOWED_ORIGIN) return response({ error: "Origin not allowed." }, 403);
+    const url = new URL(request.url);
+
+    if (url.pathname === "/health" && request.method === "GET") return response({ ok: true, service: "Elarumi Investigates applications" }, 200, cors);
+
+    if (url.pathname === "/api/applications" && request.method === "POST") {
+      let body;
+      try { body = await request.json(); } catch { return response({ error: "Invalid request." }, 400, cors); }
+      // Honeypot: quietly accept bots without storing their submission.
+      if (clean(body.website, 200)) return response({ ok: true, message: "Application received." }, 200, cors);
+      const discord = clean(body.discord_username, 100);
+      const intro = clean(body.introduction, 2000);
+      const roles = Array.isArray(body.roles) ? [...new Set(body.roles.filter(r => ROLES.has(r)))] : [];
+      const availability = clean(body.availability, 80);
+      const preferred = clean(body.preferred_name, 100);
+      const skills = clean(body.skills, 1500);
+      const examples = validUrl(clean(body.examples_url, 500));
+      const collaboration = clean(body.collaboration, 500);
+      if (!discord || !intro || !roles.length || !availability || examples === null || body.standards_agreed !== true) {
+        return response({ error: "Please complete the required fields and agree to the contributor standards." }, 400, cors);
+      }
+      const now = new Date().toISOString();
+      const reference = makeReference();
+      const id = crypto.randomUUID();
+      try {
+        await env.DB.prepare(`INSERT INTO applications
+          (id, reference, submitted_at, updated_at, discord_username, preferred_name, roles, introduction, skills, examples_url, availability, collaboration, standards_agreed, status)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'pending')`)
+          .bind(id, reference, now, now, discord, preferred, JSON.stringify(roles), intro, skills, examples || "", availability, collaboration).run();
+      } catch (e) {
+        return response({ error: "We could not save your application. Please try again later." }, 503, cors);
+      }
+      if (env.DISCORD_WEBHOOK_URL) {
+        const note = { content: null, embeds: [{ title: "New Elarumi Investigates application", description: `Reference: **${reference}**\nRoles: ${roles.join(", ")}\nAvailability: ${availability}\nStatus: Pending review\n\nOpen the private recruitment dashboard to review the application.`, color: 0xbd343c }] };
+        try { await fetch(env.DISCORD_WEBHOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(note) }); } catch (_) {}
+      }
+      return response({ ok: true, reference, message: "Your application has been received." }, 201, cors);
+    }
+
+    if (url.pathname === "/api/admin/applications" && request.method === "GET") {
+      if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
+      const status = url.searchParams.get("status");
+      const query = status && STATUSES.has(status)
+        ? env.DB.prepare("SELECT * FROM applications WHERE status = ? ORDER BY submitted_at DESC LIMIT 300").bind(status)
+        : env.DB.prepare("SELECT * FROM applications ORDER BY submitted_at DESC LIMIT 300");
+      const result = await query.all();
+      return response({ applications: (result.results || []).map(row => ({ ...row, roles: JSON.parse(row.roles || "[]") })) }, 200, cors);
+    }
+
+    const match = url.pathname.match(/^\/api\/admin\/applications\/([a-f0-9-]+)$/i);
+    if (match && request.method === "PATCH") {
+      if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
+      let body;
+      try { body = await request.json(); } catch { return response({ error: "Invalid request." }, 400, cors); }
+      const status = clean(body.status, 30);
+      const notes = clean(body.reviewer_notes, 4000);
+      if (!STATUSES.has(status)) return response({ error: "Invalid status." }, 400, cors);
+      const result = await env.DB.prepare("UPDATE applications SET status = ?, reviewer_notes = ?, updated_at = ? WHERE id = ?")
+        .bind(status, notes, new Date().toISOString(), match[1]).run();
+      if (!result.meta?.changes) return response({ error: "Application not found." }, 404, cors);
+      return response({ ok: true }, 200, cors);
+    }
+
+    return response({ error: "Not found." }, 404, cors);
+  }
+};
