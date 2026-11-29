@@ -34,6 +34,9 @@ jobs:
         run: node --check worker/src/auth.js
       - name: Check account portal JavaScript syntax
         run: node --check docs/assets/account.js
+      - name: Verify Worker module imports and named exports
+        run: |
+          node --experimental-default-type=module -e "import('./worker/src/index.js').then(m => { if (typeof m.default?.fetch !== 'function') process.exit(1); })"
       - name: Check Google Apps Script syntax
         run: node --check worker/google-apps-script.js
       - name: Check private dashboard JavaScript syntax
