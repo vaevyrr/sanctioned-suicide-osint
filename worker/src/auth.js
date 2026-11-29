@@ -41,7 +41,7 @@ export async function registerRateLimited(env, request) {
   }
   return false;
 }
-async function getSession(request, env) {
+export async function getSession(request, env) {
   const auth = request.headers.get("authorization") || "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   if (!/^[a-f0-9]{64}$/i.test(token)) return null;
