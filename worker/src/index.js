@@ -161,7 +161,7 @@ export default {
 
     const match = url.pathname.match(/^\/api\/admin\/applications\/([a-f0-9-]+)$/i);
     if (match && request.method === "DELETE") {
-      if (!(await admin(request, env))) return response({ error: "Unauthorised." }, 401, cors);
+      if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) return response({ error: "Only the administrator can delete applications." }, 403, cors);
       const item = await env.DB.prepare("SELECT id, reference, status FROM applications WHERE id = ?").bind(match[1]).first();
       if (!item) return response({ error: "Application not found." }, 404, cors);
       const now = new Date().toISOString();
