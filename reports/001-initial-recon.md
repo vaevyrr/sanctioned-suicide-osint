@@ -84,7 +84,7 @@ All eight hostnames returned HTTP 403 in SpiderFoot. The captured title was `Jus
 
 ## Port observations
 
-Ports 80, 443, and 8080 were observed on `104.21.83.133`. This is a Cloudflare edge address; these results must not be represented as confirmed origin-server ports.
+The existing SpiderFoot `sfp_portscan_tcp` module reported ports 80, 443, and 8080 on `104.21.83.133`. This is a Cloudflare edge address; these results must not be represented as confirmed origin-server ports. The export therefore includes active scan output and is not exclusively passive.
 
 ## TLS observations
 
