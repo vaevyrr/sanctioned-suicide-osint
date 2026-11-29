@@ -22,6 +22,7 @@ The Jekyll site uses jekyll-seo-tag and jekyll-sitemap. The canonical site URL a
 - **Meta description:** Evidence-led public-interest research into publicly available domain, infrastructure, archived website and UK online-safety regulatory records, with clear sourcing and attribution limits.
 - **Language:** en-GB
 - **Social card:** summary_large_image
+- **Social image:** 1200 × 630 SVG with descriptive alt text; SVG previews may not be supported by every social platform, so broad compatibility remains unverified.
 - **Sitemap:** /sanctioned-suicide-osint/sitemap.xml
 - **Robots policy:** allows indexing of public pages and advertises the sitemap.
 
