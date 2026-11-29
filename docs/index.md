@@ -22,7 +22,7 @@ permalink: /
       <a class="button-primary" href="{{ '/report/' | relative_url }}">Explore the investigation <span aria-hidden="true">↗</span></a>
       <a class="button-quiet" href="{{ '/methodology/' | relative_url }}">How the research was done</a>
     </div>
-    <p class="hero-meta">PUBLIC REPORT 1.2 &nbsp;·&nbsp; 29 NOVEMBER 2026 &nbsp;·&nbsp; UNITED KINGDOM</p>
+    <p class="hero-meta">PUBLIC REPORT 1.3 &nbsp;·&nbsp; 29 NOVEMBER 2026 &nbsp;·&nbsp; UNITED KINGDOM</p>
   </div>
   <aside class="hero-side" aria-label="Case information">
     <span class="case-index">INVESTIGATION FILE / 001</span>
