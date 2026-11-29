@@ -6,8 +6,8 @@ This migration adds password-based applicant accounts, seven-day opaque sessions
 
 - Email addresses are collected but **not verified**. No outbound email provider is configured in this repository. Do not describe accounts as email-verified.
 - Self-service password reset is not enabled because there is no verified email delivery channel. An administrator must arrange a secure recovery process; never ask users to send passwords.
-- Team registration creates a pending request. Only an administrator using the existing private ADMIN_TOKEN can approve, reject or suspend a team account.
-- The existing reviewer dashboard still uses the shared ADMIN_TOKEN. Team accounts are approval-gated identities, not yet an alternative reviewer-dashboard credential.
+- Team registration creates a pending request. Only an administrator using the existing private ADMIN can approve, reject or suspend a team account.
+- The existing reviewer dashboard still uses the shared ADMIN. Team accounts are approval-gated identities, not yet an alternative reviewer-dashboard credential.
 - The browser holds session tokens in memory only; a page refresh requires signing in again. They are not written to localStorage/sessionStorage.
 - The GitHub Pages origin and Worker are cross-origin. The API uses bearer tokens, not cookies, to avoid third-party-cookie and CSRF problems. All authenticated requests must use HTTPS.
 
@@ -35,7 +35,7 @@ Do not deploy the GitHub Pages form changes before the Worker and D1 migration a
 
 ## New Worker secrets
 
-No new secrets are required. Existing ADMIN_TOKEN and RATE_LIMIT_SALT are reused. Apply migration before deploying the Worker.
+No new secrets are required. Existing ADMIN and RATE_LIMIT_SALT are reused. Apply migration before deploying the Worker.
 
 ## Free-tier performance check
 
