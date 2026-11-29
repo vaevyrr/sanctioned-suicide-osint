@@ -27,8 +27,9 @@ A correction request is not automatically accepted. Unsupported allegations, per
 | Public edition 1.0 | 29 November 2026 | Original committed public report. |
 | Public edition 1.1 | 29 November 2026 | Added prominent non-endorsement notice, source register, investigation timeline, confidence methodology, public evidence/release index, collection-method clarification and corrections policy. |
 | Public edition 1.2 | 29 November 2026 | Added research-purpose and reuse notice clarifying that it is not an open-source or Creative Commons licence and grants no blanket reuse rights. |
+| Public edition 1.3 | 29 November 2026 | Clarified the limits of reproducing the 451 wording comparison: the underlying investigator-held capture's exact date, request path and response metadata are not in the public release; later live requests returned 403 Cloudflare challenge responses. No new evidence or change to the stated confidence assessment. |
 
-The current published report is [Public edition 1.2]({{ '/report/' | relative_url }}).
+The current published report is [Public edition 1.3]({{ '/report/' | relative_url }}).
 
 ## Reuse and rights
 
