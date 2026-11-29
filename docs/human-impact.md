@@ -31,14 +31,14 @@ You matter. You deserve to be heard, taken seriously and supported.
 
 The video below is the original TikTok link supplied for this reflection. The embedded player is provided by TikTok, not hosted by this investigation. TikTok may collect information when its player loads, and availability or playback may vary by device, region or account settings.
 
-<blockquote class="tiktok-embed" cite="https://vm.tiktok.com/ZN8HWkCcY/" style="max-width:605px;min-width:325px;">
+<blockquote class="tiktok-embed" cite="https://vm.tiktok.com/ZN8HWQYre/" style="max-width:605px;min-width:325px;">
   <section>
-    <a target="_blank" rel="noopener noreferrer" href="https://vm.tiktok.com/ZN8HWkCcY/">Watch the original video on TikTok</a>
+    <a target="_blank" rel="noopener noreferrer" href="https://vm.tiktok.com/ZN8HWQYre/">Watch the original video on TikTok</a>
   </section>
 </blockquote>
 <script async src="https://www.tiktok.com/embed.js"></script>
 
-If the embedded player does not load, use the [original TikTok link](https://vm.tiktok.com/ZN8HWkCcY/). You can also choose not to open it.
+If the embedded player does not load, use the [original TikTok link](https://vm.tiktok.com/ZN8HWQYre/). You can also choose not to open it.
 
 ## Why this is included
 
