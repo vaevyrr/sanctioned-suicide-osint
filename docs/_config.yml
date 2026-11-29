@@ -7,8 +7,6 @@ baseurl: "/sanctioned-suicide-osint"
 theme: minima
 markdown: kramdown
 permalink: pretty
-twitter:
-  card: summary
 social:
   name: "Elarumi"
   links:
