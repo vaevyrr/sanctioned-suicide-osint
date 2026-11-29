@@ -11,7 +11,7 @@ DB_NAME="<CONFIRMED_D1_DATABASE_NAME>"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 npx wrangler d1 export "$DB_NAME" --remote --output="applications-$STAMP.sql"
 openssl enc -aes-256-cbc -pbkdf2 -salt -in "applications-$STAMP.sql" -out "applications-$STAMP.sql.enc"
-shred -u "applications-$STAMP.sql" 2>/dev/null || rm -f "applications-$STAMP.sql"
+rm -f "applications-$STAMP.sql"
 ```
 
 OpenSSL prompts for an encryption password. Use a unique password stored in the team's approved password manager, not in the same folder as the backup. Keep the encrypted file in a private location with access limited to the project owner and designated recovery custodian. Do not upload it to the public repository or a public GitHub Actions artifact.
@@ -27,7 +27,7 @@ openssl enc -d -aes-256-cbc -pbkdf2 -in "applications-BACKUP.sql.enc" -out "appl
 npx wrangler d1 execute <RECOVERY_D1_DATABASE_NAME> --remote --file="applications-restore.sql"
 ```
 
-Use the password prompt. Verify the restored application count, a small number of expected references, status values and the audit table. Do not display applicant contents in terminal recordings or screenshots. After verification, securely remove the decrypted SQL file and any temporary copies. Record the drill date and result without recording applicant details.
+Use the password prompt. Verify the restored application count, a small number of expected references, status values and the audit table. Do not display applicant contents in terminal recordings or screenshots. After verification, remove the decrypted SQL file and any temporary copies. Deleting a file from flash storage is not a guarantee of forensic erasure; keep backups and temporary files on an encrypted device/storage volume from the start. Record the drill date and result without recording applicant details.
 
 A restore drill must not point at the production database. A backup is not considered reliable until a restore has been tested.
 
