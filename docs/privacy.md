@@ -1,36 +1,55 @@
 ---
 layout: page
 title: "Privacy Notice"
-description: "Privacy information for visitors to the Elarumi SS-2026-001 GitHub Pages publication."
+description: "Privacy information for visitors and applicants to the Elarumi Investigates website."
 permalink: /privacy/
 ---
 
-## Scope
+## Scope and hosting
 
-This notice describes the publication's own website features. The site is hosted using GitHub Pages. GitHub's infrastructure and privacy practices apply to hosting and delivery; consult [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement) for details about data GitHub processes.
+This notice describes the publication's website and contributor application system. The public website is hosted using GitHub Pages. GitHub's infrastructure and privacy practices apply to hosting and delivery; consult the [GitHub Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement).
 
-## Information collected by this site
+The application processing service uses Cloudflare Workers and Cloudflare D1. Cloudflare processes application requests and stores submitted application records on behalf of the publication. See the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/).
 
-The publication does not currently include a visitor account system, comment system, analytics platform, advertising tracker or contact form.
+## Information applicants provide
 
-The site's theme preference is stored locally in the visitor's browser using local storage, if the browser permits it. This preference is not sent to the publication as an account profile.
+The application form may collect:
+- Discord username and optional preferred name or alias.
+- Roles selected, introduction, skills or experience.
+- Optional link to an example of work.
+- General availability and preferred collaboration method.
+- Confirmation that the applicant agrees to the contributor standards.
 
-The website does not host an application form or collect application details directly. If you choose to contact Elarumi through Discord or another external service about contributing, that service processes your message under its own privacy terms. Share only the information needed to discuss your interest; do not send identity documents, passwords, home addresses or sensitive personal information.
+Please do not submit passwords, identity documents, home addresses, financial information, private records, sensitive personal information or information about other people.
 
-The site loads web fonts from Google Fonts. A browser requesting those fonts connects to Google's services, which may process technical request information under Google's policies. See [Google Privacy Policy](https://policies.google.com/privacy).
+## How application information is used
 
-## Hosting and technical logs
+Application information is used only to:
+- Review an expression of interest and assess suitability for volunteer opportunities.
+- Contact the applicant about their application.
+- Organise recruitment review and record an application decision.
+- Maintain the security and integrity of the application service.
 
-As a GitHub Pages site, requests are served through GitHub's hosting infrastructure. GitHub may process technical information such as IP addresses, request details and security logs as described in its privacy and service documentation. The publication does not have direct access to or control over all hosting-level processing.
+Application records are stored in a private database and are intended to be accessible only to authorised recruitment reviewers. A Discord notification, when configured, contains the application reference, selected roles, availability and pending status; it does not include the full application or private reviewer notes.
 
-## External links
+## Retention and access
 
-Links to GitHub, Ofcom, Internet Archive, social networks and other external services take visitors away from this site. Those services operate under their own privacy notices and terms. Opening an external link may disclose information to that service.
+Application records are retained only for as long as they are reasonably needed for recruitment, project administration, safeguarding and record-keeping. Access is restricted to authorised reviewers. Applicants may request access to, correction of or deletion of their application by contacting the official [Elarumi Discord profile](https://discord.com/users/1562507952479277087). A request may need reasonable verification before action is taken.
 
-## Contact submissions
+Do not send additional sensitive information to verify your identity. The publication may retain limited records where necessary for security, legal or legitimate record-keeping purposes.
 
-If you submit an issue or other contribution on GitHub, the information you choose to provide is handled by GitHub and may be publicly visible. Do not submit private, sensitive or identifying information about yourself or another person.
+## Website preferences and third parties
+
+The site's theme preference may be stored locally in the visitor's browser using local storage. It is not sent to the publication as an account profile.
+
+The site loads web fonts from Google Fonts. A browser requesting those fonts connects to Google's services, which may process technical request information under [Google's Privacy Policy](https://policies.google.com/privacy).
+
+Links to Discord, GitHub and other external services take visitors away from this site. Those services operate under their own privacy notices and terms.
+
+## Hosting and technical information
+
+GitHub and Cloudflare may process technical information such as IP addresses, request details and security logs as part of hosting, service delivery and abuse prevention. The publication does not have direct access to or control over all infrastructure-level processing.
 
 ## Changes
 
-This notice may be updated if site functionality, hosting or third-party services change. The publication log records material updates.
+This notice may be updated if the website, application system, hosting or third-party services change. Material changes will be reflected in the publication's change log.
