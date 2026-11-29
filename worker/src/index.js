@@ -1,3 +1,5 @@
+import { handleAuth, getSession } from "./auth.js";
+
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 const STATUSES = new Set(["pending", "reviewing", "waitlisted", "accepted", "declined"]);
 const ROLES = new Set(["Open-source Research", "Source Verification", "Research Writing", "Technical Research", "Website Development", "Editorial Review", "Community Support"]);
@@ -53,10 +55,14 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "access-control-max-age": "86400" } });
     if (origin && origin !== env.ALLOWED_ORIGIN) return response({ error: "Origin not allowed." }, 403);
     const url = new URL(request.url);
+    const authResponse = await handleAuth(request, env, url, cors);
+    if (authResponse) return authResponse;
 
     if (url.pathname === "/health" && request.method === "GET") return response({ ok: true, service: "Elarumi Investigates applications" }, 200, cors);
 
     if (url.pathname === "/api/applications" && request.method === "POST") {
+      const applicant = await getSession(request, env);
+      if (!applicant || applicant.account_type !== "applicant") return response({ error: "Create an applicant account and sign in before submitting an application." }, 401, cors);
       let body;
       try { body = await request.json(); } catch { return response({ error: "Invalid request." }, 400, cors); }
       // Honeypot: quietly accept bots without storing their submission.
@@ -88,16 +94,16 @@ export default {
       const reference = makeReference();
       const id = crypto.randomUUID();
       const application = {
-        id, reference, submitted_at: now, updated_at: now,
+        id, account_id: applicant.id, reference, submitted_at: now, updated_at: now,
         discord_username: discord, preferred_name: preferred, roles,
         introduction: intro, skills, examples_url: examples || "",
         availability, collaboration, standards_agreed: true, status: "pending"
       };
       try {
         await env.DB.prepare(`INSERT INTO applications
-          (id, reference, submitted_at, updated_at, discord_username, preferred_name, roles, introduction, skills, examples_url, availability, collaboration, standards_agreed, status)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'pending')`)
-          .bind(id, reference, now, now, discord, preferred, JSON.stringify(roles), intro, skills, examples || "", availability, collaboration).run();
+          (id, account_id, reference, submitted_at, updated_at, discord_username, preferred_name, roles, introduction, skills, examples_url, availability, collaboration, standards_agreed, status)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'pending')`)
+          .bind(id, applicant.id, reference, now, now, discord, preferred, JSON.stringify(roles), intro, skills, examples || "", availability, collaboration).run();
       } catch (e) {
         return response({ error: "We could not save your application. Please try again later." }, 503, cors);
       }
