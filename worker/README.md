@@ -40,7 +40,7 @@ openssl rand -hex 32
 From the `worker` directory, set them as Worker secrets:
 
 ```sh
-npx wrangler secret put ADMIN_TOKEN
+npx wrangler secret put ADMIN
 npx wrangler secret put RATE_LIMIT_SALT
 ```
 
@@ -97,7 +97,7 @@ See [OPERATIONS.md](OPERATIONS.md) for the encrypted manual D1 backup procedure,
 - Discord receives a minimal notification, not the application contents.
 - Review applications only from a trusted device and network. Do not share screenshots or exports publicly.
 - The dashboard supports viewing/filtering, status updates, private notes, an administrative audit log, manual Google Sheets sync retry, team-account approval and administrator-only individual deletion. Applicant accounts can view their own application references and statuses. It does not provide CSV export or automatic scheduled purging. Review the retention schedule in `docs/privacy.md` and carry out periodic manual reviews.
-- The audit log records actions, references, timestamps and a reviewer-entered label. Because the service currently uses one shared `ADMIN_TOKEN`, reviewer labels are not independently authenticated and must not be treated as proof of an individual's identity.
+- The audit log records actions, references, timestamps and a reviewer-entered label. Because the service currently uses one shared `ADMIN`, reviewer labels are not independently authenticated and must not be treated as proof of an individual's identity.
 - Apply the audit-table migration to the correct D1 database before deploying the updated Worker. From the `worker/` directory, run:
 
   ```sh
