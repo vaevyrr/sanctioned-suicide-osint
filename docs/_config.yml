@@ -18,7 +18,6 @@ social:
     - "https://github.com/ItsElarumi"
     - "https://github.com/vaevyrr"
 logo: "/favicon.svg"
-lang: en-GB
 header_pages:
   - report.md
   - methodology.md
