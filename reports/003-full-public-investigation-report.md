@@ -876,6 +876,7 @@ This wording supersedes any broader description elsewhere in repository document
 |---|---|---|
 | Public edition 1.0 | 29 November 2026 | Original committed public report. Preserved in the repository's Git history. |
 | Public edition 1.1 | 29 November 2026 | Added a prominent non-endorsement notice; source register; investigation timeline; confidence-rating methodology; public evidence/release index; explicit active/passive methodology clarification; corrections/version policy; and improved Markdown lists/tables. No new attribution claim is introduced by these editorial additions. |
+| Public edition 1.2 | 29 November 2026 | Added a research-purpose and reuse notice explaining the online-harm identification and online-safety purpose, while clarifying that it is not an open-source/Creative Commons licence and does not grant blanket reuse rights. |
 
 ### Corrections policy
 
@@ -889,4 +890,21 @@ Corrections will be assessed against the underlying evidence. Material changes s
 
 ### Publication status and scope
 
-**Public edition 1.1 — 29 November 2026.** This is a public-facing summary and assessment, not a complete disclosure of the internal case file. The source register and public evidence index describe those boundaries. The report should be revisited if new authoritative material becomes available or if a documented factual correction materially changes an assessment.
+**Public edition 1.2 — 29 November 2026.** This is a public-facing summary and assessment, not a complete disclosure of the internal case file. The source register and public evidence index describe those boundaries. The report should be revisited if new authoritative material becomes available or if a documented factual correction materially changes an assessment.
+
+
+## 26. Research purpose and licence notice
+
+### Research purpose
+
+This investigation is conducted to help identify, document, and understand potentially harmful behaviour and risks that can occur online. It uses publicly available information and evidence-led analysis to examine observable online-safety concerns, patterns, platform and infrastructure context, and relevant public regulatory material. The broader aim is to support awareness, accountability, safer online environments, and informed discussion of harmful online activity.
+
+The investigation does **not** assume that every person, account, domain, service, or technical association encountered is harmful. Findings must be assessed individually and proportionately. Technical indicators and automated matches are leads or observations, not proof of a person's intent, identity, or wrongdoing. This work is not intended to encourage vigilantism, harassment, doxxing, unauthorised access, or interference with services.
+
+### Licence and reuse
+
+This is a research-purpose and reuse notice, **not a grant of an open-source or Creative Commons licence**. No blanket permission is granted by this notice to reproduce, redistribute, modify, or commercially exploit the report or repository contents. Third-party documents, datasets, trademarks, archived material, and other referenced works remain subject to their respective owners' rights and terms. Referencing or linking to a source does not transfer rights in that source.
+
+Anyone wishing to quote or reuse original Elarumi-authored material should seek permission from the relevant rights holder unless a legal exception or other applicable licence permits that use. Any permitted quotation or reference should preserve context, attribution, limitations, and the distinction between direct observations and interpretation. Reuse must not imply endorsement by Elarumi or misrepresent the findings.
+
+Nothing in this notice authorises access to restricted systems, circumvention of technical controls, collection of private information, identification or targeting of private individuals, or contact with people discussed in the research.
