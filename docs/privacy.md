@@ -15,6 +15,8 @@ The publication does not currently include a visitor account system, comment sys
 
 The site's theme preference is stored locally in the visitor's browser using local storage, if the browser permits it. This preference is not sent to the publication as an account profile.
 
+The website does not host an application form or collect application details directly. If you choose to contact Elarumi through Discord or another external service about contributing, that service processes your message under its own privacy terms. Share only the information needed to discuss your interest; do not send identity documents, passwords, home addresses or sensitive personal information.
+
 The site loads web fonts from Google Fonts. A browser requesting those fonts connects to Google's services, which may process technical request information under Google's policies. See [Google Privacy Policy](https://policies.google.com/privacy).
 
 ## Hosting and technical logs
