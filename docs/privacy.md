@@ -30,7 +30,7 @@ Application information is used only to:
 - Organise recruitment review and record an application decision.
 - Maintain the security and integrity of the application service.
 
-Application records are stored in a private database and are intended to be accessible only to authorised recruitment reviewers. A Discord notification, when configured, contains the application reference, selected roles, availability and pending status; it does not include the full application or private reviewer notes.
+Application records are stored in a private database and are intended to be accessible only to authorised recruitment reviewers. To reduce automated or repeated submissions, the service also derives a salted, one-way hash from the request IP address and uses it for a daily submission limit; it does not store the raw IP address in the application database. Short-lived rate-limit counters are removed after 14 days. A Discord notification, when configured, contains the application reference, selected roles, availability and pending status; it does not include the full application or private reviewer notes.
 
 ## Retention and access
 
