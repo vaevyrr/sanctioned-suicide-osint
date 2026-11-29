@@ -10,7 +10,11 @@ permalink: pretty
 twitter:
   username: "ItsElarumi"
   card: summary_large_image
-image: "/assets/social-preview.svg"
+image:
+  path: "/assets/social-preview.svg"
+  width: 1200
+  height: 630
+  alt: "Elarumi Investigations — SS-2026-001. Evidence. Context. Accountability. Independent public-interest research."
 social:
   name: "Elarumi"
   links:
