@@ -41,7 +41,7 @@ Cloudflare edge addresses are not origin-server attribution. Co-hosted sites, au
 
 The public report distinguishes observations from inference and does not claim that Ofcom explicitly named `sanctioned-suicide.net`; it assesses the available connection as circumstantial. It also does not establish common ownership or operation of the `.net` and `.com` domains.
 
-This repository is intended for lawful passive research. It does not attempt account access, bypass access controls, identify private individuals, or reproduce suicide instructions. The public report expressly states that Elarumi does not endorse or condone the website or its intentions and includes support resources for readers who may need help.
+This repository documents lawful public-source research using passive collection and limited direct, low-impact requests. The existing SpiderFoot export includes output from an active TCP port-scan module; the recorded port observations were against shared Cloudflare edge infrastructure, not a confirmed origin server, and no further active port scanning was performed during the later review. The investigation did not attempt account access, bypass access controls, identify private individuals, or reproduce suicide instructions. The public report expressly states that Elarumi does not endorse or condone the website or its intentions and includes support resources for readers who may need help.
 
 ## Research purpose
 
