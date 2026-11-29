@@ -27,7 +27,7 @@
     update();
   }
 
-  const relationships = document.querySelector("[data-relationship-explorer]");
+  if (window.location.hash) {\n    const targetId = decodeURIComponent(window.location.hash.slice(1)).toLowerCase();\n    const target = document.getElementById(targetId);\n    if (target) requestAnimationFrame(() => target.scrollIntoView());\n  }\n\n  const relationships = document.querySelector("[data-relationship-explorer]");
   if (relationships) {
     const input = relationships.querySelector("[data-relationship-filter]");
     const status = relationships.querySelector("[data-relationship-status]");
