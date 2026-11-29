@@ -458,3 +458,29 @@ html[data-theme="light"] .article-content table :is(th,td),
 html:not([data-theme="dark"]) .article-content table :is(th,td) {
   border-color:#cbc7be !important;
 }
+
+
+/* Elarumi Investigates application and recruitment dashboard */
+.application-notice,.admin-shell>p:first-child { margin:1rem 0 1.5rem; padding:1rem 1.2rem; border-left:3px solid var(--red); background:var(--soft-panel); color:var(--ink); }
+.application-form { display:grid; gap:1.25rem; margin:1.5rem 0; padding:clamp(18px,3vw,30px); border:1px solid var(--line); background:var(--paper); }
+.form-field { display:grid; gap:.45rem; min-width:0; margin:0; padding:0; border:0; }
+.form-field>label,.form-field legend,.admin-shell label { color:var(--ink); font-weight:750; }
+.form-field input:not([type=checkbox]),.form-field textarea,.form-field select,.admin-shell input,.admin-shell select,.admin-shell textarea { width:100%; min-height:44px; padding:.7rem .8rem; border:1px solid var(--line); border-radius:3px; background:var(--bg); color:var(--ink); font:inherit; }
+.form-field textarea,.admin-shell textarea { min-height:100px; resize:vertical; }
+.form-field input:focus,.form-field textarea:focus,.form-field select:focus,.admin-shell :is(input,select,textarea):focus { outline:3px solid var(--focus-ring); outline-offset:2px; }
+.choice { display:flex; align-items:flex-start; gap:.65rem; margin:.35rem 0; color:var(--ink); }
+.choice input { flex:0 0 auto; width:1.1rem; height:1.1rem; margin-top:.3rem; accent-color:var(--red); }
+.agreement { padding:1rem; border:1px solid var(--line); background:var(--soft-panel); }
+.application-form button,.admin-shell button { justify-self:start; min-height:44px; padding:.7rem 1.1rem; border:1px solid var(--red); border-radius:3px; background:var(--red); color:#fff; font:750 .9rem var(--sans); cursor:pointer; }
+.application-form button:disabled,.admin-shell button:disabled { opacity:.6; cursor:wait; }
+.form-result { min-height:1.5rem; margin:0; color:var(--muted); overflow-wrap:anywhere; }
+.form-trap { position:absolute!important; left:-10000px!important; width:1px!important; height:1px!important; overflow:hidden!important; }
+.admin-shell { display:grid; gap:1rem; }
+.admin-shell [hidden] { display:none!important; }
+.admin-shell [data-admin-login] { display:grid; gap:.6rem; max-width:520px; }
+.application-list { display:grid; gap:1rem; margin-top:1rem; }
+.application-record { display:grid; gap:.7rem; padding:1.1rem; border:1px solid var(--line); background:var(--paper); overflow-wrap:anywhere; }
+.application-record h3,.application-record p { margin:0; }
+.application-record>p:nth-of-type(1) { color:var(--muted); font-size:.88rem; }
+.application-record select,.application-record textarea { width:100%; padding:.6rem; border:1px solid var(--line); background:var(--bg); color:var(--ink); font:inherit; }
+@media(max-width:700px) { .application-form { padding:18px 14px; } }
