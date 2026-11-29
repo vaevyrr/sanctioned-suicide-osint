@@ -9,7 +9,7 @@ permalink: /timeline/
 
 This chronology distinguishes events described by primary sources from later collection, review and publication activity. Dates are not evidence of causation. Historical records for the separate `.com` domain do not establish affiliation with the `.net` domain.
 
-<div class="table-explorer" data-table-explorer="timeline">
+<div markdown="1" class="table-explorer" data-table-explorer="timeline">
 
 <label class="explorer-search">Filter timeline events
 <input type="search" data-table-filter placeholder="Search dates, events or context…" autocomplete="off"></label>
