@@ -1,6 +1,16 @@
 name: Markdown quality check
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.md"
+      - "*.md"
+      - "docs/**"
+      - "reports/**"
+      - "evidence/**"
+      - "methodology/**"
+      - ".github/workflows/markdown-check.yml"
   workflow_dispatch:
 
 permissions:
