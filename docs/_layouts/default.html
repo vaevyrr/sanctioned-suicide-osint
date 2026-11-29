@@ -1,70 +1,63 @@
 <!doctype html>
 <html lang="{{ site.lang | default: 'en-GB' }}">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#101319">
-    <meta name="color-scheme" content="light dark">
-    {% seo %}
-    <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
-    <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
-    <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
-  </head>
-  <body>
-    <a class="skip-link" href="#main-content">Skip to content</a>
-    <div class="topline" aria-hidden="true"></div>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} — home">
-          <span class="brand-mark" aria-hidden="true">E</span>
-          <span class="brand-copy">
-            <span class="brand-name">ELARUMI</span>
-            <span class="brand-subtitle">INDEPENDENT RESEARCH</span>
-          </span>
-        </a>
-        <nav class="primary-nav" aria-label="Main navigation">
-          <a href="{{ '/' | relative_url }}">Overview</a>
-          {% for path in site.header_pages %}
-            {% assign nav_page = site.pages | where: "path", path | first %}
-            {% if nav_page %}
-              <a href="{{ nav_page.url | relative_url }}">{{ nav_page.title | escape }}</a>
-            {% endif %}
-          {% endfor %}
-          <a class="nav-source" href="https://github.com/vaevyrr/sanctioned-suicide-osint" target="_blank" rel="noopener noreferrer">Source repository <span aria-hidden="true">↗</span></a>
-        </nav>
-        <button class="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false">
-          <span class="theme-icon" aria-hidden="true">◐</span>
-          <span class="theme-label">Theme</span>
-        </button>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111315">
+  <meta name="color-scheme" content="light dark">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}">
+  <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="signal-line" aria-hidden="true"><span></span></div>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Elarumi — home">
+        <span class="wordmark-symbol">E<span>.</span></span>
+        <span class="wordmark-text"><strong>ELARUMI</strong><small>INDEPENDENT INVESTIGATIONS</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}">Overview</a>
+        <a href="{{ '/report/' | relative_url }}">The report</a>
+        <a href="{{ '/methodology/' | relative_url }}">Methodology</a>
+        <a href="{{ '/corrections/' | relative_url }}">Corrections</a>
+      </nav>
+      <div class="masthead-actions">
+        <a class="source-link" href="https://github.com/vaevyrr/sanctioned-suicide-osint" target="_blank" rel="noopener noreferrer">SOURCE <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" aria-label="Switch colour theme" aria-pressed="false"><span aria-hidden="true">◐</span><span class="theme-label">Dark</span></button>
       </div>
-    </header>
-    <main id="main-content" class="site-main">
-      {{ content }}
-    </main>
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-brand">
-          <span class="footer-kicker">ELARUMI · BEYOND THE GAME</span>
-          <p>Independent public-interest research. Evidence first; conclusions within the limits of the record.</p>
-        </div>
-        <div class="footer-links">
-          <span class="footer-heading">Project</span>
-          <a href="{{ '/report/' | relative_url }}">Investigation report</a>
-          <a href="{{ '/methodology/' | relative_url }}">Methodology</a>
-          <a href="{{ '/corrections/' | relative_url }}">Corrections</a>
-          <a href="https://github.com/vaevyrr/sanctioned-suicide-osint" target="_blank" rel="noopener noreferrer">Repository ↗</a>
-        </div>
-        <div class="footer-links">
-          <span class="footer-heading">GitHub profiles</span>
-          <a href="https://github.com/vaevyrr" target="_blank" rel="noopener noreferrer">Repository owner · @vaevyrr ↗</a>
-          <a href="https://github.com/ItsElarumi" target="_blank" rel="noopener noreferrer">Elarumi · @ItsElarumi ↗</a>
-        </div>
+    </div>
+  </header>
+  <main id="main-content">{{ content }}</main>
+  <footer class="site-footer">
+    <div class="footer-main">
+      <div class="footer-identity">
+        <a class="footer-wordmark" href="{{ '/' | relative_url }}">ELARUMI<span>.</span></a>
+        <p>Beyond the game. Beyond expectations.</p>
+        <p class="footer-statement">Independent research. Public evidence. Conclusions kept within the limits of the record.</p>
       </div>
-      <div class="footer-bottom">
-        <span>Case SS-2026-001 · Public report edition 1.2</span>
-        <span>© {{ 'now' | date: '%Y' }} Elarumi. Third-party rights reserved.</span>
+      <div class="footer-column">
+        <span class="footer-label">PUBLICATION</span>
+        <a href="{{ '/report/' | relative_url }}">Investigation report</a>
+        <a href="{{ '/methodology/' | relative_url }}">Research methodology</a>
+        <a href="{{ '/corrections/' | relative_url }}">Corrections &amp; updates</a>
       </div>
-    </footer>
-    <button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
-  </body>
+      <div class="footer-column">
+        <span class="footer-label">ON GITHUB</span>
+        <a href="https://github.com/vaevyrr" target="_blank" rel="noopener noreferrer">Repository owner <b>@vaevyrr ↗</b></a>
+        <a href="https://github.com/ItsElarumi" target="_blank" rel="noopener noreferrer">Investigator <b>@ItsElarumi ↗</b></a>
+        <a href="https://github.com/vaevyrr/sanctioned-suicide-osint" target="_blank" rel="noopener noreferrer">Open source repository ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>SS-2026-001 <i>·</i> PUBLIC REPORT 1.2</span>
+      <span>© {{ 'now' | date: '%Y' }} ELARUMI <i>·</i> INDEPENDENT PUBLICATION</span>
+      <a href="#main-content">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+  <button class="back-to-top" type="button" aria-label="Back to top" hidden>↑</button>
+</body>
 </html>
