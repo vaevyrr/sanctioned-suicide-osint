@@ -89,9 +89,9 @@ jobs:
           if len(entries) != 1 or entries[0].get("binding") != "DB":
               raise SystemExit('ERROR: Expected exactly one [[d1_databases]] entry with binding = "DB". Refusing to guess which entry to change.')
 
-          # Do not use \\s* around line endings: it would consume newlines.
+          # Do not use \s* around line endings: it would consume newlines.
           match = re.search(
-              r"(?ms)^\\[\\[d1_databases\\]\\][ \\t]*\\r?\\n.*?(?=^\\[|\\Z)",
+              r"(?ms)^\[\[d1_databases\]\][ \t]*\r?\n.*?(?=^\[|\Z)",
               original,
           )
           if not match:
@@ -99,13 +99,13 @@ jobs:
 
           block = match.group(0)
           block, n_name = re.subn(
-              r'(?m)^database_name[ \\t]*=[ \\t]*".*?"[ \\t]*$',
+              r'(?m)^database_name[ \t]*=[ \t]*".*?"[ \t]*$',
               f'database_name = "{name}"',
               block,
               count=1,
           )
           block, n_id = re.subn(
-              r'(?m)^database_id[ \\t]*=[ \\t]*".*?"[ \\t]*$',
+              r'(?m)^database_id[ \t]*=[ \t]*".*?"[ \t]*$',
               f'database_id = "{database_id}"',
               block,
               count=1,
