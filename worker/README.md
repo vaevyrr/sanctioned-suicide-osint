@@ -2,7 +2,7 @@
 
 This folder contains the Cloudflare Worker and D1 schema for the on-site volunteer application form.
 
-The public application and recruitment dashboard pages remain part of the GitHub Pages site. The Worker is the private server-side API; applicants do not navigate away from the website.
+The public application form and the noindex recruitment dashboard are hosted on GitHub Pages. The Worker is the private server-side API; applicants do not navigate away from the website.
 
 ## Prerequisites
 
@@ -65,10 +65,10 @@ The deployment output provides the Worker URL, normally ending in `.workers.dev`
 
 ## 4. Connect the website
 
-Replace the placeholder API base URL in both files with the deployed Worker URL (without a trailing slash):
+Confirm the API base URL in both files matches the deployed Worker URL (without a trailing slash):
 
 - `docs/apply.md` — `data-api-base` on the application form.
-- `docs/admin.md` — `data-api-base` on the recruitment dashboard.
+- `docs/admin.md` — `data-api-base` on the recruitment dashboard. The current file is set to `https://elarumi-investigates-applications.xenny8992.workers.dev`; change it if the actual deployment uses a different Worker URL.
 
 The Worker currently allows the GitHub Pages origin `https://vaevyrr.github.io`. The page path is `/sanctioned-suicide-osint`; the browser origin itself does not include that path.
 
@@ -92,5 +92,13 @@ Commit the two URL changes. GitHub Pages will then deploy the form and dashboard
 - The form uses a honeypot and a daily per-IP limit. The rate-limit table stores a salted one-way hash rather than the raw IP address.
 - Discord receives a minimal notification, not the application contents.
 - Review applications only from a trusted device and network. Do not share screenshots or exports publicly.
-- The current dashboard supports viewing, filtering, status updates and internal notes. It does not yet provide automatic deletion or CSV export; handle retention requests through the authorised database administration process.
+- The dashboard supports viewing/filtering, status updates, private notes, an administrative audit log, manual Google Sheets sync retry and individual deletion. It does not provide CSV export or automatic scheduled purging. Review the retention schedule in `docs/privacy.md` and carry out periodic manual reviews.
+- The audit log records actions, references, timestamps and a reviewer-entered label. Because the service currently uses one shared `ADMIN_TOKEN`, reviewer labels are not independently authenticated and must not be treated as proof of an individual's identity.
+- Apply the audit-table migration to the correct D1 database before deploying the updated Worker. From the `worker/` directory, run:
+
+  ```sh
+  npx wrangler d1 execute <CONFIRMED_D1_DATABASE_NAME> --remote --file=migrations/0002_admin_audit.sql
+  ```
+
+  Replace the placeholder with the database confirmed by the project owner. The migration is safe to re-run because it uses `IF NOT EXISTS`.
 - The application page remains disabled until the Worker URL is configured. Do not announce that applications are open until the end-to-end test is complete.
