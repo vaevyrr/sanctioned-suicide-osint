@@ -4,8 +4,8 @@ compatibility_date = "2026-11-29"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "elarumi-investigates-applications"
-database_id = "528d9d0f-4684-493c-8fd3-aec68adab0c2"
+database_name = "ibsc-applications"
+database_id = "4a2c5c70-db2d-41f0-9faf-235c176eb33a"
 
 [vars]
 ALLOWED_ORIGIN = "https://vaevyrr.github.io"
