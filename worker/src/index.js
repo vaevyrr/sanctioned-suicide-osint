@@ -22,7 +22,8 @@ function admin(request, env) {
   return Boolean(env.ADMIN_TOKEN && token === `Bearer ${env.ADMIN_TOKEN}`);
 }
 function makeReference() {
-  const bytes = new Uint8Array(4);
+  // 128 bits of randomness makes public reference guessing impractical.
+  const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
   return "EI-" + Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
 }
