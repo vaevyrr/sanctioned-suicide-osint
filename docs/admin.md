@@ -18,6 +18,14 @@ sitemap: false
     <input id="reviewer-label" data-reviewer-label maxlength="80" autocomplete="nickname" placeholder="Your approved reviewer name" required>
     <button type="submit">Sign in</button>
   </form>
+  <form data-team-login class="public-form">
+    <h2>Approved team account sign-in</h2>
+    <label for="team-login-email">Email address</label>
+    <input id="team-login-email" name="email" type="email" autocomplete="username" required>
+    <label for="team-login-password">Password</label>
+    <input id="team-login-password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in as reviewer</button>
+  </form>
   <p data-admin-message role="status" aria-live="polite">Sign in to review applications.</p>
   <div data-admin-controls hidden>
     <div class="admin-toolbar">
@@ -35,6 +43,11 @@ sitemap: false
       <button type="button" data-admin-logout>Sign out</button>
     </div>
     <p class="admin-privacy-note">Applications are stored in Cloudflare D1. Google Sheets is an optional working copy, not the source of truth. Use “Retry Sheets sync” if a copy failed. Deletion removes the D1 record and attempts to remove its spreadsheet copy.</p>
+    <section data-account-management hidden aria-labelledby="admin-accounts-heading">
+      <h2 id="admin-accounts-heading">Team access requests</h2>
+      <p>Only the administrator key can manage these requests. Approved team accounts can sign in to review applications.</p>
+      <div data-admin-accounts class="application-list"></div>
+    </section>
     <section aria-labelledby="admin-applications-heading">
       <h2 id="admin-applications-heading">Applications</h2>
       <div data-admin-list class="application-list"></div>
