@@ -24,5 +24,26 @@ permalink: /feed.xml
       <guid>{{ site.url }}{{ site.baseurl }}/methodology/</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
     </item>
+    <item>
+      <title>SS-2026-001 — Source-reference audit and evidence register update</title>
+      <description>Public source IDs S01–S14 reconciled across the source directory, evidence register and report. Internal HTTP response observations are disclosed with publication limitations; no finding or confidence assessment is changed.</description>
+      <link>{{ site.url }}{{ site.baseurl }}/changelog/</link>
+      <guid>{{ site.url }}{{ site.baseurl }}/changelog/#source-reference-audit</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>SS-2026-001 — Claim-to-evidence matrix</title>
+      <description>Public matrix showing the sources, assessment level and limitations associated with each principal claim.</description>
+      <link>{{ site.url }}{{ site.baseurl }}/claims/</link>
+      <guid>{{ site.url }}{{ site.baseurl }}/claims/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>SS-2026-001 — Independent verification guide</title>
+      <description>Safe ways for readers to check public source records, technical observations and the investigation's limitations independently.</description>
+      <link>{{ site.url }}{{ site.baseurl }}/verification/</link>
+      <guid>{{ site.url }}{{ site.baseurl }}/verification/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
   </channel>
 </rss>
