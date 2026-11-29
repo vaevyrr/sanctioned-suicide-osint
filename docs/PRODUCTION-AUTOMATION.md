@@ -8,7 +8,7 @@ Add these GitHub Actions secrets under **Settings → Secrets and variables → 
 
 - `CLOUDFLARE_API_TOKEN`: API token scoped to the correct Cloudflare account, with permission to deploy this Worker and read/write the named D1 database.
 - `CLOUDFLARE_ACCOUNT_ID`: Cloudflare account ID.
-- `BACKUP_ENCRYPTION_KEY`: a long random encryption password, stored separately in the team's password manager. Never reuse a Cloudflare/API secret as this password.
+- `BACKUP_ENCRYPTION_KEY`: a randomly generated high-entropy key (at least 32 random bytes), stored separately in the team's password manager. Never reuse a Cloudflare/API secret as this password.
 
 The Worker runtime secrets (`ADMIN_TOKEN`, `RATE_LIMIT_SALT`, and optional `DISCORD_WEBHOOK_URL`, `GOOGLE_SHEETS_URL`, `GOOGLE_SHEETS_TOKEN`) must already be configured in Cloudflare. This workflow does not overwrite them.
 
@@ -18,8 +18,8 @@ Create a GitHub Actions environment named `production`. Configure required revie
 
 1. Open **Actions → Production Worker deployment → Run workflow** on `main`.
 2. For the first run, select `run_migrations=true` and `deploy_worker=false`. Enter `DEPLOY_IBSC_PRODUCTION` exactly.
-3. The workflow validates source, verifies the exact D1 name/UUID, exports the database, encrypts the export, stores only the encrypted backup as a short-lived private workflow artifact, then applies missing migrations.
-4. Review the run and backup artifact. The backup encryption key is required to decrypt it; keep that key outside GitHub.
+3. The workflow validates source, verifies the exact D1 name/UUID, exports the database, encrypts the export, uploads only the encrypted backup artifact, then applies missing migrations.
+4. Keep the encryption key outside GitHub. **Important:** if this repository is public, do not assume workflow artifacts are private; anyone able to access the artifact may obtain the ciphertext. The backup remains protected by the high-entropy encryption key. If the team does not accept storing ciphertext in a public repository's Actions artifacts, do not run the automated migration; take and store the encrypted backup in an approved private location first.
 5. After migrations are verified and authentication has passed a staging CPU test, run again with `run_migrations=false`, `deploy_worker=true`, and `confirm_auth_cpu_test=true`.
 6. The deployment checks `/health` and confirms `/api/auth/me` returns the expected unauthenticated 401 response.
 
