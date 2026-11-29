@@ -193,3 +193,18 @@ body { font-feature-settings: "kern" 1, "liga" 1; }
   .main-nav a[aria-current="page"]::after { margin-top:4px; }
   .article-content { font-size:15px; line-height:1.78; }
 }
+
+
+/* Social profile links in the publication footer */
+.footer-main { grid-template-columns: 1.35fr 1fr 1fr 1fr; gap: 38px; }
+.footer-social a { display:inline-flex; align-items:center; gap:8px; }
+.footer-social a b { color:#f1eee7; font-weight:700; }
+.footer-social a:hover b { color:#fff; }
+@media(max-width:1000px) {
+  .footer-main { grid-template-columns:repeat(2,minmax(0,1fr)); gap:35px 28px; }
+}
+@media(max-width:700px) {
+  .footer-main { grid-template-columns:1fr 1fr; gap:30px 18px; }
+  .footer-identity { grid-column:1/-1; }
+  .footer-column { min-width:0; }
+}
