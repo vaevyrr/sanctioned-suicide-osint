@@ -28,3 +28,8 @@ CREATE TABLE IF NOT EXISTS auth_login_limits (
 );
 ALTER TABLE applications ADD COLUMN account_id TEXT REFERENCES accounts(id);
 CREATE INDEX IF NOT EXISTS idx_applications_account ON applications(account_id);
+
+-- Prevent two simultaneous active applications from being created for one account.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_one_active_application_per_account
+  ON applications(account_id)
+  WHERE account_id IS NOT NULL AND status IN ('pending','reviewing','waitlisted');
