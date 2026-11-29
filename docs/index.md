@@ -62,6 +62,56 @@ permalink: /
   </div>
 </section>
 
+
+<section class="home-section" aria-labelledby="research-tools-title">
+  <div class="section-heading">
+    <div><span class="section-kicker">PUBLIC RECORDS &amp; ACCOUNTABILITY</span><h2 id="research-tools-title">Explore the public record.</h2></div>
+    <p>Supporting pages make the evidence, chronology, publication decisions and reader safeguards easier to review.</p>
+  </div>
+  <div class="publication-grid">
+    <a class="publication-card" href="{{ '/timeline/' | relative_url }}">
+      <span class="card-number">04 / CHRONOLOGY</span><h3>Investigation timeline</h3>
+      <p>Source-documented regulatory events and investigation milestones, with dates and limitations.</p>
+      <span class="card-arrow">View timeline &nbsp; ↗</span>
+    </a>
+    <a class="publication-card" href="{{ '/evidence/' | relative_url }}">
+      <span class="card-number">05 / SOURCES</span><h3>Public evidence register</h3>
+      <p>Principal source families, public locators, collection dates and release boundaries.</p>
+      <span class="card-arrow">Review evidence &nbsp; ↗</span>
+    </a>
+    <a class="publication-card" href="{{ '/transparency/' | relative_url }}">
+      <span class="card-number">06 / OVERSIGHT</span><h3>Transparency log</h3>
+      <p>Publication status, editorial principles, version history and material-change policy.</p>
+      <span class="card-arrow">Read transparency log &nbsp; ↗</span>
+    </a>
+    <a class="publication-card" href="{{ '/contact/' | relative_url }}">
+      <span class="card-number">07 / RESPONSE</span><h3>Contact &amp; right of reply</h3>
+      <p>A defined route for evidence-supported corrections and relevant responses.</p>
+      <span class="card-arrow">Contact the publication &nbsp; ↗</span>
+    </a>
+    <a class="publication-card" href="{{ '/privacy/' | relative_url }}">
+      <span class="card-number">08 / PRIVACY</span><h3>Privacy notice</h3>
+      <p>What the static publication and its hosting or external services may process.</p>
+      <span class="card-arrow">Read privacy notice &nbsp; ↗</span>
+    </a>
+    <a class="publication-card" href="{{ '/accessibility/' | relative_url }}">
+      <span class="card-number">09 / ACCESS</span><h3>Accessibility statement</h3>
+      <p>Current accessibility features, known considerations and feedback route.</p>
+      <span class="card-arrow">Accessibility details &nbsp; ↗</span>
+    </a>
+    <a class="publication-card" href="{{ '/security/' | relative_url }}">
+      <span class="card-number">10 / SECURITY</span><h3>Website security</h3>
+      <p>Responsible reporting guidance and the limits of the static hosting platform.</p>
+      <span class="card-arrow">Security information &nbsp; ↗</span>
+    </a>
+    <a class="publication-card" href="{{ '/feed.xml' | relative_url }}">
+      <span class="card-number">11 / UPDATES</span><h3>RSS feed</h3>
+      <p>Subscribe using an RSS reader to follow publication updates.</p>
+      <span class="card-arrow">Open RSS feed &nbsp; ↗</span>
+    </a>
+  </div>
+</section>
+
 <section class="findings-band" aria-labelledby="limits-title">
   <div>
     <span class="section-kicker">READ THE EVIDENCE CAREFULLY</span>
