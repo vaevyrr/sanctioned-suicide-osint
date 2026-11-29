@@ -31,7 +31,12 @@
     applications.replaceChildren();
     if (!token) return;
     if (root.dataset.accountType === "team") {
-      applications.textContent = "Team access is managed by the recruitment administrator.";
+      const note = document.createElement("p");
+      note.textContent = "Your approved team account can access the private recruitment dashboard.";
+      const link = document.createElement("a");
+      link.href = root.dataset.adminUrl;
+      link.textContent = "Open Recruitment Dashboard";
+      applications.append(note, link);
       return;
     }
     const data = await request("/api/my/applications");
