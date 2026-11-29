@@ -15,7 +15,7 @@ A website design change is not automatically a change to the investigation's fin
 
 | Date | Area | Change | Effect on conclusions |
 |---|---|---|---|
-| 29 November 2026 | Public report 1.2 | Published the public-facing investigation report and its stated limitations. | Establishes the initial public edition; does not independently validate every underlying source. |
+| 29 November 2026 | Public report 1.0–1.3 | Published and subsequently revised the public-facing investigation report; the version history in the report records the material editions. | Current public edition is 1.3; see the report for the full version history. |
 | 29 November 2026 | Evidence and methodology | Added the public evidence register, research boundaries, collection-method clarification and confidence terminology. | Makes source families and limitations easier to review. |
 | 29 November 2026 | Public accountability | Added timeline, transparency, corrections, contact/right-of-reply, privacy, accessibility and security information. | Adds publication context and reader safeguards; no new attribution conclusion. |
 | 29 November 2026 | Public research tools | Added a source directory, claim-to-evidence matrix, verification guide and this change log. | Improves traceability; does not introduce new underlying evidence. |
@@ -28,7 +28,7 @@ A website design change is not automatically a change to the investigation's fin
 
 The 29 November 2026 audit reconciled source IDs S01–S14 across the source directory, evidence register and both report copies. It also clarified that the distinctive 451 wording comparison relies on an investigator-held capture whose exact collection date, request path and response metadata are not included in the public release. The later live requests returned Cloudflare 403 challenge responses and did not reproduce that 451 wording. This is a material reproducibility limitation; it does not add evidence or change the stated confidence assessment.
 
-## How future entries will be handled
+| 29 November 2026 | Public accountability additions | Added investigation scope, reproducibility log, public evidence integrity manifest, reader safety guidance and a structured challenge-review process. | Improves transparency and reader safeguards; no new underlying evidence or attribution conclusion. |\n| 29 November 2026 | Public identity riddle | Added a clearly separate, optional riddle referring only to the investigator's public creator identity. | Community side activity only; unrelated to the investigation's evidence and conclusions. |\n\n## How future entries will be handled
 
 A material entry should state:
 
