@@ -7,7 +7,7 @@ function response(data, status = 200, headers = {}) {
 }
 function corsHeaders(origin, env) {
   if (origin !== env.ALLOWED_ORIGIN) return {};
-  return { "access-control-allow-origin": env.ALLOWED_ORIGIN, "access-control-allow-methods": "GET,POST,PATCH,OPTIONS", "access-control-allow-headers": "content-type,authorization", "vary": "Origin" };
+  return { "access-control-allow-origin": env.ALLOWED_ORIGIN, "access-control-allow-methods": "GET,POST,PATCH,OPTIONS", "access-control-allow-headers": "content-type,authorization,x-reviewer-label", "vary": "Origin" };
 }
 function clean(value, max = 2000) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
@@ -28,13 +28,13 @@ function makeReference() {
 }
 
 // D1 is the source of truth. Sheets is a private convenience copy for reviewers.
-async function syncApplicationToSheets(env, application) {
+async function syncApplicationToSheets(env, application, action = "upsert") {
   if (!env.GOOGLE_SHEETS_URL || !env.GOOGLE_SHEETS_TOKEN) return false;
   try {
     const result = await fetch(env.GOOGLE_SHEETS_URL, {
       method: "POST",
       headers: { "content-type": "application/json" },
-      body: JSON.stringify({ token: env.GOOGLE_SHEETS_TOKEN, application }),
+      body: JSON.stringify({ token: env.GOOGLE_SHEETS_TOKEN, action, application }),
       redirect: "follow"
     });
     if (!result.ok) return false;
@@ -124,7 +124,41 @@ export default {
       return response({ applications: (result.results || []).map(row => ({ ...row, roles: JSON.parse(row.roles || "[]") })) }, 200, cors);
     }
 
+    if (url.pathname === "/api/admin/audit" && request.method === "GET") {
+      if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
+      const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 100, 1), 300);
+      const result = await env.DB.prepare("SELECT id, application_reference, action, from_status, to_status, actor_label, created_at FROM admin_audit ORDER BY created_at DESC LIMIT ?").bind(limit).all();
+      return response({ events: result.results || [] }, 200, cors);
+    }
+
+    const syncMatch = url.pathname.match(/^\/api\/admin\/applications\/([a-f0-9-]+)\/sync$/i);
+    if (syncMatch && request.method === "POST") {
+      if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
+      const item = await env.DB.prepare("SELECT * FROM applications WHERE id = ?").bind(syncMatch[1]).first();
+      if (!item) return response({ error: "Application not found." }, 404, cors);
+      const synced = await syncApplicationToSheets(env, { ...item, roles: JSON.parse(item.roles || "[]"), standards_agreed: Boolean(item.standards_agreed) });
+      if (!synced) return response({ error: "Google Sheets sync failed. The D1 record remains safe; check the receiver URL, secret and Apps Script deployment." }, 503, cors);
+      await env.DB.prepare("INSERT INTO admin_audit (id, application_reference, action, actor_label, created_at) VALUES (?, ?, ?, ?, ?)").bind(crypto.randomUUID(), item.reference, "sheets_sync_retried", clean(request.headers.get("x-reviewer-label"), 80) || "authorised reviewer", new Date().toISOString()).run();
+      return response({ ok: true }, 200, cors);
+    }
+
     const match = url.pathname.match(/^\/api\/admin\/applications\/([a-f0-9-]+)$/i);
+    if (match && request.method === "DELETE") {
+      if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
+      const item = await env.DB.prepare("SELECT id, reference, status FROM applications WHERE id = ?").bind(match[1]).first();
+      if (!item) return response({ error: "Application not found." }, 404, cors);
+      const now = new Date().toISOString();
+      const actor = clean(request.headers.get("x-reviewer-label"), 80) || "authorised reviewer";
+      await env.DB.prepare("INSERT INTO admin_audit (id, application_reference, action, from_status, actor_label, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(crypto.randomUUID(), item.reference, "application_deleted", item.status, actor, now).run();
+      await env.DB.prepare("DELETE FROM applications WHERE id = ?").bind(match[1]).run();
+      const sheetDeleted = await syncApplicationToSheets(env, { reference: item.reference }, "delete");
+      if (!sheetDeleted && env.GOOGLE_SHEETS_URL && env.GOOGLE_SHEETS_TOKEN) {
+        console.warn("Google Sheets deletion sync failed for application reference", item.reference);
+        return response({ ok: true, warning: "Deleted from D1, but the spreadsheet copy could not be confirmed. Remove that row manually." }, 200, cors);
+      }
+      return response({ ok: true }, 200, cors);
+    }
+
     if (match && request.method === "PATCH") {
       if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
       let body;
@@ -132,9 +166,13 @@ export default {
       const status = clean(body.status, 30);
       const notes = clean(body.reviewer_notes, 4000);
       if (!STATUSES.has(status)) return response({ error: "Invalid status." }, 400, cors);
+      const before = await env.DB.prepare("SELECT reference, status FROM applications WHERE id = ?").bind(match[1]).first();
+      if (!before) return response({ error: "Application not found." }, 404, cors);
+      const now = new Date().toISOString();
       const result = await env.DB.prepare("UPDATE applications SET status = ?, reviewer_notes = ?, updated_at = ? WHERE id = ?")
-        .bind(status, notes, new Date().toISOString(), match[1]).run();
+        .bind(status, notes, now, match[1]).run();
       if (!result.meta?.changes) return response({ error: "Application not found." }, 404, cors);
+      await env.DB.prepare("INSERT INTO admin_audit (id, application_reference, action, from_status, to_status, actor_label, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(crypto.randomUUID(), before.reference, "application_review_updated", before.status, status, clean(request.headers.get("x-reviewer-label"), 80) || "authorised reviewer", now).run();
       const updated = await env.DB.prepare("SELECT * FROM applications WHERE id = ?").bind(match[1]).first();
       if (updated) {
         const sheetsSynced = await syncApplicationToSheets(env, {
