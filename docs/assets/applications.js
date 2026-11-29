@@ -76,7 +76,11 @@
       }
 
       result.dataset.state = "error";
-      if (response.status === 400) {
+      if (response.status === 409) {
+        result.textContent = body.error || "You already have an active application.";
+      } else if (response.status === 401) {
+        result.textContent = "Your applicant session has expired. Please sign in again and resubmit.";
+      } else if (response.status === 400) {
         result.textContent = "Some application details are missing or invalid. Please review the required fields and try again.";
       } else if (response.status === 403) {
         result.textContent = "The application service rejected this website origin. Please contact the site administrator; your application was not submitted.";
