@@ -9,11 +9,6 @@ markdown: kramdown
 permalink: pretty
 twitter:
   card: summary_large_image
-defaults:
-  - scope:
-      path: ""
-    values:
-      image: "/assets/ss-2026-001-social-preview.jpg"
 social:
   name: "Elarumi"
   links:
