@@ -135,6 +135,17 @@ export default {
       const result = await env.DB.prepare("UPDATE applications SET status = ?, reviewer_notes = ?, updated_at = ? WHERE id = ?")
         .bind(status, notes, new Date().toISOString(), match[1]).run();
       if (!result.meta?.changes) return response({ error: "Application not found." }, 404, cors);
+      const updated = await env.DB.prepare("SELECT * FROM applications WHERE id = ?").bind(match[1]).first();
+      if (updated) {
+        const sheetsSynced = await syncApplicationToSheets(env, {
+          ...updated,
+          roles: JSON.parse(updated.roles || "[]"),
+          standards_agreed: Boolean(updated.standards_agreed)
+        });
+        if (!sheetsSynced && env.GOOGLE_SHEETS_URL && env.GOOGLE_SHEETS_TOKEN) {
+          console.warn("Google Sheets status sync failed for application reference", updated.reference);
+        }
+      }
       return response({ ok: true }, 200, cors);
     }
 
