@@ -786,7 +786,7 @@ support the safety, dignity and wellbeing of people affected by suicide
 and self-harm.
 
 **Report:** Case SS-2026-001\
-**Version:** Public edition 1.0\
+**Version:** Public edition 1.3\
 **Report date:** 29 November 2026\
 **Prepared by:** Elarumi
 
