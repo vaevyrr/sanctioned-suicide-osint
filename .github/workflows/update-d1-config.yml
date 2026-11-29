@@ -38,13 +38,15 @@ jobs:
     steps:
       - name: Require the main branch for changes
         if: inputs.apply
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
         shell: bash
         run: |
           if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
             echo "::error::Run this workflow on the main branch when applying changes."
             exit 1
           fi
-          if [[ "${{ inputs.confirmation }}" != "UPDATE_DATABASE_CONFIG" ]]; then
+          if [[ "$CONFIRMATION" != "UPDATE_DATABASE_CONFIG" ]]; then
             echo "::error::Confirmation text did not match. No changes made."
             exit 1
           fi
