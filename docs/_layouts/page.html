@@ -1,23 +1,19 @@
 ---
 layout: default
 ---
-<article class="content-shell{% if page.url == '/' %} home-shell{% endif %}">
+<article class="page-wrap{% if page.url == '/' %} is-home{% endif %}">
   {% unless page.url == '/' %}
-  <header class="page-heading">
-    <p class="eyebrow">{% if page.url == '/report/' %}CASE SS-2026-001 · PUBLIC REPORT{% elsif page.url == '/methodology/' %}RESEARCH STANDARD{% elsif page.url == '/corrections/' %}PUBLICATION RECORD{% else %}ELARUMI INVESTIGATION{% endif %}</p>
+  <header class="article-mast">
+    <div class="article-kicker"><span class="kicker-dot"></span>{% if page.url == '/report/' %}CASE FILE / SS-2026-001{% elsif page.url == '/methodology/' %}RESEARCH FRAMEWORK{% elsif page.url == '/corrections/' %}PUBLICATION LOG{% else %}ELARUMI / INVESTIGATIONS{% endif %}</div>
     <h1>{{ page.title | escape }}</h1>
-    {% if page.description %}<p class="page-description">{{ page.description | escape }}</p>{% endif %}
+    {% if page.description %}<p>{{ page.description | escape }}</p>{% endif %}
   </header>
   {% endunless %}
-  {% if page.url == '/' %}
-  <div class="home-content">{{ content }}</div>
-  {% else %}
-  <div class="prose">{{ content }}</div>
-  {% endif %}
+  <div class="{% if page.url == '/' %}home-content{% else %}article-content{% endif %}">{{ content }}</div>
   {% unless page.url == '/' %}
-  <div class="page-end">
-    <a href="{{ '/' | relative_url }}">← Back to overview</a>
-    <a href="https://github.com/vaevyrr/sanctioned-suicide-osint" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
-  </div>
+  <nav class="article-pagination" aria-label="Publication navigation">
+    <a href="{{ '/' | relative_url }}"><span>←</span> Overview</a>
+    <a href="{{ '/report/' | relative_url }}">Read the report <span>→</span></a>
+  </nav>
   {% endunless %}
 </article>
