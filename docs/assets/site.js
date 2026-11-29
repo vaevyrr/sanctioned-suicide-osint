@@ -1,36 +1,27 @@
 (() => {
   const root = document.documentElement;
   const toggle = document.querySelector(".theme-toggle");
-  const backToTop = document.querySelector(".back-to-top");
-  const storedTheme = (() => {
-    try { return localStorage.getItem("elarumi-theme"); } catch (_) { return null; }
-  })();
-
+  const topButton = document.querySelector(".back-to-top");
+  let saved = null;
+  try { saved = localStorage.getItem("elarumi-theme"); } catch (_) {}
+  const prefersDark = window.matchMedia?.("(prefers-color-scheme: dark)").matches;
   const setTheme = (theme) => {
     root.dataset.theme = theme;
     if (toggle) {
-      const isDark = theme === "dark";
-      toggle.setAttribute("aria-pressed", String(isDark));
-      toggle.setAttribute("aria-label", isDark ? "Switch to light theme" : "Switch to dark theme");
+      toggle.setAttribute("aria-pressed", String(theme === "dark"));
+      toggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
       const label = toggle.querySelector(".theme-label");
-      if (label) label.textContent = isDark ? "Dark" : "Light";
+      if (label) label.textContent = theme === "dark" ? "Light" : "Dark";
     }
   };
-
-  const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  setTheme(storedTheme || (systemDark ? "dark" : "light"));
-
+  setTheme(saved || (prefersDark ? "dark" : "light"));
   toggle?.addEventListener("click", () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     setTheme(next);
-    try { localStorage.setItem("elarumi-theme", next); } catch (_) { /* preference storage is optional */ }
+    try { localStorage.setItem("elarumi-theme", next); } catch (_) {}
   });
-
-  const updateTopButton = () => {
-    if (!backToTop) return;
-    backToTop.hidden = window.scrollY < 480;
-  };
-  window.addEventListener("scroll", updateTopButton, { passive: true });
-  updateTopButton();
-  backToTop?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  const onScroll = () => { if (topButton) topButton.hidden = window.scrollY < 500; };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  topButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 })();
