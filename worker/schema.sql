@@ -21,3 +21,10 @@ CREATE INDEX IF NOT EXISTS idx_applications_submitted_at
   ON applications(submitted_at DESC);
 CREATE INDEX IF NOT EXISTS idx_applications_status
   ON applications(status);
+
+CREATE TABLE IF NOT EXISTS submission_limits (
+  ip_hash TEXT NOT NULL,
+  day TEXT NOT NULL,
+  count INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (ip_hash, day)
+);
