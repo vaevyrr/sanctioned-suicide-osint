@@ -26,7 +26,7 @@ async function createSession(env, account, request) {
       await sha256((env.RATE_LIMIT_SALT || "session-ip") + ":" + (request.headers.get("CF-Connecting-IP") || "unknown"))).run();
   return { token, expires_at: expires };
 }
-async function getSession(request, env) {
+export async function getSession(request, env) {
   const auth = request.headers.get("authorization") || "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   if (!/^[a-f0-9]{64}$/i.test(token)) return null;
