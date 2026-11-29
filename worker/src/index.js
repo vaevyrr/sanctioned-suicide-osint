@@ -21,7 +21,7 @@ function validUrl(value) {
 }
 async function admin(request, env) {
   const token = request.headers.get("authorization") || "";
-  if (env.ADMIN_TOKEN && token === `Bearer ${env.ADMIN_TOKEN}`) return true;
+  if (env.ADMIN && token === `Bearer ${env.ADMIN}`) return true;
   const session = await getSession(request, env);
   return Boolean(session && session.account_type === "team" && session.status === "active");
 }
@@ -83,7 +83,7 @@ export default {
       // Limit repeat submissions without storing raw IP addresses.
       const sourceIp = request.headers.get("CF-Connecting-IP") || "";
       if (sourceIp) {
-        const salt = env.RATE_LIMIT_SALT || env.ADMIN_TOKEN || "elarumi-application-rate-limit";
+        const salt = env.RATE_LIMIT_SALT || env.ADMIN || "elarumi-application-rate-limit";
         const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(salt + ":" + sourceIp));
         const ipHash = Array.from(new Uint8Array(digest), b => b.toString(16).padStart(2, "0")).join("");
         const day = new Date().toISOString().slice(0, 10);
@@ -163,7 +163,7 @@ export default {
 
     const match = url.pathname.match(/^\/api\/admin\/applications\/([a-f0-9-]+)$/i);
     if (match && request.method === "DELETE") {
-      if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) return response({ error: "Only the administrator can delete applications." }, 403, cors);
+      if (!env.ADMIN || request.headers.get("authorization") !== `Bearer ${env.ADMIN}`) return response({ error: "Only the administrator can delete applications." }, 403, cors);
       const item = await env.DB.prepare("SELECT id, reference, status FROM applications WHERE id = ?").bind(match[1]).first();
       if (!item) return response({ error: "Application not found." }, 404, cors);
       const now = new Date().toISOString();
