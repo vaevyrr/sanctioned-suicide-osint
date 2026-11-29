@@ -1,0 +1,43 @@
+---
+layout: page
+title: "Investigation Change Log"
+description: "A public record of material report, evidence, methodology and website changes for SS-2026-001."
+permalink: /changelog/
+---
+
+## Purpose
+
+This log records material changes to the public investigation. It complements the Git commit history, which records repository changes at file level.
+
+A website design change is not automatically a change to the investigation's findings. Only material changes to evidence, interpretation, confidence, corrections or publication scope should be recorded here.
+
+## Public change log
+
+| Date | Area | Change | Effect on conclusions |
+|---|---|---|---|
+| 29 November 2026 | Public report 1.2 | Published the public-facing investigation report and its stated limitations. | Establishes the initial public edition; does not independently validate every underlying source. |
+| 29 November 2026 | Evidence and methodology | Added the public evidence register, research boundaries, collection-method clarification and confidence terminology. | Makes source families and limitations easier to review. |
+| 29 November 2026 | Public accountability | Added timeline, transparency, corrections, contact/right-of-reply, privacy, accessibility and security information. | Adds publication context and reader safeguards; no new attribution conclusion. |
+| 29 November 2026 | Public research tools | Added a source directory, claim-to-evidence matrix, verification guide and this change log. | Improves traceability; does not introduce new underlying evidence. |
+| 29 November 2026 | Report access | Added a print-friendly report access guide. | Provides a free browser-based route to save the report as PDF; no change to findings. |
+
+## How future entries will be handled
+
+A material entry should state:
+
+1. The date the change was made.
+2. The affected report section, claim or evidence reference.
+3. What changed and why.
+4. The source or record supporting the change.
+5. Whether the confidence assessment or overall conclusion changed.
+6. The report version, where appropriate.
+
+If a material error is found, the correction should be described plainly. The original repository history should remain available; changes should not be silently rewritten to make the record appear cleaner.
+
+## Version and repository history
+
+The public report's current edition is identified on the [report page]({{ '/report/' | relative_url }}). The [GitHub commit history](https://github.com/vaevyrr/sanctioned-suicide-osint/commits/main/) provides the underlying sequence of committed changes.
+
+*Version history is not a victory lap. It is the audit trail—and unlike a vague “updated recently” label, it gives readers something concrete to check.*
+
+For formal corrections, use the [corrections page]({{ '/corrections/' | relative_url }}).
