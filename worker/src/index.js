@@ -1,3 +1,5 @@
+import { handleAuth, getSession } from "./auth.js";
+
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 const STATUSES = new Set(["pending", "reviewing", "waitlisted", "accepted", "declined"]);
 const ROLES = new Set(["Open-source Research", "Source Verification", "Research Writing", "Technical Research", "Website Development", "Editorial Review", "Community Support"]);
@@ -17,9 +19,11 @@ function validUrl(value) {
   try { const u = new URL(value); return ["https:", "http:"].includes(u.protocol) ? u.toString().slice(0, 500) : null; }
   catch { return null; }
 }
-function admin(request, env) {
+async function admin(request, env) {
   const token = request.headers.get("authorization") || "";
-  return Boolean(env.ADMIN_TOKEN && token === `Bearer ${env.ADMIN_TOKEN}`);
+  if (env.ADMIN_TOKEN && token === `Bearer ${env.ADMIN_TOKEN}`) return true;
+  const session = await getSession(request, env);
+  return Boolean(session && session.account_type === "team" && session.status === "active");
 }
 function makeReference() {
   // 128 bits of randomness makes public reference guessing impractical.
@@ -53,10 +57,14 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: { ...cors, "access-control-max-age": "86400" } });
     if (origin && origin !== env.ALLOWED_ORIGIN) return response({ error: "Origin not allowed." }, 403);
     const url = new URL(request.url);
+    const authResponse = await handleAuth(request, env, url, cors);
+    if (authResponse) return authResponse;
 
     if (url.pathname === "/health" && request.method === "GET") return response({ ok: true, service: "Elarumi Investigates applications" }, 200, cors);
 
     if (url.pathname === "/api/applications" && request.method === "POST") {
+      const applicant = await getSession(request, env);
+      if (!applicant || applicant.account_type !== "applicant") return response({ error: "Create an applicant account and sign in before submitting an application." }, 401, cors);
       let body;
       try { body = await request.json(); } catch { return response({ error: "Invalid request." }, 400, cors); }
       // Honeypot: quietly accept bots without storing their submission.
@@ -84,21 +92,25 @@ export default {
           ON CONFLICT(ip_hash, day) DO UPDATE SET count = count + 1 RETURNING count`).bind(ipHash, day).first();
         if (limited && limited.count > 5) return response({ error: "Submission limit reached. Please try again tomorrow." }, 429, cors);
       }
+      const activeApplication = await env.DB.prepare("SELECT reference FROM applications WHERE account_id = ? AND status IN ('pending','reviewing','waitlisted') LIMIT 1").bind(applicant.id).first();
+      if (activeApplication) return response({ error: "You already have an application under review (" + activeApplication.reference + "). Please wait for a decision before submitting another." }, 409, cors);
       const now = new Date().toISOString();
       const reference = makeReference();
       const id = crypto.randomUUID();
       const application = {
-        id, reference, submitted_at: now, updated_at: now,
+        id, account_id: applicant.id, reference, submitted_at: now, updated_at: now,
         discord_username: discord, preferred_name: preferred, roles,
         introduction: intro, skills, examples_url: examples || "",
         availability, collaboration, standards_agreed: true, status: "pending"
       };
       try {
         await env.DB.prepare(`INSERT INTO applications
-          (id, reference, submitted_at, updated_at, discord_username, preferred_name, roles, introduction, skills, examples_url, availability, collaboration, standards_agreed, status)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'pending')`)
-          .bind(id, reference, now, now, discord, preferred, JSON.stringify(roles), intro, skills, examples || "", availability, collaboration).run();
+          (id, account_id, reference, submitted_at, updated_at, discord_username, preferred_name, roles, introduction, skills, examples_url, availability, collaboration, standards_agreed, status)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'pending')`)
+          .bind(id, applicant.id, reference, now, now, discord, preferred, JSON.stringify(roles), intro, skills, examples || "", availability, collaboration).run();
       } catch (e) {
+        if (String(e).includes("UNIQUE")) return response({ error: "You already have an active application. Please wait for a decision before submitting another." }, 409, cors);
+        console.error("Application insert failed", e);
         return response({ error: "We could not save your application. Please try again later." }, 503, cors);
       }
 
@@ -118,7 +130,7 @@ export default {
     }
 
     if (url.pathname === "/api/admin/applications" && request.method === "GET") {
-      if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
+      if (!(await admin(request, env))) return response({ error: "Unauthorised." }, 401, cors);
       const status = url.searchParams.get("status");
       const query = status && STATUSES.has(status)
         ? env.DB.prepare("SELECT * FROM applications WHERE status = ? ORDER BY submitted_at DESC LIMIT 300").bind(status)
@@ -128,7 +140,7 @@ export default {
     }
 
     if (url.pathname === "/api/admin/audit" && request.method === "GET") {
-      if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
+      if (!(await admin(request, env))) return response({ error: "Unauthorised." }, 401, cors);
       const limit = Math.min(Math.max(Number(url.searchParams.get("limit")) || 100, 1), 300);
       const result = await env.DB.prepare("SELECT id, application_reference, action, from_status, to_status, actor_label, created_at FROM admin_audit ORDER BY created_at DESC LIMIT ?").bind(limit).all();
       return response({ events: result.results || [] }, 200, cors);
@@ -136,7 +148,7 @@ export default {
 
     const syncMatch = url.pathname.match(/^\/api\/admin\/applications\/([a-f0-9-]+)\/sync$/i);
     if (syncMatch && request.method === "POST") {
-      if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
+      if (!(await admin(request, env))) return response({ error: "Unauthorised." }, 401, cors);
       const item = await env.DB.prepare("SELECT * FROM applications WHERE id = ?").bind(syncMatch[1]).first();
       if (!item) return response({ error: "Application not found." }, 404, cors);
       const synced = await syncApplicationToSheets(env, { ...item, roles: JSON.parse(item.roles || "[]"), standards_agreed: Boolean(item.standards_agreed) });
@@ -151,7 +163,7 @@ export default {
 
     const match = url.pathname.match(/^\/api\/admin\/applications\/([a-f0-9-]+)$/i);
     if (match && request.method === "DELETE") {
-      if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
+      if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== `Bearer ${env.ADMIN_TOKEN}`) return response({ error: "Only the administrator can delete applications." }, 403, cors);
       const item = await env.DB.prepare("SELECT id, reference, status FROM applications WHERE id = ?").bind(match[1]).first();
       if (!item) return response({ error: "Application not found." }, 404, cors);
       const now = new Date().toISOString();
@@ -169,7 +181,7 @@ export default {
     }
 
     if (match && request.method === "PATCH") {
-      if (!admin(request, env)) return response({ error: "Unauthorised." }, 401, cors);
+      if (!(await admin(request, env))) return response({ error: "Unauthorised." }, 401, cors);
       let body;
       try { body = await request.json(); } catch { return response({ error: "Invalid request." }, 400, cors); }
       const status = clean(body.status, 30);

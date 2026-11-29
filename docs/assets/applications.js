@@ -18,6 +18,13 @@
     event.preventDefault();
     if (!form.reportValidity()) return;
 
+    const sessionToken = sessionStorage.getItem("elarumi_session") || "";
+    if (!sessionToken) {
+      result.dataset.state = "error";
+      result.textContent = "Please sign in to your applicant account before submitting. Open the Account page to register or sign in.";
+      result.focus();
+      return;
+    }
     const data = new FormData(form);
     const roles = data.getAll("roles");
     const payload = {
@@ -47,7 +54,7 @@
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sessionToken },
         body: JSON.stringify(payload),
         credentials: "omit",
         mode: "cors"
@@ -69,7 +76,11 @@
       }
 
       result.dataset.state = "error";
-      if (response.status === 400) {
+      if (response.status === 409) {
+        result.textContent = body.error || "You already have an active application.";
+      } else if (response.status === 401) {
+        result.textContent = "Your applicant session has expired. Please sign in again and resubmit.";
+      } else if (response.status === 400) {
         result.textContent = "Some application details are missing or invalid. Please review the required fields and try again.";
       } else if (response.status === 403) {
         result.textContent = "The application service rejected this website origin. Please contact the site administrator; your application was not submitted.";

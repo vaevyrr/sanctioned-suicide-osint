@@ -5,6 +5,10 @@ on:
     paths:
       - "worker/**"
       - "docs/assets/admin.js"
+      - "docs/assets/account.js"
+      - "docs/assets/applications.js"
+      - "docs/account.md"
+      - "docs/apply.md"
       - ".github/workflows/worker-validation.yml"
   pull_request:
     paths:
@@ -26,15 +30,25 @@ jobs:
           node-version: "22"
       - name: Check Worker JavaScript syntax
         run: node --check worker/src/index.js
+      - name: Check authentication module syntax
+        run: node --check worker/src/auth.js
+      - name: Check account portal JavaScript syntax
+        run: node --check docs/assets/account.js
+      - name: Verify Worker module imports and named exports
+        run: |
+          node --experimental-default-type=module -e "import('./worker/src/index.js').then(m => { if (typeof m.default?.fetch !== 'function') process.exit(1); })"
       - name: Check Google Apps Script syntax
         run: node --check worker/google-apps-script.js
       - name: Check private dashboard JavaScript syntax
         run: node --check docs/assets/admin.js
       - name: Check D1 schema and migration SQL
         run: |
-          sqlite3 :memory: < worker/schema.sql
-          sqlite3 :memory: < worker/schema.sql
-          sqlite3 :memory: < worker/migrations/0002_admin_audit.sql
+          sqlite3 :memory: <<'SQL'
+          .read worker/schema.sql
+          .read worker/migrations/0002_admin_audit.sql
+          .read worker/migrations/0003_accounts.sql
+          PRAGMA foreign_key_check;
+          SQL
       - name: Confirm application reference formats agree
         run: |
           grep -F 'const bytes = new Uint8Array(16)' worker/src/index.js

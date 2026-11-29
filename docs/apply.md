@@ -33,7 +33,7 @@ Access to sensitive or unpublished material is never automatic. It is limited to
 
 ## Application form
 
-Complete the form below. Please provide only information needed to assess your application.
+You must [create an applicant account or sign in]({{ '/account/' | relative_url }}) before submitting. Your application will be linked to your account so you can check its reference and review status later. Complete the form below using only information needed to assess your application.
 
 <div class="application-notice">
   **Privacy and safety:** Do not submit passwords, identity documents, home addresses, private records, financial information or sensitive personal information. Do not include information about other people. Applications are visible only to authorised recruitment reviewers.

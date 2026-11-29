@@ -3,6 +3,9 @@
   if (!root) return;
   const endpoint = root.dataset.apiBase.replace(/\/$/, "");
   const login = root.querySelector("[data-admin-login]");
+  const teamLogin = root.querySelector("[data-team-login]");
+  const accountManagement = root.querySelector("[data-account-management]");
+  const accountsList = root.querySelector("[data-admin-accounts]");
   const tokenInput = root.querySelector("[data-admin-token]");
   const reviewerInput = root.querySelector("[data-reviewer-label]");
   const message = root.querySelector("[data-admin-message]");
@@ -43,6 +46,32 @@
     b.type = "button";
     b.addEventListener("click", action);
     return b;
+  };
+  const loadAccounts = async () => {
+    const data = await request("/api/admin/accounts");
+    accountsList.replaceChildren();
+    if (!data.accounts.length) { accountsList.append(element("p", "No team access requests.")); return; }
+    for (const account of data.accounts) {
+      const card = element("article", null, "application-record");
+      card.append(element("h3", account.display_name + " · " + account.status));
+      card.append(element("p", account.email + " · " + account.account_type + " · " + new Date(account.created_at).toLocaleString()));
+      if (account.account_type === "team" && account.status === "pending") {
+        card.append(button("Approve team access", async () => {
+          try { await request("/api/admin/accounts/" + encodeURIComponent(account.id), { method: "PATCH", body: JSON.stringify({ status: "active" }) }); say("Approved " + account.email + "."); await loadAccounts(); }
+          catch (error) { say(error.message); }
+        }));
+        card.append(button("Reject request", async () => {
+          try { await request("/api/admin/accounts/" + encodeURIComponent(account.id), { method: "PATCH", body: JSON.stringify({ status: "rejected" }) }); say("Rejected " + account.email + "."); await loadAccounts(); }
+          catch (error) { say(error.message); }
+        }, "admin-danger"));
+      } else if (account.account_type === "team" && account.status === "active") {
+        card.append(button("Suspend team access", async () => {
+          try { await request("/api/admin/accounts/" + encodeURIComponent(account.id), { method: "PATCH", body: JSON.stringify({ status: "suspended" }) }); say("Suspended " + account.email + "."); await loadAccounts(); }
+          catch (error) { say(error.message); }
+        }, "admin-danger"));
+      }
+      accountsList.append(card);
+    }
   };
   const loadAudit = async () => {
     const data = await request("/api/admin/audit?limit=100");
@@ -156,6 +185,10 @@
     try {
       await load();
       await loadAudit();
+      const isAdminKey = Boolean(tokenInput.value.trim());
+      teamLogin.hidden = true;
+      accountManagement.hidden = !isAdminKey;
+      if (isAdminKey) await loadAccounts().catch(() => say("Applications loaded; account management is unavailable."));
       tokenInput.value = "";
       login.hidden = true;
       controls.hidden = false;
@@ -164,15 +197,43 @@
       say("Access denied or the admin service is unavailable. Check the key and Worker deployment.");
     }
   });
+  teamLogin.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const data = new FormData(teamLogin);
+    const button = teamLogin.querySelector('button[type="submit"]');
+    button.disabled = true;
+    try {
+      const res = await fetch(endpoint + "/api/auth/login", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: data.get("email"), password: data.get("password") }), cache: "no-store", credentials: "omit"
+      });
+      const result = await res.json().catch(() => ({}));
+      if (!res.ok || !result.token || result.account.account_type !== "team") throw new Error(result.error || "Team sign-in failed.");
+      token = result.token;
+      reviewer = result.account.display_name;
+      await load();
+      await loadAudit();
+      teamLogin.reset();
+      teamLogin.hidden = true;
+      login.hidden = true;
+      accountManagement.hidden = true;
+      controls.hidden = false;
+      say("Signed in as approved team reviewer.");
+    } catch (error) { token = ""; say(error.message); }
+    finally { button.disabled = false; }
+  });
   statusFilter.addEventListener("change", () => load().catch(error => say(error.message)));
   root.querySelector("[data-refresh]").addEventListener("click", () => load().catch(error => say(error.message)));
   root.querySelector("[data-audit-refresh]").addEventListener("click", () => loadAudit().then(() => say("Audit log refreshed.")).catch(error => say(error.message)));
-  root.querySelector("[data-admin-logout]").addEventListener("click", () => {
+  root.querySelector("[data-admin-logout]").addEventListener("click", async () => {
+    try { await request("/api/auth/logout", { method: "POST" }); } catch (_) {}
     token = "";
     reviewer = "";
     list.replaceChildren();
     auditList.replaceChildren();
     login.hidden = false;
+    teamLogin.hidden = false;
+    accountManagement.hidden = true;
     controls.hidden = true;
     say("Signed out. The access key was cleared from page memory.");
   });
