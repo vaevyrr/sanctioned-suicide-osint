@@ -37,6 +37,10 @@ Do not deploy the GitHub Pages form changes before the Worker and D1 migration a
 
 No new secrets are required. Existing ADMIN_TOKEN and RATE_LIMIT_SALT are reused. Apply migration before deploying the Worker.
 
+## Free-tier performance check
+
+Cloudflare Workers Free currently has a 10 ms CPU-time limit per request. Password derivation uses Web Crypto PBKDF2 with 310,000 iterations; measure a real registration and login on the deployed Worker and inspect Worker CPU-time metrics before opening registration publicly. If it consistently exceeds the Free limit, do not weaken the password hash silently or upgrade to a paid plan without approval; pause launch and choose an authentication design that fits the free-tier budget.
+
 ## Test checklist
 
 1. Register an applicant account and sign in.
