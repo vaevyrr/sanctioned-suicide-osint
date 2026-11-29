@@ -22,6 +22,14 @@ The application form may collect:
 
 Please do not submit passwords, identity documents, home addresses, financial information, private records, sensitive personal information or information about other people.
 
+## Accounts and authentication
+
+Applicants may create an account using a display name, email address and password. Email addresses are currently used as account identifiers and are **not verified** because no outbound email delivery service is configured. Passwords are not stored in plaintext: the service stores a salted PBKDF2-derived password hash. Successful sign-ins create random bearer sessions that expire after seven days. Session tokens are held in the current browser tab's session storage and are cleared on sign-out or when that tab is closed; they are not placed in persistent local storage. Anyone with access to the same active browser tab may be able to use its signed-in session. Keep devices private and sign out on shared devices.
+
+Applicants can see only the application references and statuses linked to their own account. New applications require an active applicant account. One active application per account is permitted at a time. Team account requests remain pending until an administrator approves them. Approved team accounts can review applications; only the administrator key can approve team access or delete application records.
+
+Self-service password reset and email verification are not currently available. If you lose access, contact the project administrator using the published contact channel. Never send your password to anyone.
+
 ## How application information is used
 
 Application information is used only to:
