@@ -398,3 +398,63 @@ body, main, .page-wrap, .article-content, .home-content {
   }
   .article-content table th { background:#eee !important; }
 }
+
+
+/* Table contrast hotfix: explicitly pair foreground and background in both themes */
+html[data-theme="dark"] .article-content table,
+html[data-theme="dark"] .article-content table tbody,
+html[data-theme="dark"] .article-content table tr,
+html[data-theme="dark"] .article-content table td {
+  color:#f0eee8 !important;
+}
+html[data-theme="dark"] .article-content table {
+  background:#191c1f !important;
+  border-color:#485055 !important;
+}
+html[data-theme="dark"] .article-content table thead tr,
+html[data-theme="dark"] .article-content table thead th {
+  color:#f7f4ed !important;
+  background:#30363a !important;
+}
+html[data-theme="dark"] .article-content table tbody tr,
+html[data-theme="dark"] .article-content table tbody tr:nth-child(odd),
+html[data-theme="dark"] .article-content table tbody tr:nth-child(even),
+html[data-theme="dark"] .article-content table tbody tr td,
+html[data-theme="dark"] .article-content table tbody tr:nth-child(odd) td,
+html[data-theme="dark"] .article-content table tbody tr:nth-child(even) td {
+  color:#f0eee8 !important;
+  background:#191c1f !important;
+}
+html[data-theme="dark"] .article-content table tbody tr:nth-child(even) td {
+  background:#252b2f !important;
+}
+html[data-theme="dark"] .article-content table tbody tr:hover td {
+  color:#ffffff !important;
+  background:#343c41 !important;
+}
+html[data-theme="dark"] .article-content table :is(code,a) {
+  color:#ffd0d2 !important;
+}
+html[data-theme="light"] .article-content table,
+html:not([data-theme="dark"]) .article-content table {
+  color:#17191b !important;
+  background:#fbfaf7 !important;
+}
+html[data-theme="light"] .article-content table thead th,
+html:not([data-theme="dark"]) .article-content table thead th {
+  color:#17191b !important;
+  background:#e3e0d8 !important;
+}
+html[data-theme="light"] .article-content table tbody tr td,
+html:not([data-theme="dark"]) .article-content table tbody tr td {
+  color:#17191b !important;
+  background:#fbfaf7 !important;
+}
+html[data-theme="light"] .article-content table tbody tr:nth-child(even) td,
+html:not([data-theme="dark"]) .article-content table tbody tr:nth-child(even) td {
+  background:#f0eee8 !important;
+}
+html[data-theme="light"] .article-content table :is(th,td),
+html:not([data-theme="dark"]) .article-content table :is(th,td) {
+  border-color:#cbc7be !important;
+}
