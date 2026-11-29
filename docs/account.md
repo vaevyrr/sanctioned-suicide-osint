@@ -14,7 +14,7 @@ Applicants can create an account to submit and track their own application. Team
   **Privacy:** Use a password you do not use elsewhere. Your account email is collected as a contact identifier but is not currently email-verified. Do not submit sensitive personal information.
 </div>
 
-<div class="account-portal" data-account-portal data-api-base="https://elarumi-investigates-applications.xenny8992.workers.dev">
+<div class="account-portal" data-account-portal data-api-base="https://elarumi-investigates-applications.xenny8992.workers.dev" data-admin-url="{{ '/admin/' | relative_url }}">
   <div data-account-forms class="account-grid">
     <form class="public-form" data-account-login>
       <h2>Sign in</h2>
