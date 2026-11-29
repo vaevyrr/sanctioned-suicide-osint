@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /feed.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>{{ site.title | xml_escape }}</title>
+    <description>{{ site.description | xml_escape }}</description>
+    <link>{{ site.url }}{{ site.baseurl }}/</link>
+    <language>{{ site.lang | default: "en-GB" }}</language>
+    <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
+    <item>
+      <title>SS-2026-001 — Public Investigation Report 1.2</title>
+      <description>Public edition 1.2 of the evidence-led investigation report, dated 29 November 2026.</description>
+      <link>{{ site.url }}{{ site.baseurl }}/report/</link>
+      <guid>{{ site.url }}{{ site.baseurl }}/report/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>SS-2026-001 — Methodology and Research Boundaries</title>
+      <description>Collection methods, evidence verification standards, attribution limitations and safety boundaries.</description>
+      <link>{{ site.url }}{{ site.baseurl }}/methodology/</link>
+      <guid>{{ site.url }}{{ site.baseurl }}/methodology/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+  </channel>
+</rss>
