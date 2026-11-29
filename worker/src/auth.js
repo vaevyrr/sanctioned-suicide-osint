@@ -170,6 +170,9 @@ export async function handleAuth(request, env, url, cors) {
     if (account.account_type !== "team") return json({ error: "Only team account requests can be approved here." }, 400, cors);
     await env.DB.prepare("UPDATE accounts SET status=?,updated_at=? WHERE id=?").bind(status, now, account.id).run();
     if (status !== "active") await env.DB.prepare("DELETE FROM auth_sessions WHERE account_id=?").bind(account.id).run();
+    const action = status === "active" ? "team_account_approved" : status === "rejected" ? "team_account_rejected" : "team_account_suspended";
+    await env.DB.prepare("INSERT INTO admin_audit (id, application_reference, action, actor_label, created_at) VALUES (?, ?, ?, ?, ?)")
+      .bind(crypto.randomUUID(), "TEAM:" + account.id, action, "administrator", now).run();
     return json({ ok: true }, 200, cors);
   }
 
