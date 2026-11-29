@@ -50,14 +50,15 @@
   };
   const load = async () => {
     say("Loading applications…");
-    try { const data = await request("/api/admin/applications" + (statusFilter.value ? "?status=" + encodeURIComponent(statusFilter.value) : "")); render(data.applications); say(`${data.applications.length} application(s) loaded.`); }
-    catch (error) { say(error.message); }
+    const data = await request("/api/admin/applications" + (statusFilter.value ? "?status=" + encodeURIComponent(statusFilter.value) : ""));
+    render(data.applications);
+    say(`${data.applications.length} application(s) loaded.`);
   };
   login.addEventListener("submit", async (event) => {
     event.preventDefault(); token = tokenInput.value.trim();
     try { await load(); tokenInput.value = ""; login.hidden = true; root.querySelector("[data-admin-controls]").hidden = false; }
     catch (_) { token = ""; say("Access denied. Check the admin key."); }
   });
-  statusFilter.addEventListener("change", load);
+  statusFilter.addEventListener("change", () => load().catch(error => say(error.message)));
   logout.addEventListener("click", () => { token = ""; list.replaceChildren(); login.hidden = false; root.querySelector("[data-admin-controls]").hidden = true; say("Signed out."); });
 })();
