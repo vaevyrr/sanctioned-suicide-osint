@@ -1,10 +1,10 @@
 # Report 002 — SpiderFoot Findings and Interpretation
 
-This document consolidates the observations from the 511-row SpiderFoot export as summarized during the investigation. It is not a replacement for the original CSV.
+This document consolidates the observations from the supplied 511-row SpiderFoot export. It is an interpretation layer, not a replacement for the original CSV. See `evidence/spiderfoot-export-guide.md` for field definitions, scan details, findings, and caveats.
 
 ## Observation distribution
 
-The largest category was `CO_HOSTED_SITE` (288 of 511 rows). This indicates shared hosting/IP associations returned by the data sources; it does not establish common ownership or control.
+The largest category was `CO_HOSTED_SITE` (288 of 511 rows). This indicates shared hosting/IP associations returned by data sources; it does not establish common ownership or control.
 
 Other leading categories:
 - `BLACKLISTED_INTERNET_NAME`: 24
@@ -54,7 +54,7 @@ Other leading categories:
 - Cloudflare nameservers: `louis.ns.cloudflare.com`, `zara.ns.cloudflare.com`.
 - MX: `mx.yandex.net`.
 - ASN associated with the observed edge addresses: Cloudflare AS13335.
-- Eight hostnames were discovered; see Report 001.
+- Eight hostnames were discovered; see Report 001 and the export guide.
 
 ## HTTP and port observations
 
@@ -74,6 +74,11 @@ Maltiverse reputation flags were associated with shared Cloudflare IPs and older
 
 Internet Archive and Tumblr URLs were returned by account discovery. They are search/match results only. The similarly named `sanctioned-suicide.com` domain is not proven related.
 
-## Data quality note
+## Data quality
 
-The complete raw 511-row CSV was not available to the GitHub connector during this upload. This report preserves the aggregate counts and key findings retained from the prior analysis. Exact row-level data, source fields, timestamps, and all 40 distinct observation types still require the original CSV to be re-uploaded and committed separately after review.
+- The CSV contains 511 rows, 6 columns, 27 modules, and 40 distinct types.
+- Every exported `F/P` value is 0. This is the SpiderFoot export flag, not independent verification.
+- Duplicate or repeated observations can occur across modules.
+- Historical third-party data may be stale or incomplete.
+- Cloudflare shared edge IPs cannot be treated as target origin infrastructure.
+- The raw CSV's SHA-256 is recorded in `evidence/README.md`; the raw CSV itself still needs to be added to the repository as a separate file.
