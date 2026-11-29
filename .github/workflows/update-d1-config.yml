@@ -87,25 +87,45 @@ jobs:
           config = tomllib.loads(original)
           entries = config.get("d1_databases", [])
           if len(entries) != 1 or entries[0].get("binding") != "DB":
-              raise SystemExit("ERROR: Expected exactly one [[d1_databases]] entry with binding = \"DB\". Refusing to guess which entry to change.")
+              raise SystemExit('ERROR: Expected exactly one [[d1_databases]] entry with binding = "DB". Refusing to guess which entry to change.')
 
-          # Replace only the database_name and database_id inside the single D1 block.
-          match = re.search(r"(?ms)^\[\[d1_databases\]\]\s*.*?(?=^\[|\Z)", original)
+          # Do not use \\s* around line endings: it would consume newlines.
+          match = re.search(
+              r"(?ms)^\\[\\[d1_databases\\]\\][ \\t]*\\r?\\n.*?(?=^\\[|\\Z)",
+              original,
+          )
           if not match:
               raise SystemExit("ERROR: Could not safely locate the D1 configuration block.")
 
           block = match.group(0)
-          block, n_name = re.subn(r'(?m)^database_name\s*=\s*".*?"\s*$', f'database_name = "{name}"', block, count=1)
-          block, n_id = re.subn(r'(?m)^database_id\s*=\s*".*?"\s*$', f'database_id = "{database_id}"', block, count=1)
+          block, n_name = re.subn(
+              r'(?m)^database_name[ \\t]*=[ \\t]*".*?"[ \\t]*$',
+              f'database_name = "{name}"',
+              block,
+              count=1,
+          )
+          block, n_id = re.subn(
+              r'(?m)^database_id[ \\t]*=[ \\t]*".*?"[ \\t]*$',
+              f'database_id = "{database_id}"',
+              block,
+              count=1,
+          )
           if n_name != 1 or n_id != 1:
               raise SystemExit("ERROR: Could not find exactly one database_name and database_id in the D1 block.")
 
           updated = original[:match.start()] + block + original[match.end():]
-          # Parse the proposed file again before writing anything.
-          tomllib.loads(updated)
+          parsed = tomllib.loads(updated)
+          updated_entries = parsed.get("d1_databases", [])
+          if (
+              len(updated_entries) != 1
+              or updated_entries[0].get("binding") != "DB"
+              or updated_entries[0].get("database_name") != name
+              or updated_entries[0].get("database_id") != database_id
+          ):
+              raise SystemExit("ERROR: Parsed configuration does not match the requested D1 values.")
 
           print("Proposed D1 configuration:")
-          print(f"  binding      = {entries[0]['binding']}")
+          print(f"  binding       = {updated_entries[0]['binding']}")
           print(f"  database_name = {name}")
           print(f"  database_id   = {database_id}")
 
