@@ -32,6 +32,8 @@ as $$
 declare
   current_count integer;
 begin
+  delete from public.public_form_rate_limits where day < p_day - 14;
+
   insert into public.public_form_rate_limits(key_hash, day, submissions)
   values (p_key_hash, p_day, 1)
   on conflict (key_hash, day)
