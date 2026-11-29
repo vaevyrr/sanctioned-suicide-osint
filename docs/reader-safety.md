@@ -35,6 +35,12 @@ If you encounter either address elsewhere, do not open it or copy it into anothe
 - Do not contact, confront, threaten or attempt to identify people discussed in connection with the subject.
 - If you are reviewing the report for someone else, give them a clear content warning and do not pressure them to read it.
 
+## A personal reflection: a moment that stayed with us
+
+A TikTok shared with the investigation affected Rumi deeply. Rumi has described crying for several minutes after watching it. This is included as a personal reflection about the emotional impact of encountering another person's distress—not as independently verified evidence about the person in the video, their circumstances, or their intentions.
+
+You can read the full reflection and view the original post on the [Human impact page]({{ '/human-impact/' | relative_url }}). The video is embedded there using TikTok's third-party player. You can choose not to play it; you do not need to watch it to understand the investigation.
+
 ## If you need support
 
 If you or someone else may be in immediate danger, contact your local emergency service.
