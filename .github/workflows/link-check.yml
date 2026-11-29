@@ -56,7 +56,9 @@ jobs:
           markdown_link = re.compile(r'!?\[[^\]]*\]\(<?(https?://[^\s)>]+)>?(?:\s+["\'][^)]*["\'])?\)')
           bare_url = re.compile(r'https?://[^\s<>\])}"]+')
 
-          for path in Path(".").rglob("*.md"):
+          for path in Path(".").rglob("*"):
+              if not path.is_file() or path.suffix.lower() not in {".md", ".html", ".yml", ".xml", ".txt"}:
+                  continue
               if any(part in ignored_parts for part in path.parts):
                   continue
               content = path.read_text(encoding="utf-8")
