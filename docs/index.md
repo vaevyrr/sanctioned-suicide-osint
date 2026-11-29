@@ -150,6 +150,10 @@ permalink: /
       <p>Search across public reports, evidence notes, methodology, timelines and accountability records.</p>
       <span class="card-arrow">Search the archive ↗</span>
     </a>
+    <a class="publication-card" href="{{ '/investigations/' | relative_url }}"><span class="card-number">16 / CASE INDEX</span><h3>Investigations directory</h3><p>Browse published cases, scope, publication status and supporting materials.</p><span class="card-arrow">Browse investigations ↗</span></a>
+    <a class="publication-card" href="{{ '/source-map/' | relative_url }}"><span class="card-number">17 / TRACEABILITY</span><h3>Source relationship explorer</h3><p>Follow how cited public source families connect to each proposition, including limitations.</p><span class="card-arrow">Explore relationships ↗</span></a>
+    <a class="publication-card" href="{{ '/reader-dashboard/' | relative_url }}"><span class="card-number">18 / READER TOOLS</span><h3>Reader dashboard</h3><p>Keep a private, browser-local reading list and track pages you have reviewed.</p><span class="card-arrow">Open dashboard ↗</span></a>
+    <a class="publication-card" href="{{ '/publication-operations/' | relative_url }}"><span class="card-number">19 / GOVERNANCE</span><h3>Publication operations</h3><p>Review the editorial checklist, moderation boundaries and secure administration workflow.</p><span class="card-arrow">View operations ↗</span></a>
   </div>
 </section>
 
