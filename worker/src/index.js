@@ -92,6 +92,8 @@ export default {
           ON CONFLICT(ip_hash, day) DO UPDATE SET count = count + 1 RETURNING count`).bind(ipHash, day).first();
         if (limited && limited.count > 5) return response({ error: "Submission limit reached. Please try again tomorrow." }, 429, cors);
       }
+      const activeApplication = await env.DB.prepare("SELECT reference FROM applications WHERE account_id = ? AND status IN ('pending','reviewing','waitlisted') LIMIT 1").bind(applicant.id).first();
+      if (activeApplication) return response({ error: "You already have an application under review (" + activeApplication.reference + "). Please wait for a decision before submitting another." }, 409, cors);
       const now = new Date().toISOString();
       const reference = makeReference();
       const id = crypto.randomUUID();
