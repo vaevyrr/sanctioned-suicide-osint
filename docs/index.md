@@ -145,6 +145,11 @@ permalink: /
     <a class="publication-card" href="{{ '/reader-safety/' | relative_url }}"><span class="card-number">20 / WELLBEING</span><h3>Reader safety</h3><p>Content warnings, safe reading guidance and support information.</p><span class="card-arrow">Read safety guidance ↗</span></a>
     <a class="publication-card" href="{{ '/riddle/' | relative_url }}"><span class="card-number">21 / SIDE QUEST</span><h3>A little riddle</h3><p>A light-hearted clue about the public creator identity. No private identity research invited.</p><span class="card-arrow">Solve the riddle ↗</span></a>
     <a class="publication-card" href="{{ '/outreach/' | relative_url }}"><span class="card-number">22 / EXTERNAL BRIEFING</span><h3>Media &amp; reporting pack</h3><p>Briefings and templates for journalists, regulators, platforms, providers and communities.</p><span class="card-arrow">Open the outreach pack ↗</span></a>
+    <a class="publication-card" href="{{ '/search/' | relative_url }}">
+      <span class="card-number">23 / DISCOVERY</span><h3>Search the publication</h3>
+      <p>Search across public reports, evidence notes, methodology, timelines and accountability records.</p>
+      <span class="card-arrow">Search the archive ↗</span>
+    </a>
   </div>
 </section>
 
