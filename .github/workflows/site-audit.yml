@@ -1,0 +1,47 @@
+name: Website quality audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "README.md"
+      - "scripts/site_audit.py"
+      - ".github/workflows/site-audit.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - "README.md"
+      - "scripts/site_audit.py"
+      - ".github/workflows/site-audit.yml"
+  schedule:
+    - cron: "17 8 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-quality-audit
+  cancel-in-progress: true
+
+jobs:
+  source-audit:
+    name: Routes, version consistency, accessibility and responsive safeguards
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run read-only website audit
+        run: python3 scripts/site_audit.py
+
+      - name: Upload audit script output is available in job log
+        if: always()
+        run: echo "Review the Website quality audit job log for PASS, WARN and FAIL results."
