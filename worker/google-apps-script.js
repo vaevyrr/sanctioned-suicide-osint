@@ -49,7 +49,7 @@ function doPost(e) {
   const a = body.application;
   const action = body.action || "upsert";
   if (action === "delete") {
-    if (!a || typeof a.reference !== "string" || !/^EI-[A-F0-9]{8}$/i.test(a.reference)) {
+    if (!a || typeof a.reference !== "string" || !/^EI-(?:[A-F0-9]{8}|[A-F0-9]{32})$/i.test(a.reference)) {
       return output({ ok: false, error: "Invalid application reference." });
     }
     return deleteApplication(spreadsheetId, a.reference);
@@ -144,7 +144,7 @@ function validateApplication(a) {
   if (!a || typeof a !== "object" || Array.isArray(a)) {
     return "Application payload is missing.";
   }
-  if (typeof a.reference !== "string" || !/^EI-[A-F0-9]{8}$/i.test(a.reference)) {
+  if (typeof a.reference !== "string" || !/^EI-(?:[A-F0-9]{8}|[A-F0-9]{32})$/i.test(a.reference)) {
     return "Invalid application reference.";
   }
   if (typeof a.discord_username !== "string" || !a.discord_username.trim() || a.discord_username.length > 100) {
