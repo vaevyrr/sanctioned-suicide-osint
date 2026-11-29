@@ -1,6 +1,12 @@
 name: Report validation
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/report.md"
+      - "reports/003-full-public-investigation-report.md"
+      - ".github/workflows/report-validation.yml"
   workflow_dispatch:
 
 permissions:
