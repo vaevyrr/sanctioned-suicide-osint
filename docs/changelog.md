@@ -22,6 +22,7 @@ A website design change is not automatically a change to the investigation's fin
 | 29 November 2026 | Report access | Added a print-friendly report access guide. | Provides a free browser-based route to save the report as PDF; no change to findings. |
 | 29 November 2026 | Source-reference audit | Reconciled source IDs S01–S14 across the source directory, evidence register and report; documented the internal HTTP response evidence for C02/C04, separated tool/standards documentation from case evidence and linked S04 to Ofcom's dedicated outcome update. | Corrects source navigation and traceability; no change to the investigation's findings or confidence assessment. |
 | 29 November 2026 | Claim matrix citation review | Removed the unrelated live-DNS reference from C03; the comparison now cites the Ofcom decision and the .net registry record. | Narrows the citation to sources directly relevant to the nameserver comparison. |
+| 29 November 2026 | Public report 1.3 — HTTP wording reproducibility | Clarified that the 451 wording comparison relies on an investigator-held capture whose exact date, request path and response metadata are not included in the public release; distinguished it from the separate 403 Cloudflare challenge responses. | Makes a material public-verification limitation explicit; no new evidence or change to the stated attribution confidence. |
 
 ## How future entries will be handled
 
