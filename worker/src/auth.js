@@ -160,14 +160,14 @@ export async function handleAuth(request, env, url, cors) {
   }
 
   if (path === "/api/admin/accounts" && request.method === "GET") {
-    if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== "Bearer " + env.ADMIN_TOKEN) return json({ error: "Unauthorised." }, 401, cors);
+    if (!env.ADMIN || request.headers.get("authorization") !== "Bearer " + env.ADMIN) return json({ error: "Unauthorised." }, 401, cors);
     const rows = await env.DB.prepare("SELECT id,email,display_name,account_type,status,created_at FROM accounts WHERE account_type='team' ORDER BY created_at DESC LIMIT 200").all();
     return json({ accounts: rows.results || [] }, 200, cors);
   }
 
   const accountMatch = path.match(/^\/api\/admin\/accounts\/([a-f0-9-]+)$/i);
   if (accountMatch && request.method === "PATCH") {
-    if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== "Bearer " + env.ADMIN_TOKEN) return json({ error: "Unauthorised." }, 401, cors);
+    if (!env.ADMIN || request.headers.get("authorization") !== "Bearer " + env.ADMIN) return json({ error: "Unauthorised." }, 401, cors);
     let body;
     try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400, cors); }
     const status = clean(body.status, 20);
