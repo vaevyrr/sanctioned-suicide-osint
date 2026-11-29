@@ -9,6 +9,12 @@ permalink: /timeline/
 
 This chronology distinguishes events described by primary sources from later collection, review and publication activity. Dates are not evidence of causation. Historical records for the separate `.com` domain do not establish affiliation with the `.net` domain.
 
+<div class="table-explorer" data-table-explorer="timeline">
+
+<label class="explorer-search">Filter timeline events
+<input type="search" data-table-filter placeholder="Search dates, events or context…" autocomplete="off"></label>
+<p class="explorer-status" role="status" aria-live="polite">13 documented milestones.</p>
+
 | Date (UTC where stated) | Event | Significance and limitation |
 |---|---|---|
 | 22 March 2019–4 January 2024 | Historical DNS observations for the separate `.com` domain | Third-party observations; not proof of continuous registration, ownership or affiliation. |
@@ -24,6 +30,8 @@ This chronology distinguishes events described by primary sources from later col
 | 28 November 2026 | SpiderFoot export and primary `.net` registration/technical collections reviewed | The export timestamps span 17:40:58–18:01:58 UTC and include an active TCP port-scan module output. |
 | 29 November 2026 | Separate `.com` RDAP/DNS and historical DNS assessment recorded; public report dated | Point-in-time collection and publication date. |
 | 29 November 2026 | Case manifest and report structural/checksum checks completed | Integrity checks do not independently validate every underlying claim. |
+
+</div>
 
 ## Primary regulatory sources
 
