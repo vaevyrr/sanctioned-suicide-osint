@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Read-only source audit for the Elarumi Jekyll website.
 
-Checks page routes, internal page references, report-version consistency,
-and baseline responsive/accessibility safeguards. It does not edit files
-or claim to replace a rendered-browser accessibility/visual review.
+Checks page routes, internal page references, static assets, report-version
+consistency, and baseline responsive/accessibility safeguards. It does not
+replace a rendered-browser accessibility or visual review.
 """
 from pathlib import Path
 import re
@@ -20,16 +20,49 @@ warnings = []
 pages = {}
 route_sources = {}
 
+
 def fail(message):
     errors.append(message)
     print(f"FAIL: {message}")
+
 
 def warn(message):
     warnings.append(message)
     print(f"WARN: {message}")
 
+
 def passed(message):
     print(f"PASS: {message}")
+
+
+def check_local_reference(source, target):
+    """Check a relative_url target as a page, feed, or generated/static asset."""
+    if target == "/feed.xml":
+        return
+
+    # Jekyll compiles main.scss into main.css, so accept the source SCSS file.
+    asset_path = DOCS / target.lstrip("/")
+    if target.endswith("/assets/main.css"):
+        asset_path = DOCS / "assets" / "main.scss"
+    elif target.endswith("/assets/") or target.endswith("/"):
+        asset_path = None
+
+    if asset_path is not None and (
+        target.startswith("/assets/") or Path(target).suffix.lower() in {
+            ".css", ".js", ".svg", ".png", ".jpg", ".jpeg", ".webp",
+            ".ico", ".woff", ".woff2", ".xml", ".json"
+        }
+    ):
+        if asset_path.is_file():
+            passed(f"Static asset {target} referenced by {source} exists.")
+        else:
+            fail(f"Static asset {target} referenced by {source} is missing (checked {asset_path}).")
+        return
+
+    route = target if target.endswith("/") else target + "/"
+    if route not in route_sources:
+        fail(f"Internal page route {route} referenced by {source} has no matching page.")
+
 
 # 1. Discover Jekyll pages and ensure their routes are unique.
 for path in sorted(DOCS.rglob("*.md")):
@@ -59,27 +92,17 @@ if pages:
 else:
     fail("No Jekyll Markdown pages found.")
 
-# 2. Validate local page routes used in Markdown and layout Liquid links.
-routes = set(route_sources)
-missing = []
-for path, text in pages.items():
-    for target in re.findall(r"\]\(\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}\)", text):
-        route = target if target.endswith("/") or target.endswith(".xml") else target + "/"
-        if route not in routes and route not in {"/feed.xml"}:
-            missing.append((path, route))
-for source in [LAYOUT]:
-    if source.exists():
-        text = source.read_text(encoding="utf-8")
-        for target in re.findall(r"\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}", text):
-            route = target if target.endswith("/") or target.endswith(".xml") else target + "/"
-            if route not in routes and route not in {"/feed.xml"}:
-                missing.append((source, route))
-    else:
-        fail(f"Missing layout: {source}")
-for path, route in missing:
-    fail(f"Internal route {route} referenced by {path} has no matching page.")
-if not missing:
-    passed("All discovered internal page routes resolve to a page or the RSS feed.")
+# 2. Validate internal page links and static assets in Markdown and layout.
+for path, page_text in pages.items():
+    for target in re.findall(r"\]\(\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}\)", page_text):
+        check_local_reference(path, target)
+
+if LAYOUT.exists():
+    layout_text = LAYOUT.read_text(encoding="utf-8")
+    for target in re.findall(r"\{\{\s*'([^']+)'\s*\|\s*relative_url\s*\}\}", layout_text):
+        check_local_reference(LAYOUT, target)
+else:
+    fail(f"Missing layout: {LAYOUT}")
 
 # 3. Check the current report version in key publication surfaces.
 version_checks = {
