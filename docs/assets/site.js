@@ -23,6 +23,19 @@
   const onScroll = () => { if (topButton) topButton.hidden = window.scrollY < 500; };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // Quick exit: replace the current history entry and navigate immediately.
+  // This does not close the browser tab or erase browser history.
+  document.querySelectorAll("[data-quick-exit]").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();
+      try {
+        window.location.replace("https://www.google.com/search");
+      } catch (_) {
+        window.location.href = "https://www.google.com/search";
+      }
+    });
+  });
   topButton?.addEventListener("click", () => {
     const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
