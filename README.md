@@ -1,4 +1,4 @@
-# Sanctioned Suicide — OSINT Research
+# Sanctioned Suicide - OSINT Research
 
 Passive, public-source research into the public domain, infrastructure, and public records associated with `sanctioned-suicide.net`.
 
@@ -9,12 +9,12 @@ Passive, public-source research into the public domain, infrastructure, and publ
 
 ## Repository contents
 
-- `reports/001-initial-recon.md` — Initial domain and infrastructure reconnaissance.
-- `reports/002-spiderfoot-findings.md` — Consolidated SpiderFoot observations and cautious interpretation.
-- `reports/003-full-public-investigation-report.md` — Full public-facing investigation report (public edition 1.2), including the red non-endorsement notice, research-purpose and licence notice, source register, timeline, confidence methodology, evidence-release index, collection-method clarification, corrections policy, findings, limitations, and support resources.
-- `evidence/spiderfoot-export-guide.md` — Detailed guide to the SpiderFoot CSV: fields, scan totals, key observations, limitations, and recommended verification.
-- `evidence/README.md` — Evidence inventory and provenance standards.
-- `methodology/README.md` — Collection and verification standards.
+- `reports/001-initial-recon.md` - Initial domain and infrastructure reconnaissance.
+- `reports/002-spiderfoot-findings.md` - Consolidated SpiderFoot observations and cautious interpretation.
+- `reports/003-full-public-investigation-report.md` - Full public-facing investigation report (public edition 1.2), including the red non-endorsement notice, research-purpose and licence notice, source register, timeline, confidence methodology, evidence-release index, collection-method clarification, corrections policy, findings, limitations, and support resources.
+- `evidence/spiderfoot-export-guide.md` - Detailed guide to the SpiderFoot CSV: fields, scan totals, key observations, limitations, and recommended verification.
+- `evidence/README.md` - Evidence inventory and provenance standards.
+- `methodology/README.md` - Collection and verification standards.
 
 ## SpiderFoot scan at a glance
 
