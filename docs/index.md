@@ -112,6 +112,20 @@ permalink: /
   </div>
 </section>
 
+<section class="home-section" aria-labelledby="verification-tools-title">
+  <div class="section-heading">
+    <div><span class="section-kicker">INDEPENDENT SCRUTINY</span><h2 id="verification-tools-title">Check the work.</h2></div>
+    <p>Follow the sources, trace each major claim, review changes and make your own PDF copy. No paid tools or special access required.</p>
+  </div>
+  <div class="publication-grid">
+    <a class="publication-card" href="{{ '/sources/' | relative_url }}"><span class="card-number">12 / REFERENCE</span><h3>Public source directory</h3><p>Primary regulatory records, domain data, archives and technical references.</p><span class="card-arrow">Browse sources ↗</span></a>
+    <a class="publication-card" href="{{ '/claims/' | relative_url }}"><span class="card-number">13 / TRACEABILITY</span><h3>Claim-to-evidence matrix</h3><p>See which sources support each proposition—and what remains unproven.</p><span class="card-arrow">Trace the claims ↗</span></a>
+    <a class="publication-card" href="{{ '/verification/' | relative_url }}"><span class="card-number">14 / REPRODUCIBILITY</span><h3>Independent verification</h3><p>A safe guide to checking public records without targeting people or systems.</p><span class="card-arrow">Verify independently ↗</span></a>
+    <a class="publication-card" href="{{ '/changelog/' | relative_url }}"><span class="card-number">15 / CHANGE CONTROL</span><h3>Investigation change log</h3><p>Material publication changes and whether they affect the conclusions.</p><span class="card-arrow">Review changes ↗</span></a>
+    <a class="publication-card" href="{{ '/print-report/' | relative_url }}"><span class="card-number">16 / PRINT EDITION</span><h3>Save report as PDF</h3><p>Use your browser's built-in print function to create a PDF for free.</p><span class="card-arrow">Print the report ↗</span></a>
+  </div>
+</section>
+
 <section class="findings-band" aria-labelledby="limits-title">
   <div>
     <span class="section-kicker">READ THE EVIDENCE CAREFULLY</span>
