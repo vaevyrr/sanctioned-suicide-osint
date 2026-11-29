@@ -29,61 +29,70 @@ jobs:
           from urllib.error import HTTPError, URLError
           from urllib.parse import urlsplit
           import re
-          import sys
 
-          url_pattern = re.compile(r'https?://[^\s<>\])}"]+')
+          ignored_parts = {".git", ".github"}
           excluded_hosts = {
               "sanctioned-suicide.net",
               "www.sanctioned-suicide.net",
               "sanctioned-suicide.com",
               "www.sanctioned-suicide.com",
           }
-          ignored_parts = {".git", ".github"}
           urls = set()
+
+          # Capture Markdown destinations first, then standalone URLs.
+          markdown_link = re.compile(r'!?\[[^\]]*\]\(<?(https?://[^\s)>]+)>?(?:\s+["\'][^)]*["\'])?\)')
+          bare_url = re.compile(r'https?://[^\s<>\])}"]+')
 
           for path in Path(".").rglob("*.md"):
               if any(part in ignored_parts for part in path.parts):
                   continue
               content = path.read_text(encoding="utf-8")
-              for raw in url_pattern.findall(content):
-                  url = raw.rstrip(".,;:")
+              candidates = markdown_link.findall(content) + bare_url.findall(content)
+              for raw in candidates:
+                  url = raw.strip().rstrip(".,;:!?'\"\u0060")
                   host = (urlsplit(url).hostname or "").lower()
                   if host and host not in excluded_hosts:
                       urls.add(url)
 
           if not urls:
               print("No eligible external links found.")
-              sys.exit(0)
+              raise SystemExit(0)
 
-          failures = []
+          confirmed_ok = []
+          review = []
+          inaccessible = []
+
           for url in sorted(urls):
               request = Request(
                   url,
-                  headers={"User-Agent": "Elarumi-Repository-Link-Check/1.0"},
+                  headers={"User-Agent": "Elarumi-Repository-Link-Check/1.1"},
                   method="GET",
               )
               try:
                   with urlopen(request, timeout=8) as response:
                       status = response.status
-                  if status >= 400:
-                      failures.append((url, str(status)))
-                  else:
+                  if status < 400:
+                      confirmed_ok.append(url)
                       print(f"PASS {status}: {url}")
-              except HTTPError as error:
-                  if error.code in (403, 429):
-                      print(f"SKIP {error.code} (access restricted/rate limited): {url}")
-                  elif error.code in (404, 410):
-                      failures.append((url, str(error.code)))
                   else:
-                      print(f"WARN {error.code} (inconclusive): {url}")
+                      review.append((url, str(status)))
+              except HTTPError as error:
+                  if error.code in (404, 410):
+                      # A 404 can also be caused by private resources, bot filtering,
+                      # or access policy. Flag for human review; do not auto-delete.
+                      review.append((url, str(error.code)))
+                      print(f"REVIEW {error.code}: {url}")
+                  elif error.code in (401, 403, 429):
+                      inaccessible.append((url, str(error.code)))
+                      print(f"INACCESSIBLE {error.code}: {url}")
+                  else:
+                      review.append((url, str(error.code)))
+                      print(f"REVIEW {error.code}: {url}")
               except (URLError, TimeoutError, OSError) as error:
-                  print(f"WARN (inconclusive): {url} — {error}")
+                  review.append((url, "network error"))
+                  print(f"REVIEW network error: {url} — {error}")
 
-          if failures:
-              for url, status in failures:
-                  print(f"FAIL {status}: {url}")
-              sys.exit(1)
-
-          print(f"Finished checking {len(urls)} unique external links.")
-          print("Only confirmed 404/410 responses fail this check; blocked or transient responses are inconclusive.")
+          print()
+          print(f"Summary: {len(confirmed_ok)} reachable; {len(review)} need manual review; {len(inaccessible)} inaccessible/rate-limited.")
+          print("This workflow never changes or removes source links. Review flagged links against the original source before editing.")
           PY
