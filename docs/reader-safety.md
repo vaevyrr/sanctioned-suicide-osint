@@ -11,6 +11,21 @@ This investigation concerns a website whose subject matter includes suicide and 
 
 You do not need to open the report or any external source to support the investigation. The homepage and this page provide a summary of its purpose and publication safeguards.
 
+## Important domain safety notice — do not access
+
+For your own safety, Elarumi strongly advises you **not** to visit, click, search for, copy, paste, or otherwise submit either of these domain names into a browser, search engine, messaging service, URL checker, or any other website or application:
+
+- `sanctioned-suicide.net`
+- `sanctioned-suicide.com`
+
+These addresses are included in this publication solely to identify the subject of the investigation. Their inclusion is not an invitation or recommendation to access them. Do not attempt to open either domain, including out of curiosity or to verify the investigation.
+
+We cannot guarantee the content, safety, availability, or behaviour of those external websites or associated services. You do not need to visit them or interact with them to understand the findings. Please use the evidence, source references, and explanations published on this website instead.
+
+If you encounter either address elsewhere, do not open it or copy it into another service. If you believe you have found a relevant safety issue, report it through an appropriate platform or trusted authority rather than investigating the site yourself.
+
+**Your safety comes first. Do not access the subject domains.**
+
 ## Safer reading
 
 - Stop reading if the material is upsetting or affecting your wellbeing.
