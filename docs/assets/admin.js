@@ -225,7 +225,8 @@
   statusFilter.addEventListener("change", () => load().catch(error => say(error.message)));
   root.querySelector("[data-refresh]").addEventListener("click", () => load().catch(error => say(error.message)));
   root.querySelector("[data-audit-refresh]").addEventListener("click", () => loadAudit().then(() => say("Audit log refreshed.")).catch(error => say(error.message)));
-  root.querySelector("[data-admin-logout]").addEventListener("click", () => {
+  root.querySelector("[data-admin-logout]").addEventListener("click", async () => {
+    try { await request("/api/auth/logout", { method: "POST" }); } catch (_) {}
     token = "";
     reviewer = "";
     list.replaceChildren();
