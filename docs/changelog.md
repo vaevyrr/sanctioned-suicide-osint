@@ -28,7 +28,11 @@ A website design change is not automatically a change to the investigation's fin
 
 The 29 November 2026 audit reconciled source IDs S01–S14 across the source directory, evidence register and both report copies. It also clarified that the distinctive 451 wording comparison relies on an investigator-held capture whose exact collection date, request path and response metadata are not included in the public release. The later live requests returned Cloudflare 403 challenge responses and did not reproduce that 451 wording. This is a material reproducibility limitation; it does not add evidence or change the stated confidence assessment.
 
-| 29 November 2026 | Public accountability additions | Added investigation scope, reproducibility log, public evidence integrity manifest, reader safety guidance and a structured challenge-review process. | Improves transparency and reader safeguards; no new underlying evidence or attribution conclusion. |\n| 29 November 2026 | Public identity riddle | Added a clearly separate, optional riddle referring only to the investigator's public creator identity. | Community side activity only; unrelated to the investigation's evidence and conclusions. |\n\n## How future entries will be handled
+| 29 November 2026 | Public accountability additions | Added investigation scope, reproducibility log, public evidence integrity manifest, reader safety guidance and a structured challenge-review process. | Improves transparency and reader safeguards; no new underlying evidence or attribution conclusion. |
+| 29 November 2026 | Public identity riddle | Added a clearly separate, optional riddle referring only to the investigator's public creator identity. | Community side activity only; unrelated to the investigation's evidence and conclusions. |
+| 29 November 2026 | Elarumi external reporting pack | Added media briefing, press release, journalist backgrounder, regulatory submission template, platform/provider notification template and community statement. | Communication materials only; no new evidence, regulator submission or platform action is implied. |
+
+## How future entries will be handled
 
 A material entry should state:
 
