@@ -7,7 +7,7 @@ function response(data, status = 200, headers = {}) {
 }
 function corsHeaders(origin, env) {
   if (origin !== env.ALLOWED_ORIGIN) return {};
-  return { "access-control-allow-origin": env.ALLOWED_ORIGIN, "access-control-allow-methods": "GET,POST,PATCH,OPTIONS", "access-control-allow-headers": "content-type,authorization,x-reviewer-label", "vary": "Origin" };
+  return { "access-control-allow-origin": env.ALLOWED_ORIGIN, "access-control-allow-methods": "GET,POST,PATCH,DELETE,OPTIONS", "access-control-allow-headers": "content-type,authorization,x-reviewer-label", "vary": "Origin" };
 }
 function clean(value, max = 2000) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
