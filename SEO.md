@@ -78,3 +78,21 @@ Do not use metadata to identify private individuals, imply guilt, exaggerate att
 ## Scope of this SEO preparation
 
 This file records the proposed search positioning and future metadata. It does not create HTML metadata for GitHub Markdown pages, change repository visibility, publish GitHub Pages, register the site with search engines, or guarantee indexing or ranking.
+
+## GitHub repository SEO settings
+
+These are the recommended values for the repository's **About** panel. They are prepared here so they can be copied into GitHub when repository settings access is available.
+
+**Suggested repository description** (concise, factual, and within GitHub's description limit):
+
+> Independent OSINT research into publicly available domain, DNS, TLS, archived web and UK online-safety regulatory records relating to Sanctioned Suicide. Evidence-led, source-cited, and explicit about attribution limits.
+
+**Suggested GitHub topics** (add as individual topics):
+
+`osint`, `open-source-intelligence`, `online-safety`, `digital-investigation`, `domain-research`, `dns-analysis`, `certificate-transparency`, `internet-archive`, `digital-evidence`, `evidence-preservation`, `regulatory-research`, `public-interest-research`, `uk-online-safety`, `elarumi`
+
+Use only topics that accurately describe the repository. Do not add terms such as `malware`, `cybercrime`, `hacking`, or `law-enforcement` merely to attract searches; the report does not establish those characterisations.
+
+**Website field:** leave blank until there is a real, stable public website for this project. Do not use a guessed URL or imply that the private repository is a published website.
+
+**Current access limitation:** the connected GitHub access can push repository files but does not have repository-administrator permission to edit the About description or topics. Those two settings therefore require an account with repository admin access: open the repository, select the gear icon beside **About**, enter the description, add the topics, and save.
