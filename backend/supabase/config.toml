@@ -1,0 +1,4 @@
+project_id = "elarumi-public-forms"
+
+[functions.public-forms]
+verify_jwt = false
