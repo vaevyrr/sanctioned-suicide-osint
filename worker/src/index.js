@@ -109,6 +109,8 @@ export default {
           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, 'pending')`)
           .bind(id, applicant.id, reference, now, now, discord, preferred, JSON.stringify(roles), intro, skills, examples || "", availability, collaboration).run();
       } catch (e) {
+        if (String(e).includes("UNIQUE")) return response({ error: "You already have an active application. Please wait for a decision before submitting another." }, 409, cors);
+        console.error("Application insert failed", e);
         return response({ error: "We could not save your application. Please try again later." }, 503, cors);
       }
 
