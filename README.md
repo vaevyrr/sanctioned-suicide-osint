@@ -1,6 +1,10 @@
-# Sanctioned Suicide - OSINT Research
+# Sanctioned Suicide — Independent OSINT Investigation
 
-Passive, public-source research into the public domain, infrastructure, and public records associated with `sanctioned-suicide.net`.
+**Independent open-source intelligence (OSINT) research into publicly available domain records, DNS and network observations, TLS certificates, archived website material, and UK online-safety regulatory records relating to Sanctioned Suicide.**
+
+This Elarumi investigation documents what public evidence supports—and, equally importantly, what it does not establish. It distinguishes direct observations, corroborated findings, unverified leads, and cautious analytical interpretation. The work is intended to support online-safety awareness, public-interest research, and accountable evidence handling.
+
+**Research topics:** open-source intelligence (OSINT), domain research, DNS analysis, Certificate Transparency, Internet Archive research, online safety, regulatory records, digital evidence preservation, and evidence-based investigation.
 
 > [!CAUTION]
 > **🔴 IMPORTANT NOTICE - NON-ENDORSEMENT**
