@@ -191,6 +191,8 @@ export default {
         });
         if (!sheetsSynced && env.GOOGLE_SHEETS_URL && env.GOOGLE_SHEETS_TOKEN) {
           console.warn("Google Sheets status sync failed for application reference", updated.reference);
+          await env.DB.prepare("INSERT INTO admin_audit (id, application_reference, action, actor_label, created_at) VALUES (?, ?, ?, ?, ?)")
+            .bind(crypto.randomUUID(), updated.reference, "sheets_status_sync_failed", "system", new Date().toISOString()).run();
         }
       }
       return response({ ok: true }, 200, cors);
