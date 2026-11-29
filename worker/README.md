@@ -12,22 +12,20 @@ The public application form and the noindex recruitment dashboard are hosted on 
 
 The free tier is suitable for a small volunteer recruitment workflow, subject to Cloudflare's daily usage limits. Check the current [Workers limits](https://developers.cloudflare.com/workers/platform/limits/) and [D1 limits and pricing](https://developers.cloudflare.com/d1/platform/limits/) before launch.
 
-## 1. Create the D1 database
+## 1. Confirm and initialise the D1 database
 
-From the repository root, enter the Worker folder first:
+Do not create another database if the project owner has already created the intended one. The Cloudflare D1 database reported for this project is named `ibsc-applications` with ID `4a2c5c70-db2d-41f0-9faf-235c176eb33a`; the owner must confirm that it belongs to this Worker before changing `worker/wrangler.toml`.
 
-```sh
-cd worker
-npx wrangler d1 create elarumi-investigates-applications
-```
+The repository includes a manual [D1 configuration updater](../.github/workflows/update-d1-config.yml). Run it first with `apply=false` to preview the change. Only apply it after the project owner confirms the exact database name and ID. The updater changes Wrangler configuration; it does not create, delete or modify the Cloudflare database itself.
 
-Copy the returned database ID into `worker/wrangler.toml`, replacing `REPLACE_WITH_D1_DATABASE_ID`.
-
-Then, still inside `worker/`, apply the schema:
+After the correct D1 database is confirmed and the Wrangler configuration points to it, initialise the schema from the `worker/` directory:
 
 ```sh
-npx wrangler d1 execute elarumi-investigates-applications --remote --file=schema.sql
+npx wrangler d1 execute <CONFIRMED_D1_DATABASE_NAME> --remote --file=schema.sql
+npx wrangler d1 execute <CONFIRMED_D1_DATABASE_NAME> --remote --file=migrations/0002_admin_audit.sql
 ```
+
+Replace the placeholder with the exact confirmed database name. Both SQL files use `IF NOT EXISTS` so they can be safely re-applied. Do not run these commands against an unconfirmed production database.
 
 ## 2. Configure secrets
 
