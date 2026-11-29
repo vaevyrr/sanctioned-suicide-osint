@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="{{ '/assets/main.css' | relative_url }}?v={{ css_version }}">
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
   <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+  {% if page.url == '/search/' %}<script src="{{ '/assets/search.js' | relative_url }}?v={{ css_version }}" defer></script>{% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -48,6 +49,7 @@
         <a href="{{ '/feedback/' | relative_url }}"{% if page.url == '/feedback/' %} aria-current="page"{% endif %}>Feedback</a>
         <a href="{{ '/newsletter/' | relative_url }}"{% if page.url == '/newsletter/' %} aria-current="page"{% endif %}>Newsletter</a>
         <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+        <a href="{{ '/search/' | relative_url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>Search</a>
       </nav>
       <div class="masthead-actions">
         <a class="quick-exit" href="https://www.google.com/search" data-quick-exit aria-label="Quick exit to Google Search">QUICK EXIT <span aria-hidden="true">↗</span></a>
@@ -94,6 +96,7 @@
         <a href="{{ '/accessibility/' | relative_url }}">Accessibility</a>
         <a href="{{ '/security/' | relative_url }}">Website security</a>
         <a href="{{ '/feed.xml' | relative_url }}">RSS feed</a>
+        <a href="{{ '/search/' | relative_url }}">Search the publication</a>
       </div>
       <div class="footer-column">
         <span class="footer-label">ON GITHUB</span>

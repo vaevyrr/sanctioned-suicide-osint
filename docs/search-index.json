@@ -1,0 +1,23 @@
+---
+layout: null
+permalink: /search-index.json
+sitemap: false
+---
+[
+{% assign first_item = true %}
+{% for item in site.pages %}
+  {% assign path = item.url | default: '' %}
+  {% unless path == '/search/' or path == '/search-index.json' or path contains '/admin/' or path contains '/account/' or path contains '/apply/' or path contains '/feedback/' or path contains '/newsletter/' or path == '/404.html' %}
+    {% if item.title and item.content %}
+      {% unless first_item %},{% endunless %}
+      {% assign first_item = false %}
+      {
+        "title": {{ item.title | jsonify }},
+        "url": {{ path | relative_url | jsonify }},
+        "description": {{ item.description | default: item.excerpt | strip_html | normalize_whitespace | jsonify }},
+        "text": {{ item.content | markdownify | strip_html | normalize_whitespace | jsonify }}
+      }
+    {% endif %}
+  {% endunless %}
+{% endfor %}
+]
