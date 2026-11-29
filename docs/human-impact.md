@@ -13,6 +13,20 @@ permalink: /human-impact/
   </div>
 </div>
 
+<nav class="application-notice human-impact-navigation" aria-label="On this page">
+  <strong>On this page</strong>
+  <ul>
+    <li><a href="#just-because-someone-has-died-does-not-mean-it-stops-hurting">Grief and loss</a></li>
+    <li><a href="#to-anyone-who-is-hurting">If you are hurting</a></li>
+    <li><a href="#a-message-to-friends-families-and-communities">A message to friends and families</a></li>
+    <li><a href="#how-to-support-someone-who-is-grieving">How to support someone grieving</a></li>
+    <li><a href="#remembrance-dignity-and-privacy">Remembrance, dignity and privacy</a></li>
+    <li><a href="#sharing-a-personal-reflection">Sharing a reflection</a></li>
+    <li><a href="#the-original-video">Original video</a></li>
+    <li><a href="#if-you-need-support">Find support</a></li>
+  </ul>
+</nav>
+
 ## A public message about the human impact
 
 This page exists for a reason that is easy to overlook when an investigation is focused on websites, records, evidence, timelines and technical details: **there are human beings behind these subjects, and the consequences are not just technical.**
@@ -60,7 +74,6 @@ If somebody tells you that they are grieving or that a video has affected them, 
 Listen without turning the conversation into an argument about whether the person is allowed to feel this way. Avoid pressuring them to watch the video again, share details publicly or discuss anything they are not ready to discuss. Ask what would help in the moment: company, a quiet space, a distraction, help contacting someone, or simply being heard.
 
 Please also respect the privacy of anyone shown in or associated with the original post. Do not attempt to identify, contact, blame, shame or investigate private individuals. Do not spread unverified claims, screenshots or speculation. Compassion and accountability do not require harassment.
-
 
 ## How to support someone who is grieving
 
