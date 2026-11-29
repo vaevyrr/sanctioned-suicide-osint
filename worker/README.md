@@ -14,18 +14,19 @@ The free tier is suitable for a small volunteer recruitment workflow, subject to
 
 ## 1. Create the D1 database
 
-From the repository root:
+From the repository root, enter the Worker folder first:
 
 ```sh
+cd worker
 npx wrangler d1 create elarumi-investigates-applications
 ```
 
 Copy the returned database ID into `worker/wrangler.toml`, replacing `REPLACE_WITH_D1_DATABASE_ID`.
 
-Then apply the schema:
+Then, still inside `worker/`, apply the schema:
 
 ```sh
-npx wrangler d1 execute elarumi-investigates-applications --remote --file=worker/schema.sql
+npx wrangler d1 execute elarumi-investigates-applications --remote --file=schema.sql
 ```
 
 ## 2. Configure secrets
