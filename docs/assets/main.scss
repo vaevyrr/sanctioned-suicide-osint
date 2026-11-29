@@ -511,3 +511,44 @@ html:not([data-theme="dark"]) .article-content table :is(th,td) {
   .masthead-actions { gap:.4rem; }
   .quick-exit { min-height:36px; padding:.45rem .55rem; font-size:.66rem; }
 }
+
+
+/* Private recruitment dashboard controls */
+.admin-warning,.admin-privacy-note {
+  padding:1rem 1.15rem;
+  border:1px solid var(--line);
+  border-left:4px solid var(--red);
+  background:var(--soft-panel);
+  color:var(--ink);
+}
+.admin-toolbar,.admin-record-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:end;
+  gap:.7rem;
+}
+.admin-toolbar label { display:grid; gap:.35rem; min-width:min(100%,220px); }
+.admin-toolbar button,.admin-record-actions button {
+  min-height:42px;
+  padding:.6rem .9rem;
+}
+.admin-field { display:grid; gap:.35rem; min-width:0; color:var(--ink); font-weight:700; }
+.admin-field span { font-size:.9rem; }
+.admin-record-actions { align-items:center; margin-top:.4rem; }
+.admin-record-actions .admin-danger {
+  border-color:#8e252d;
+  background:#8e252d;
+}
+.admin-audit { margin-top:2.5rem; padding-top:1.5rem; border-top:1px solid var(--line); }
+.admin-audit>p { color:var(--muted); }
+.audit-record { padding:.8rem 1rem; }
+.audit-record h3 { text-transform:capitalize; }
+@media(max-width:700px) {
+  .admin-toolbar { align-items:stretch; flex-direction:column; }
+  .admin-toolbar>* { width:100%; }
+  .admin-record-actions { align-items:stretch; flex-direction:column; }
+  .admin-record-actions button { width:100%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
+}
