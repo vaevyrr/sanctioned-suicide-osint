@@ -1,0 +1,23 @@
+CREATE TABLE IF NOT EXISTS applications (
+  id TEXT PRIMARY KEY,
+  reference TEXT NOT NULL UNIQUE,
+  submitted_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  discord_username TEXT NOT NULL,
+  preferred_name TEXT,
+  roles TEXT NOT NULL,
+  introduction TEXT NOT NULL,
+  skills TEXT,
+  examples_url TEXT,
+  availability TEXT NOT NULL,
+  collaboration TEXT,
+  standards_agreed INTEGER NOT NULL CHECK (standards_agreed = 1),
+  status TEXT NOT NULL DEFAULT 'pending'
+    CHECK (status IN ('pending','reviewing','waitlisted','accepted','declined')),
+  reviewer_notes TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_applications_submitted_at
+  ON applications(submitted_at DESC);
+CREATE INDEX IF NOT EXISTS idx_applications_status
+  ON applications(status);
