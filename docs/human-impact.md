@@ -65,12 +65,18 @@ Please also respect the privacy of anyone shown in or associated with the origin
 
 The video below is the source that prompted this personal reflection. The embedded player is provided by TikTok, not hosted by this investigation. TikTok may collect information when its player loads, and availability or playback may vary by device, region or account settings.
 
-<blockquote class="tiktok-embed" cite="https://www.tiktok.com/@k1eroon/video/7712064745041382674" style="max-width:605px;min-width:325px;">
-  <section>
-    <a target="_blank" rel="noopener noreferrer" href="https://www.tiktok.com/@k1eroon/video/7712064745041382674">Watch the original video on TikTok</a>
-  </section>
-</blockquote>
-<script async src="https://www.tiktok.com/embed.js"></script>
+<div class="tiktok-player" style="width:100%;max-width:325px;margin:1.5rem auto;">
+  <iframe
+    src="https://www.tiktok.com/player/v1/7712064745041382674?description=1&music_info=1"
+    title="TikTok video by @k1eroon"
+    width="325"
+    height="578"
+    style="display:block;width:100%;height:auto;aspect-ratio:325 / 578;border:0;"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; fullscreen; gyroscope; picture-in-picture; web-share"
+    allowfullscreen
+    loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
 
 If the embedded player does not load, use the [original TikTok video](https://www.tiktok.com/@k1eroon/video/7712064745041382674). You can also choose not to open it. There is no obligation to view upsetting material.
 
