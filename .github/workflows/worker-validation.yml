@@ -1,0 +1,41 @@
+name: Validate application service
+
+on:
+  push:
+    paths:
+      - "worker/**"
+      - "docs/assets/admin.js"
+      - ".github/workflows/worker-validation.yml"
+  pull_request:
+    paths:
+      - "worker/**"
+      - "docs/assets/admin.js"
+      - ".github/workflows/worker-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax-and-schema:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check Worker JavaScript syntax
+        run: node --check worker/src/index.js
+      - name: Check Google Apps Script syntax
+        run: node --check worker/google-apps-script.js
+      - name: Check private dashboard JavaScript syntax
+        run: node --check docs/assets/admin.js
+      - name: Check D1 schema and migration SQL
+        run: |
+          sqlite3 :memory: < worker/schema.sql
+          sqlite3 :memory: < worker/schema.sql
+          sqlite3 :memory: < worker/migrations/0002_admin_audit.sql
+      - name: Confirm application reference formats agree
+        run: |
+          grep -F 'return "EI-" +' worker/src/index.js
+          grep -F '/^EI-[A-F0-9]{8}$/i' worker/google-apps-script.js
