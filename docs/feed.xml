@@ -11,8 +11,8 @@ permalink: /feed.xml
     <language>{{ site.lang | default: "en-GB" }}</language>
     <lastBuildDate>{{ site.time | date_to_rfc822 }}</lastBuildDate>
     <item>
-      <title>SS-2026-001 — Public Investigation Report 1.2</title>
-      <description>Public edition 1.2 of the evidence-led investigation report, dated 29 November 2026.</description>
+      <title>SS-2026-001 — Public Investigation Report 1.3</title>
+      <description>Public edition 1.3 of the evidence-led investigation report, dated 29 November 2026.</description>
       <link>{{ site.url }}{{ site.baseurl }}/report/</link>
       <guid>{{ site.url }}{{ site.baseurl }}/report/</guid>
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
