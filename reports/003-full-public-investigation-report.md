@@ -12,6 +12,11 @@ observation, public archive review and review of published regulatory
 material\
 **Publication status:** Public-facing research report
 
+> [!CAUTION]
+> **🔴 IMPORTANT NOTICE — ELARAMI DOES NOT ENDORSE THIS WEBSITE**
+>
+> Elarumi does **not** endorse, promote, support, recommend, or condone Sanctioned Suicide, its content, activities, or any intention to encourage, facilitate, normalise, or glorify suicide or self-harm. This document is an independent public-interest investigation, not an advertisement, recommendation, invitation, or direction to visit or participate in the website. Please do not use this report to harass, threaten, identify, or contact individual users or staff.
+
 ------------------------------------------------------------------------
 
 > **Important safety notice**
@@ -137,14 +142,14 @@ or low-impact technical observations. Methods included:
 Collection was conducted using Termux on Android. Collection timestamps
 and SHA-256 hashes were recorded in the underlying case materials.
 
-The investigation did not: - bypass Cloudflare challenges, geoblocks,
-authentication, or other access restrictions; - exploit vulnerabilities
-or conduct penetration testing; - access private accounts, private
-messages, or restricted content; - identify or attempt to identify
-anonymous forum members; - contact forum users or use the website to
-engage with vulnerable people; - reproduce individual suicide-related
-discussions or harmful instructions; - infer an individual's identity
-from technical infrastructure.
+The investigation did not:
+- bypass Cloudflare challenges, geoblocks, authentication, or other access restrictions;
+- exploit vulnerabilities or conduct penetration testing;
+- access private accounts, private messages, or restricted content;
+- identify or attempt to identify anonymous forum members;
+- contact forum users or use the website to engage with vulnerable people;
+- reproduce individual suicide-related discussions or harmful instructions; or
+- infer an individual's identity from technical infrastructure.
 
 Automated OSINT output was treated as leads requiring interpretation,
 not as proof.
@@ -340,27 +345,27 @@ query-string routes, administrative paths and attachment routes.
 A filtered inventory limited to homepage, public forum listing and
 category listing paths contained 317 eligible capture records:
 
-  Section                   Capture records
-  ----------------------- -----------------
-  Suicide Discussion                    163
-  Recovery                               65
-  Offtopic                               59
-  Politics & Philosophy                  13
-  Forum Games                             7
-  Suggestions                             5
-  Ban Appeals                             2
-  News & Announcements                    1
-  Meta category                           1
-  Homepage                                1
+| Section | Capture records |
+|---|---:|
+| Suicide Discussion | 163 |
+| Recovery | 65 |
+| Offtopic | 59 |
+| Politics & Philosophy | 13 |
+| Forum Games | 7 |
+| Suggestions | 5 |
+| Ban Appeals | 2 |
+| News & Announcements | 1 |
+| Meta category | 1 |
+| Homepage | 1 |
 
 Capture records by year:
 
-  Year     Capture records
-  ------ -----------------
-  2023                  59
-  2024                 107
-  2025                 114
-  2026                  37
+| Year | Capture records |
+|---:|---:|
+| 2023 | 59 |
+| 2024 | 107 |
+| 2025 | 114 |
+| 2026 | 37 |
 
 For the Suicide Discussion listing, the filtered inventory contained 163
 eligible captures, from 19 February 2023 through 1 September 2026. For
@@ -465,10 +470,11 @@ records do not establish common ownership, operators, or origin
 infrastructure. The TCP results are recorded as existing scan outputs;
 no further active port scanning was undertaken.
 
-Four residual observations were assessed: - an Internet Archive
-username-mentions search reference; - a Tumblr search/reference
-associated with the target name; - `sanctioned-suicide.com` as a
-similar-domain result; and - a self-match for `sanctioned-suicide.net`.
+Four residual observations were assessed:
+- an Internet Archive username-mentions search reference;
+- a Tumblr search/reference associated with the target name;
+- sanctioned-suicide.com as a similar-domain result; and
+- a self-match for sanctioned-suicide.net.
 
 The Internet Archive and Tumblr references do not establish the
 existence, authenticity, ownership, or control of any specific account.
@@ -485,10 +491,12 @@ The `.com` domain appeared as a similar-domain lead in the SpiderFoot
 export. A passive RDAP and DNS collection was performed on 29 November
 2026.
 
-The RDAP response recorded: - registration event: 28 June 2026, 18:01:42
-UTC; - expiry: 28 June 2028, 18:01:42 UTC; - last changed: 29 August
-2026, 07:37:47 UTC; - registrar: NameCheap, Inc.; and - status: client
-transfer prohibited.
+The RDAP response recorded:
+- Registration event: 28 June 2026, 18:01:42 UTC.
+- Expiry: 28 June 2028, 18:01:42 UTC.
+- Last changed: 29 August 2026, 07:37:47 UTC.
+- Registrar: NameCheap, Inc.
+- Status: client transfer prohibited.
 
 RDAP listed Afternic nameservers and a verification nameserver. The live
 DNS nameserver query returned only the two Afternic nameservers. The
@@ -527,11 +535,12 @@ The historical addresses differ from the current November 2026 DNS
 addresses. The export does not establish when the current
 Afternic-related configuration began.
 
-The historical DNS dataset does not establish: - previous or current
-registrant identity; - website content or purpose during historical
-periods; - whether the `.com` domain was associated with the `.net`
-forum; - whether historical and current operators were the same; or -
-exact dates of DNS configuration changes.
+The historical DNS dataset does not establish:
+- previous or current registrant identity;
+- website content or purpose during historical periods;
+- whether the .com domain was associated with the .net forum;
+- whether historical and current operators were the same; or
+- exact dates of DNS configuration changes.
 
 The 2019 Cloudflare-consistent addresses do not establish a relationship
 with `sanctioned-suicide.net`. Shared infrastructure alone is not
@@ -697,17 +706,14 @@ Research involving suicide-related services requires particular care.
 Public availability does not automatically make every piece of
 information appropriate to republish.
 
-For that reason, this public report: - avoids reproducing graphic,
-instructional, or potentially triggering user-generated content; -
-excludes individual usernames, profile details, private communications
-and identifying information; - omits a cryptocurrency address that is
-not necessary to understand the findings; - avoids publishing
-unnecessary low-level infrastructure details that could facilitate
-targeting or disruption; - does not encourage readers to visit, join,
-promote, or interact with the website; - does not invite harassment,
-threats, doxxing, vigilantism, or contact with users or staff; and -
-distinguishes observations from inference and explicitly records
-uncertainty.
+For that reason, this public report:
+- avoids reproducing graphic, instructional, or potentially triggering user-generated content;
+- excludes individual usernames, profile details, private communications, and identifying information;
+- omits a cryptocurrency address that is not necessary to understand the findings;
+- avoids publishing unnecessary low-level infrastructure details that could facilitate targeting or disruption;
+- does not encourage readers to visit, join, promote, or interact with the website;
+- does not invite harassment, threats, doxxing, vigilantism, or contact with users or staff; and
+- distinguishes observations from inference and explicitly records uncertainty.
 
 If readers identify a factual error, they should use the repository's
 issue or contact process to provide a source and a clear explanation. Do
@@ -801,3 +807,122 @@ and self-harm.
 **Version:** Public edition 1.0\
 **Report date:** 29 November 2026\
 **Prepared by:** Elarumi
+
+---
+
+## 20. Source register
+
+This register identifies the principal source families and the public locator where one can be stated reliably. It is not a claim that every raw collection URL or every internal evidence file has been published. Exact request URLs, query parameters, local filenames, and collection logs are retained in the underlying case materials where recorded. The raw SpiderFoot CSV is **not** included in this repository; its hash and metadata are documented in the evidence inventory.
+
+| ID | Source | Public locator / retrieval route | Date relevant to this report | Evidence status and limitations |
+|---|---|---|---|---|
+| S01 | Ofcom investigation case page and outcome updates | [Ofcom case page](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/investigation-into-an-online-suicide-discussion-forum-and-its-compliance-with-duties-to-protect-its-users-from-illegal-content) | Case opened 9 April 2025; outcome update 20 July 2026 | Primary regulatory source. Provider and forum identifiers are withheld. |
+| S02 | Ofcom Confirmation Decision | [Non-confidential Confirmation Decision PDF](https://www.ofcom.org.uk/siteassets/resources/documents/enforcement/2026/confirmation-decision-investigation-into-an-online-suicide-discussion-forum.pdf?v=418261) | Decision 13 May 2026; non-confidential publication 22 May 2026 | Primary regulatory document. Redactions prevent direct public identification of the provider/domain. |
+| S03 | Ofcom announcement of £950,000 penalty | [Ofcom announcement](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/ofcom-fines-online-suicide-forum-950000) | 13 May 2026 | Primary regulator summary; the forum/provider is not named. |
+| S04 | Ofcom later update on access restrictions and unpaid penalty | [Ofcom case page](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/investigation-into-an-online-suicide-discussion-forum-and-its-compliance-with-duties-to-protect-its-users-from-illegal-content) | 20 July 2026 | Primary regulator update; describes the vast majority of UK users being restricted, subject to limited exceptions. |
+| S05 | Domain registration records for sanctioned-suicide.net | [Verisign .net RDAP endpoint](https://rdap.verisign.com/net/v1/domain/sanctioned-suicide.net) | Collected 28 November 2026 | Public registry record. A registrar is not necessarily the registrant or operator. |
+| S06 | Domain registration records for sanctioned-suicide.com | [Verisign .com RDAP endpoint](https://rdap.verisign.com/com/v1/domain/sanctioned-suicide.com) | Collected 29 November 2026 | Public registry record. Historical DNS observations do not establish continuity of registration or ownership. |
+| S07 | Live DNS observations | Resolver queries recorded in the case collection logs; exact resolver/query transcript is retained in the internal evidence set | Collection period 28–29 November 2026 | Point-in-time observations; resolver, TTL, and response differences can affect results. No origin attribution is inferred. |
+| S08 | TLS certificate and Certificate Transparency | Live endpoint certificate inspection; [Cert Spotter](https://sslmate.com/certspotter/) and public CT records | Certificate valid 22 November 2026–20 February 2027; follow-up CT check during investigation | Certificate/CT observations support certificate correspondence, not operator identity. Exact query records are retained internally. |
+| S09 | Internet Archive captures and CDX metadata | [Internet Archive](https://web.archive.org/) and [CDX server documentation](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) | Captures reviewed from 2023–2026 | Archive snapshots and CDX records; capture frequency is not a measure of site activity. Exact CDX query/output files are retained internally. |
+| S10 | Archived Terms, Privacy, Cookie and Contact pages | Archived page captures retrieved through the Internet Archive; capture dates are stated in Section 9 | Terms/Privacy/Contact: 26 January 2023; Cookie page: 10 February 2023 | Historical snapshots only; not proof of current policy or actual enforcement. |
+| S11 | SpiderFoot export | Local source file documented by hash in the evidence inventory; interpretation in Reports 001 and 002 | Scan 28 November 2026, 17:40:58–18:01:58 | 511 rows; SHA-256 a57c1ded2813fd42fee56147ecf563f0f5a384049a1471572d1c216b7d71ba9b. Raw CSV is not committed here. Includes outputs from an active TCP port-scan module. |
+| S12 | Historical DNS export | VuiZ / mnemonic PassiveDNS export retained in the internal case evidence | Observations reported 22 March 2019–4 January 2024 | Third-party historical dataset; full export/source query locator is not published in this report. It does not establish ownership or purpose. |
+| S13 | Case integrity records | Internal case manifest and detached SHA-256 records; methodology in the repository methodology file | Final verification 29 November 2026 | Hashes support file-integrity checks against recorded digests, not truth or source authenticity. |
+
+**Source access and preservation note:** The dates above distinguish publication/capture dates from the later date on which the investigator retrieved or reviewed a source. Where the exact original URL, API query, resolver transcript, or vendor export endpoint is not available in the public repository, this register says so rather than supplying a reconstructed or guessed locator. A future public evidence release should include only reviewed, safe-to-publish source files and their verified hashes.
+
+## 21. Investigation timeline
+
+This timeline separates events described by source documents from collection and analysis events. It is not a claim that the investigation began on the earliest historical date listed.
+
+| Date / time (UTC where stated) | Event | Evidential significance |
+|---|---|---|
+| 28 January 2021, 21:30:02 | RDAP/WHOIS creation event recorded for sanctioned-suicide.net | Domain registration metadata; does not identify operator. |
+| 26 January 2023 | Internet Archive capture of Terms and Rules, Privacy Policy and Contact page reviewed | Historical policy statements only. |
+| 10 February 2023 | Internet Archive capture of Cookie Policy reviewed | Historical policy snapshot only. |
+| 19 February 2023 | Earliest eligible Suicide Discussion listing capture in the filtered inventory | Archive capture boundary, not forum launch or activity start. |
+| 22 March 2019–4 January 2024 | Historical DNS observations for the separate .com domain | Third-party observations; not proof of continuous registration or affiliation. |
+| 1 July 2025 | Ofcom decision records that a UK access restriction message was introduced for redacted domains | Source-described regulatory timeline; identity remains redacted. |
+| 13 May 2026 | Ofcom issued its Confirmation Decision and imposed a £950,000 penalty on the redacted provider | Primary regulatory event; do not state that Ofcom named the target domain. |
+| 22 May 2026 | Non-confidential version of the Confirmation Decision published | Public version contains redactions. |
+| 12 June 2026 | Ofcom-stated deadline for payment of the penalty | Later Ofcom update stated it remained unpaid. |
+| 20 July 2026 | Ofcom published its outcome update and described access restrictions for the vast majority of UK users | Primary regulatory update; not a global shutdown. |
+| 28 November 2026 | SpiderFoot scan/export and primary .net registration/technical collections reviewed | Investigation collection date; SpiderFoot timestamps span 17:40:58–18:01:58 UTC. |
+| 29 November 2026 | Separate .com RDAP/DNS and historical DNS assessment recorded; public report edition 1.0 dated | Point-in-time collection and publication date. |
+| 29 November 2026 | Case manifest and report structural/checksum checks completed | Integrity/consistency checks only; not independent validation of every underlying claim. |
+
+## 22. Confidence-rating methodology
+
+Confidence labels describe how strongly the available evidence supports a specific proposition. They do not describe the seriousness of a subject, and they are not legal standards.
+
+| Label | Meaning | Appropriate use in this report |
+|---|---|---|
+| **Verified observation** | A value or response was directly present in a preserved source, capture, or recorded collection output. | Registration fields, DNS answers, HTTP challenge responses, certificate fields, and archive metadata at the stated collection time. |
+| **Corroborated** | An important observation is supported by a separate source or independent technical comparison. | The live certificate and corresponding CT precertificate attributes. |
+| **Strong circumstantial evidence** | Multiple distinctive indicators support a connection, but direct identification or a complete evidential chain is absent. | The matching distinctive HTTP 451 wording and Cloudflare nameserver pair in the .net / redacted Ofcom-service comparison. |
+| **Consistent with** | The observations fit an explanation, but other explanations remain possible and the proposition is not independently confirmed. | The current .com DNS/RDAP configuration being consistent with Afternic-related parking or sales infrastructure. |
+| **Unverified lead** | An automated match, third-party association, or incomplete observation has not been independently confirmed. | Internet Archive/Tumblr account references, similar-domain results, reputation alerts, and co-host records. |
+| **Not established** | The available evidence does not support a reliable conclusion on the proposition. | Operator identity, registrant identity where redacted, origin host, individual account ownership, and .com/.net common ownership. |
+
+A confidence label applies only to the proposition and evidence described beside it. It must not be transferred to adjacent claims. In particular, high-confidence circumstantial attribution is not equivalent to an explicit Ofcom identification, proof of common ownership, or identification of a natural person.
+
+## 23. Public evidence index and release boundaries
+
+The repository currently publishes the following report-level materials:
+
+| Public item | Repository location | What it provides |
+|---|---|---|
+| Full public investigation report | reports/003-full-public-investigation-report.md | Findings, limitations, source register, confidence method, timeline, safety notice and corrections process. |
+| Initial reconnaissance report | reports/001-initial-recon.md | Summary of the SpiderFoot scan and initial technical observations. |
+| SpiderFoot findings interpretation | reports/002-spiderfoot-findings.md | Interpretation and limitations of the automated export. |
+| Evidence inventory | evidence/README.md | Available evidence metadata and provenance standards. |
+| SpiderFoot export guide | evidence/spiderfoot-export-guide.md | Field-level explanation and assessment of the export. |
+| Methodology | methodology/README.md | Collection, verification, and safety boundaries. |
+
+The following are **not** currently released as raw public evidence in this repository:
+- the original 511-row SpiderFoot CSV;
+- the complete internal case directory and its 254-entry checksum manifest;
+- raw resolver transcripts and all exact DNS query logs;
+- full HTTP/TLS collection files and unfiltered request/response material;
+- all Wayback CDX query outputs and derived working files;
+- the complete historical DNS vendor export; and
+- internal working notes, intermediate scripts, and phase-by-phase analysis files.
+
+These items are not represented as publicly downloadable evidence. They may contain unnecessary technical detail, third-party data, working material, or context that requires further review. Their omission does not mean they do not exist. No raw file should be described as publicly available unless it is actually committed and accessible in the repository.
+
+The report intentionally excludes personal identifiers, private communications, individual forum discussions, the archived cryptocurrency address, and unnecessary infrastructure detail. This is a deliberate safety and data-minimisation boundary.
+
+## 24. Clarification of passive and active collection
+
+The investigation is best described as **public-source OSINT with passive research and limited direct, low-impact technical requests**, not as exclusively passive collection.
+
+- Passive or externally sourced work included RDAP/WHOIS review, DNS and historical DNS data, public CT searches, Internet Archive records, published Ofcom material, and third-party reputation or co-host datasets.
+- Direct requests were limited to conventional public website paths and ordinary TLS inspection. Requests received Cloudflare challenge responses; those challenges were not bypassed.
+- The SpiderFoot export contains results attributed to an active TCP port-scan module (sfp_portscan_tcp). These are existing automated scan outputs included in the reviewed export. The report does not claim that every module was passive, and no additional active port scanning was performed as part of the later review.
+- No exploitation, authentication attempts, vulnerability testing, account access, private-message access, or circumvention of access controls was undertaken.
+
+This wording supersedes any broader description elsewhere in repository documentation that characterises every element of the work as passive.
+
+## 25. Corrections, version history and contact
+
+### Version history
+
+| Version | Date | Change |
+|---|---|---|
+| Public edition 1.0 | 29 November 2026 | Original committed public report. Preserved in the repository's Git history. |
+| Public edition 1.1 | 29 November 2026 | Added a prominent non-endorsement notice; source register; investigation timeline; confidence-rating methodology; public evidence/release index; explicit active/passive methodology clarification; corrections/version policy; and improved Markdown lists/tables. No new attribution claim is introduced by these editorial additions. |
+
+### Corrections policy
+
+Readers who identify a factual error should open an issue in the repository, or submit a correction through the repository's available contact route. A useful correction should identify:
+1. the report section and exact statement;
+2. the proposed correction;
+3. a primary source or independently verifiable evidence supporting it; and
+4. the date the source was accessed or collected, where relevant.
+
+Corrections will be assessed against the underlying evidence. Material changes should be recorded in a new version and Git commit; prior versions should remain recoverable through repository history. A correction request is not automatically accepted, and unsupported allegations, personal data, private communications, threats, or attempts to identify individuals will not be published.
+
+### Publication status and scope
+
+**Public edition 1.1 — 29 November 2026.** This is a public-facing summary and assessment, not a complete disclosure of the internal case file. The source register and public evidence index describe those boundaries. The report should be revisited if new authoritative material becomes available or if a documented factual correction materially changes an assessment.
