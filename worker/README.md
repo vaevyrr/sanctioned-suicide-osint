@@ -82,6 +82,10 @@ Commit the two URL changes. GitHub Pages will then deploy the form and dashboard
 6. Test invalid input, a wrong admin key, and the daily submission limit.
 7. Delete test applications before public launch.
 
+## Operations and recovery
+
+See [OPERATIONS.md](OPERATIONS.md) for the encrypted manual D1 backup procedure, restore drills, retention reviews and secret-rotation incident checklist. Backups contain personal applicant information and must never be committed to the repository or uploaded as public CI artifacts.
+
 ## Security and operational notes
 
 - The admin key is a bearer credential. Anyone who obtains it can view applications and update review records. Keep it private, use a password manager, and rotate it if exposed.
