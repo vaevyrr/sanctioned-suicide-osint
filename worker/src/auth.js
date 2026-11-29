@@ -11,6 +11,14 @@ const randomHex = (n = 32) => { const b = new Uint8Array(n); crypto.getRandomVal
 const sha256 = async value => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
 const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
 const fromB64 = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+function safeEqual(left, right) {
+  const a = new TextEncoder().encode(left);
+  const b = new TextEncoder().encode(right);
+  let difference = a.length ^ b.length;
+  const length = Math.max(a.length, b.length);
+  for (let i = 0; i < length; i++) difference |= (a[i] || 0) ^ (b[i] || 0);
+  return difference === 0;
+}
 
 async function derivePassword(password, salt) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
@@ -29,7 +37,7 @@ async function createSession(env, account, request) {
 }
 export async function registerRateLimited(env, request) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const key = await sha256("registration:" + ip);
+  const key = await sha256((env.RATE_LIMIT_SALT || "elarumi-auth-rate-limit") + ":registration:" + ip);
   const now = Date.now();
   const row = await env.DB.prepare("SELECT attempts, window_started FROM auth_login_limits WHERE key_hash = ?").bind(key).first();
   if (row && now - Date.parse(row.window_started) < 60 * 60 * 1000 && row.attempts >= 5) return true;
@@ -54,7 +62,7 @@ export async function getSession(request, env) {
 }
 async function loginRateLimited(env, email, request) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  const key = await sha256(email + ":" + ip);
+  const key = await sha256((env.RATE_LIMIT_SALT || "elarumi-auth-rate-limit") + ":" + email + ":" + ip);
   const now = Date.now();
   const row = await env.DB.prepare("SELECT attempts, window_started FROM auth_login_limits WHERE key_hash = ?").bind(key).first();
   if (row && now - Date.parse(row.window_started) < 15 * 60 * 1000 && row.attempts >= 8) return true;
@@ -122,7 +130,7 @@ export async function handleAuth(request, env, url, cors) {
     // Run a derivation even for unknown accounts to reduce account-enumeration timing differences.
     const salt = account?.password_salt || "AAAAAAAAAAAAAAAAAAAAAA==";
     const candidate = await derivePassword(password, salt);
-    if (!account || candidate !== account.password_hash) return json({ error: "Invalid email or password." }, 401, cors);
+    if (!account || !safeEqual(candidate, account.password_hash || "")) return json({ error: "Invalid email or password." }, 401, cors);
     if (account.status === "pending") return json({ error: "Your team account is awaiting administrator approval." }, 403, cors);
     if (account.status !== "active") return json({ error: "This account is not active. Contact the project administrator." }, 403, cors);
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
