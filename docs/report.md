@@ -1,7 +1,7 @@
 ---
 layout: page
 title: "Full Investigation Report"
-description: "The complete public edition 1.2 report for case SS-2026-001, with evidence, sources, methodology, confidence assessments and limitations."
+description: "The complete public edition 1.3 report for case SS-2026-001, with evidence, sources, methodology, confidence assessments and limitations."
 permalink: /report/
 ---
 
@@ -896,7 +896,7 @@ This wording supersedes any broader description elsewhere in repository document
 | Public edition 1.0 | 29 November 2026 | Original committed public report. Preserved in the repository's Git history. |
 | Public edition 1.1 | 29 November 2026 | Added a prominent non-endorsement notice; source register; investigation timeline; confidence-rating methodology; public evidence/release index; explicit active/passive methodology clarification; corrections/version policy; and improved Markdown lists/tables. No new attribution claim is introduced by these editorial additions. |
 | Public edition 1.2 | 29 November 2026 | Added a research-purpose and reuse notice explaining the online-harm identification and online-safety purpose, while clarifying that it is not an open-source/Creative Commons licence and does not grant blanket reuse rights. |
-| Public edition 1.3 | 29 November 2026 | Clarified that the 451 wording comparison relies on an investigator-held capture whose exact date, request path and response metadata are not included in the public release; distinguished it from later live 403 Cloudflare challenge responses. | Improves disclosure of a material reproducibility limitation; does not add evidence or change the analyst's stated confidence assessment. |
+| Public edition 1.3 | 29 November 2026 | Clarified that the 451 wording comparison relies on an investigator-held capture whose exact date, request path and response metadata are not included in the public release; distinguished it from later live 403 Cloudflare challenge responses. Improves disclosure of a material reproducibility limitation; does not add evidence or change the analyst's stated confidence assessment. |
 
 ### Corrections policy
 
