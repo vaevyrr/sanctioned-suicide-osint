@@ -29,6 +29,15 @@ permalink: /
   </div>
 </section>
 
+<section class="home-alert" role="note" aria-label="Human impact announcement">
+  <div class="alert-mark" aria-hidden="true">♥</div>
+  <div class="alert-copy">
+    <strong>PUBLIC ANNOUNCEMENT — GRIEF, LOSS AND HUMAN IMPACT</strong>
+    <p>Just because someone has died does not mean the hurt disappears. Grief is real, it does not follow a deadline, and people deserve compassion whether or not they knew the person personally. We have published a detailed reflection acknowledging the emotional impact of this subject, reminding readers that they are allowed to grieve, and encouraging anyone who is struggling to reach out for support.</p>
+    <p><a href="{{ '/human-impact/' | relative_url }}">Read the full human-impact statement and support message ↗</a></p>
+  </div>
+</section>
+
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-main">
     <p class="hero-overline">ELARUMI INVESTIGATIONS <span>/</span> PUBLIC INTEREST RESEARCH</p>
