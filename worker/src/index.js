@@ -27,6 +27,24 @@ function makeReference() {
   return "EI-" + Array.from(bytes, b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 
+// D1 is the source of truth. Sheets is a private convenience copy for reviewers.
+async function syncApplicationToSheets(env, application) {
+  if (!env.GOOGLE_SHEETS_URL || !env.GOOGLE_SHEETS_TOKEN) return false;
+  try {
+    const result = await fetch(env.GOOGLE_SHEETS_URL, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token: env.GOOGLE_SHEETS_TOKEN, application }),
+      redirect: "follow"
+    });
+    if (!result.ok) return false;
+    const body = await result.json();
+    return body?.ok === true;
+  } catch (_) {
+    return false;
+  }
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("origin") || "";
@@ -68,6 +86,12 @@ export default {
       const now = new Date().toISOString();
       const reference = makeReference();
       const id = crypto.randomUUID();
+      const application = {
+        id, reference, submitted_at: now, updated_at: now,
+        discord_username: discord, preferred_name: preferred, roles,
+        introduction: intro, skills, examples_url: examples || "",
+        availability, collaboration, standards_agreed: true, status: "pending"
+      };
       try {
         await env.DB.prepare(`INSERT INTO applications
           (id, reference, submitted_at, updated_at, discord_username, preferred_name, roles, introduction, skills, examples_url, availability, collaboration, standards_agreed, status)
@@ -76,6 +100,13 @@ export default {
       } catch (e) {
         return response({ error: "We could not save your application. Please try again later." }, 503, cors);
       }
+
+      // Never reject a successfully stored application because the optional Sheets copy is unavailable.
+      const sheetsSynced = await syncApplicationToSheets(env, application);
+      if (!sheetsSynced && env.GOOGLE_SHEETS_URL && env.GOOGLE_SHEETS_TOKEN) {
+        console.warn("Google Sheets sync failed for application reference", reference);
+      }
+
       if (env.DISCORD_WEBHOOK_URL) {
         const note = { content: null, embeds: [{ title: "New Elarumi Investigates application", description: `Reference: **${reference}**\nRoles: ${roles.join(", ")}\nAvailability: ${availability}\nStatus: Pending review\n\nOpen the private recruitment dashboard to review the application.`, color: 0xbd343c }] };
         try { await fetch(env.DISCORD_WEBHOOK_URL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(note) }); } catch (_) {}
