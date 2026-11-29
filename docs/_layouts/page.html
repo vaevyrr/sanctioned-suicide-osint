@@ -1,11 +1,11 @@
 ---
 layout: default
 ---
-<article class="page-wrap{% if page.url == '/' %} is-home{% endif %}" itemscope itemtype="https://schema.org/Article">
+<article class="page-wrap{% if page.url == '/' %} is-home{% endif %}"{% unless page.url == '/' %} itemscope itemtype="{% if page.url == '/report/' %}https://schema.org/Article{% else %}https://schema.org/WebPage{% endif %}"{% endunless %}>
   {% unless page.url == '/' %}
   <header class="article-mast">
     <div class="article-kicker"><span class="kicker-dot"></span>{% if page.url == '/report/' %}CASE FILE / SS-2026-001{% elsif page.url == '/methodology/' %}RESEARCH FRAMEWORK{% elsif page.url == '/corrections/' %}PUBLICATION LOG{% else %}ELARUMI / INVESTIGATIONS{% endif %}</div>
-    <h1 itemprop="headline">{{ page.title | escape }}</h1>
+    <h1{% if page.url == '/report/' %} itemprop="headline"{% else %} itemprop="name"{% endif %}>{{ page.title | escape }}</h1>
     {% if page.description %}<p itemprop="description">{{ page.description | escape }}</p>{% endif %}
   </header>
   {% endunless %}
