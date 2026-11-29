@@ -11,15 +11,3 @@ updates:
       - "github-actions"
     commit-message:
       prefix: "ci"
-
-  # Monitor the Cloudflare Worker toolchain if a package manifest is added.
-  - package-ecosystem: "npm"
-    directory: "/worker"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 5
-    labels:
-      - "dependencies"
-      - "worker"
-    commit-message:
-      prefix: "deps"
