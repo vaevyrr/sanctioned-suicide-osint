@@ -5,6 +5,10 @@ on:
     paths:
       - "worker/**"
       - "docs/assets/admin.js"
+      - "docs/assets/account.js"
+      - "docs/assets/applications.js"
+      - "docs/account.md"
+      - "docs/apply.md"
       - ".github/workflows/worker-validation.yml"
   pull_request:
     paths:
