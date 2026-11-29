@@ -35,6 +35,7 @@ A link is not an endorsement. A source may contain distressing subject matter; t
 | S09 / S10 | [Internet Archive](https://web.archive.org/) | Historical public captures | A capture is a snapshot, not proof of continuous availability or enforcement. |
 | S09 | [Wayback CDX Server documentation](https://github.com/internetarchive/wayback/tree/master/wayback-cdx-server) | Explains archive index metadata | CDX counts are not audience or activity metrics. |
 | S11 | [SpiderFoot project documentation](https://github.com/smicallef/spiderfoot) | Context for the automated OSINT tool referenced in the report | Automated output is a lead, not independent proof. |
+| S12 | Historical DNS export supplied through VuiZ / Mnemonic PassiveDNS | Internal historical DNS observations for the separate .com domain, reported in the case materials | The vendor export and exact query locator are not publicly released. The report records the observation period (22 March 2019–4 January 2024); readers cannot independently retrieve the underlying dataset from this directory. It does not establish ownership or purpose. |
 | S13 | [SHA-256 — NIST FIPS 180-4](https://csrc.nist.gov/pubs/fips/180-4/upd1/final) | Hash/integrity terminology | A matching hash supports file-integrity comparison; it does not prove a claim is true. |
 
 ## Source handling
