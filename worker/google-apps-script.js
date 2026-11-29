@@ -47,6 +47,14 @@ function doPost(e) {
   }
 
   const a = body.application;
+  const action = body.action || "upsert";
+  if (action === "delete") {
+    if (!a || typeof a.reference !== "string" || !/^EI-[A-F0-9]{8}$/i.test(a.reference)) {
+      return output({ ok: false, error: "Invalid application reference." });
+    }
+    return deleteApplication(spreadsheetId, a.reference);
+  }
+  if (action !== "upsert") return output({ ok: false, error: "Unsupported action." });
   const validationError = validateApplication(a);
   if (validationError) return output({ ok: false, error: validationError });
 
@@ -112,11 +120,31 @@ function doPost(e) {
   }
 }
 
+function deleteApplication(spreadsheetId, reference) {
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(10000);
+    const spreadsheet = SpreadsheetApp.openById(spreadsheetId);
+    const sheet = spreadsheet.getSheetByName(TAB_NAME);
+    if (!sheet || sheet.getLastRow() < 2) return output({ ok: true, deleted: false });
+    const references = sheet.getRange(2, 2, sheet.getLastRow() - 1, 1).getDisplayValues();
+    const index = references.findIndex(value => value[0] === reference);
+    if (index === -1) return output({ ok: true, deleted: false });
+    sheet.deleteRow(index + 2);
+    return output({ ok: true, deleted: true });
+  } catch (error) {
+    console.error("Application spreadsheet deletion failed:", error);
+    return output({ ok: false, error: "Could not delete spreadsheet record." });
+  } finally {
+    try { lock.releaseLock(); } catch (_) {}
+  }
+}
+
 function validateApplication(a) {
   if (!a || typeof a !== "object" || Array.isArray(a)) {
     return "Application payload is missing.";
   }
-  if (typeof a.reference !== "string" || !/^EI-[A-F0-9]{32}$/i.test(a.reference)) {
+  if (typeof a.reference !== "string" || !/^EI-[A-F0-9]{8}$/i.test(a.reference)) {
     return "Invalid application reference.";
   }
   if (typeof a.discord_username !== "string" || !a.discord_username.trim() || a.discord_username.length > 100) {
