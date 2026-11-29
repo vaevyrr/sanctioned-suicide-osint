@@ -58,7 +58,7 @@ If you use the feedback form, it is designed to collect the category of feedback
 
 Newsletter sign-up is optional and separate from applications and feedback. If you subscribe, the service will process your email address and your consent status to send occasional publication updates. Sign-up is intended to use double opt-in: no newsletter messages should be sent until you confirm the request using the confirmation email. Each newsletter email must include an unsubscribe link, and you can opt out at any time. A minimal suppression record may be retained to prevent an unsubscribed address from being accidentally added again. The newsletter will remain unavailable until the secure subscription service, confirmation email and unsubscribe process are configured and tested.
 
-The final service provider, retention period and operational details will be added to this notice before either feature is enabled. Do not submit an email address until the newsletter form is active and the privacy information is complete.
+The planned service providers are Supabase (feedback storage and form API) and Brevo (newsletter contact management and double-opt-in email delivery). Feedback messages and any optional reply email will be stored in a private Supabase database. Newsletter email addresses and subscription status will be processed by Brevo; they are not copied into the feedback database. The exact retention periods, contact details for privacy requests and any additional operational details must be confirmed and published before either form is enabled. Do not submit information until the relevant form is active and this notice has been completed.
 
 ## Changes
 
