@@ -26,7 +26,7 @@ npx wrangler d1 execute <CONFIRMED_D1_DATABASE_NAME> --remote --file=migrations/
 npx wrangler d1 execute <CONFIRMED_D1_DATABASE_NAME> --remote --file=migrations/0003_accounts.sql
 ```
 
-Replace the placeholder with the exact confirmed database name. Both SQL files use `IF NOT EXISTS` so they can be safely re-applied. Do not run these commands against an unconfirmed production database.
+Replace the placeholder with the exact confirmed database name. The base schema and audit migration use `IF NOT EXISTS`; the account migration includes a one-time `ALTER TABLE` and must be applied only once. Do not re-run it after it succeeds. Do not run these commands against an unconfirmed production database.
 
 ## 2. Configure secrets
 
