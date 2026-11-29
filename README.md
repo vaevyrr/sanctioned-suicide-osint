@@ -3,7 +3,7 @@
 Passive, public-source research into the public domain, infrastructure, and public records associated with `sanctioned-suicide.net`.
 
 > [!CAUTION]
-> **🔴 IMPORTANT NOTICE — NON-ENDORSEMENT**
+> **🔴 IMPORTANT NOTICE - NON-ENDORSEMENT**
 >
 > Elarumi does **not** endorse, promote, support, recommend, or condone Sanctioned Suicide, its content, activities, or any intention to encourage, facilitate, normalise, or glorify suicide or self-harm. This repository documents independent public-interest research; it is not promotional material and is not an invitation to visit or participate in the website.
 
