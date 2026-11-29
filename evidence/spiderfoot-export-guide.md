@@ -4,7 +4,7 @@
 
 This report documents the SpiderFoot CSV export supplied for this investigation. The export contains **511 rows (observations)** and six columns. It was generated on **2026-11-28**, with observation timestamps spanning **17:40:58–18:01:58** (as recorded in the CSV). The scan was run against the public domain `sanctioned-suicide.net`.
 
-This is an automated passive-OSINT collection. A row is an observation returned by a module; it is not automatically a verified fact about the site's operators, users, physical location, or origin infrastructure.
+This is an automated OSINT collection containing passive data-source modules and output from an active TCP port-scan module (`sfp_portscan_tcp`). The export is therefore not exclusively passive. The port results were against a Cloudflare edge IP, not a confirmed origin server; no further active port scanning was performed during the later review. A row is an observation returned by a module, not automatically a verified fact about the site's operators, users, physical location, or origin infrastructure.
 
 ## CSV fields
 
