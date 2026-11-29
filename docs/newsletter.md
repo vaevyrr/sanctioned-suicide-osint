@@ -11,7 +11,7 @@ Sign up to receive occasional email updates about this publication, such as new 
 
 This is an email newsletter, separate from contributor applications and website feedback. We will not add you to the list just because you visit the site, submit feedback or apply to contribute.
 
-<form class="public-form" data-newsletter-form data-api-base="https://REPLACE_WITH_WORKER_SUBDOMAIN.workers.dev">
+<form class="public-form" data-newsletter-form data-api-base="https://YOUR_PROJECT_REF.supabase.co" data-api-key="YOUR_SUPABASE_PUBLISHABLE_KEY">
   <div class="form-field">
     <label for="newsletter-email">Email address <span aria-hidden="true">*</span></label>
     <input id="newsletter-email" name="email" type="email" maxlength="254" autocomplete="email" required placeholder="you@example.com">
