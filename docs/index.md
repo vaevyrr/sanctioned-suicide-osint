@@ -13,6 +13,22 @@ permalink: /
   </div>
 </section>
 
+<section class="home-alert" role="alert" aria-label="Important domain safety notice">
+  <div class="alert-mark" aria-hidden="true">!</div>
+  <div class="alert-copy">
+    <strong>IMPORTANT SAFETY NOTICE — DO NOT ACCESS THE SUBJECT DOMAINS</strong>
+    <p>For your own safety, Elarumi strongly advises you <b>not</b> to visit, click, search for, copy, paste, or otherwise submit either of the following domain names into a browser, search engine, messaging service, URL checker, or any other website or application:</p>
+    <ul>
+      <li><code>sanctioned-suicide.net</code></li>
+      <li><code>sanctioned-suicide.com</code></li>
+    </ul>
+    <p>These domain names appear in this publication solely as identifiers for the subject of the investigation. Their inclusion is not an invitation or recommendation to access them. Do not attempt to open either domain, even out of curiosity or to verify the investigation.</p>
+    <p>We cannot guarantee the content, safety, availability, or behaviour of those external websites or any associated services. You do not need to visit them, interact with them, or reproduce their addresses anywhere to understand or review our findings. Use the evidence, source references, and explanations published on this website instead.</p>
+    <p><b>If you encounter either address elsewhere, do not open it or copy it into another service.</b> If you believe you have found a relevant safety issue, report it through an appropriate platform or trusted authority rather than investigating the site yourself.</p>
+    <p><b>Your safety comes first. Do not access the subject domains.</b></p>
+  </div>
+</section>
+
 <section class="hero" aria-labelledby="hero-title">
   <div class="hero-main">
     <p class="hero-overline">ELARUMI INVESTIGATIONS <span>/</span> PUBLIC INTEREST RESEARCH</p>
