@@ -1,22 +1,32 @@
 # Sanctioned Suicide — OSINT Research
 
-Passive, public-source research into the public domain, infrastructure, and regulatory history associated with `sanctioned-suicide.net`.
+Passive, public-source research into the public domain, infrastructure, and public records associated with `sanctioned-suicide.net`.
 
 ## Repository contents
-- `reports/001-initial-recon.md` — Initial reconnaissance report.
-- `reports/002-spiderfoot-findings.md` — Consolidated SpiderFoot findings and interpretation.
-- `evidence/README.md` — Evidence inventory and provenance guidance.
+
+- `reports/001-initial-recon.md` — Initial domain and infrastructure reconnaissance.
+- `reports/002-spiderfoot-findings.md` — Consolidated SpiderFoot observations and cautious interpretation.
+- `evidence/spiderfoot-export-guide.md` — Detailed guide to the SpiderFoot CSV: fields, scan totals, key observations, limitations, and recommended verification.
+- `evidence/README.md` — Evidence inventory and provenance standards.
 - `methodology/README.md` — Collection and verification standards.
 
-## Initial scan
-The SpiderFoot export was reported as containing **511 observations**, produced by **27 modules**, across **40 observation types**.
+## SpiderFoot scan at a glance
+
+The supplied export contains **511 observations**, generated on **2026-11-28**, across **27 modules** and **40 observation types**. The largest category is `CO_HOSTED_SITE` (288 rows), which represents shared-infrastructure associations and must not be interpreted as proof of common ownership.
+
+**Original CSV SHA-256:** `a57c1ded2813fd42fee56147ecf563f0f5a384049a1471572d1c216b7d71ba9b`
+
+The CSV itself has not yet been committed as a raw repository file; the guide documents the export and its findings. Keep the original export unchanged and add it separately when binary/file upload is available.
 
 ## Evidence labels
-- **Observed:** directly present in the supplied scan or WHOIS output.
+
+- **Observed:** directly present in the supplied scan or public record.
+- **Corroborated:** independently confirmed by a separate reliable source.
 - **Unverified lead:** automated association requiring independent confirmation.
 - **Interpretation:** cautious explanation of what an observation does and does not establish.
 
 ## Important limitations
-Cloudflare edge addresses are not origin-server attribution. Co-hosted sites, automated account matches, DNS filter classifications, and WHOIS location fields must not be treated as proof of ownership, identity, or malicious activity.
+
+Cloudflare edge addresses are not origin-server attribution. Co-hosted sites, automated account matches, DNS filter classifications, and redacted WHOIS location fields must not be treated as proof of ownership, identity, or malicious activity. The scan encountered Cloudflare challenge responses and did not retrieve the underlying application.
 
 This repository is intended for lawful passive research. It does not attempt account access, bypass access controls, identify private individuals, or reproduce suicide instructions.
