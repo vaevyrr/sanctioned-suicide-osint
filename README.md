@@ -2,11 +2,16 @@
 
 Passive, public-source research into the public domain, infrastructure, and public records associated with `sanctioned-suicide.net`.
 
+> [!CAUTION]
+> **🔴 IMPORTANT NOTICE — NON-ENDORSEMENT**
+>
+> Elarumi does **not** endorse, promote, support, recommend, or condone Sanctioned Suicide, its content, activities, or any intention to encourage, facilitate, normalise, or glorify suicide or self-harm. This repository documents independent public-interest research; it is not promotional material and is not an invitation to visit or participate in the website.
+
 ## Repository contents
 
 - `reports/001-initial-recon.md` — Initial domain and infrastructure reconnaissance.
 - `reports/002-spiderfoot-findings.md` — Consolidated SpiderFoot observations and cautious interpretation.
-- `reports/003-full-public-investigation-report.md` — Full public-facing investigation report, including scope, disclaimers, findings, limitations, evidence assessment, and support resources.
+- `reports/003-full-public-investigation-report.md` — Full public-facing investigation report (public edition 1.1), including the red non-endorsement notice, source register, timeline, confidence methodology, evidence-release index, collection-method clarification, corrections policy, findings, limitations, and support resources.
 - `evidence/spiderfoot-export-guide.md` — Detailed guide to the SpiderFoot CSV: fields, scan totals, key observations, limitations, and recommended verification.
 - `evidence/README.md` — Evidence inventory and provenance standards.
 - `methodology/README.md` — Collection and verification standards.
