@@ -1,0 +1,76 @@
+name: D1 Configuration Check
+
+on:
+  push:
+    paths:
+      - "worker/wrangler.toml"
+      - "worker/src/**"
+      - ".github/workflows/d1-config-check.yml"
+  pull_request:
+    paths:
+      - "worker/wrangler.toml"
+      - "worker/src/**"
+      - ".github/workflows/d1-config-check.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-d1-config:
+    name: Validate D1 binding and database details
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate wrangler.toml
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import re
+          import tomllib
+          from pathlib import Path
+
+          path = Path("worker/wrangler.toml")
+          if not path.is_file():
+              raise SystemExit("ERROR: worker/wrangler.toml was not found.")
+
+          raw = path.read_text(encoding="utf-8")
+          try:
+              config = tomllib.loads(raw)
+          except tomllib.TOMLDecodeError as exc:
+              raise SystemExit(f"ERROR: Invalid TOML: {exc}")
+
+          databases = config.get("d1_databases", [])
+          if len(databases) != 1:
+              raise SystemExit(
+                  f"ERROR: Expected exactly one D1 database entry; found {len(databases)}."
+              )
+
+          db = databases[0]
+          binding = db.get("binding", "")
+          name = db.get("database_name", "")
+          database_id = db.get("database_id", "")
+
+          errors = []
+          if binding != "DB":
+              errors.append(f"Expected binding = \"DB\"; found {binding!r}.")
+          if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
+              errors.append(f"Invalid or missing database_name: {name!r}.")
+          if not re.fullmatch(
+              r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+              database_id,
+          ):
+              errors.append("database_id is missing or is not a UUID.")
+          if errors:
+              for error in errors:
+                  print(f"::error::{error}")
+              raise SystemExit(1)
+
+          print("D1 configuration structure is valid.")
+          print(f"Binding:      {binding}")
+          print(f"Database:     {name}")
+          print(f"Database ID:  {database_id}")
+          print("Note: this validates the repository configuration only; it does not contact Cloudflare or prove that the database exists.")
+          PY
