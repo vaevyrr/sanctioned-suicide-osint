@@ -584,60 +584,24 @@ intentionally released.
 
 ## 13. Findings and confidence assessment
 
-  -----------------------------------------------------------------------
-  Finding                             Assessment
-  ----------------------------------- -----------------------------------
-  `.net` registration details and     Verified against the RDAP/WHOIS
-  registrar                           records collected
+| Finding | Assessment |
+|---|---|
+| .net registration details and registrar | Verified against the RDAP/WHOIS records collected |
+| .net DNS and Cloudflare edge observations | Verified as observations at collection time |
+| Cloudflare Managed Challenge responses | Verified as responses received by the investigation |
+| TLS certificate presented by the endpoint | Verified |
+| Corresponding CT precertificate record | Strongly supported by matching certificate attributes and extension comparison |
+| Ofcom Confirmation Decision and penalty | Verified as published regulatory material |
+| Connection between .net and redacted Ofcom service | High-confidence circumstantial assessment; not explicitly named by Ofcom |
+| Archived forum structure | Verified as Wayback capture metadata, not activity metrics |
+| January 2023 archived policy wording | Verified as archived statements, not operational compliance |
+| Archived donation address appearance | Verified as a page observation; ownership and transactions unverified |
+| Shared edge/certificate configuration across examined subdomains | Verified as public technical observations; origin and function unknown |
+| .com current Afternic-related configuration | Consistent with the observed DNS and registration data; page purpose not independently verified |
+| Relationship between .com and .net | Not established |
+| Identity of website operator or registrant | Not established |
+| Authenticity or ownership of accounts referenced by residual leads | Not established |
 
-  `.net` DNS and Cloudflare edge      Verified as observations at
-  observations                        collection time
-
-  Cloudflare Managed Challenge        Verified as responses received by
-  responses                           the investigation
-
-  TLS certificate presented by the    Verified
-  endpoint                            
-
-  Corresponding CT precertificate     Strongly supported by matching
-  record                              certificate attributes and
-                                      extension comparison
-
-  Ofcom Confirmation Decision and     Verified as published regulatory
-  penalty                             material
-
-  Connection between `.net` and       High-confidence circumstantial
-  redacted Ofcom service              assessment; not explicitly named by
-                                      Ofcom
-
-  Archived forum structure            Verified as Wayback capture
-                                      metadata, not activity metrics
-
-  January 2023 archived policy        Verified as archived statements,
-  wording                             not operational compliance
-
-  Archived donation address           Verified as a page observation;
-  appearance                          ownership and transactions
-                                      unverified
-
-  Shared edge/certificate             Verified as public technical
-  configuration across examined       observations; origin and function
-  subdomains                          unknown
-
-  `.com` current Afternic-related     Consistent with the observed DNS
-  configuration                       and registration data; page purpose
-                                      not independently verified
-
-  Relationship between `.com` and     Not established
-  `.net`                              
-
-  Identity of website operator or     Not established
-  registrant                          
-
-  Authenticity or ownership of        Not established
-  accounts referenced by residual     
-  leads                               
-  -----------------------------------------------------------------------
 
 ## 14. Limitations
 
@@ -838,11 +802,11 @@ This timeline separates events described by source documents from collection and
 
 | Date / time (UTC where stated) | Event | Evidential significance |
 |---|---|---|
+| 22 March 2019–4 January 2024 | Historical DNS observations for the separate .com domain | Third-party observations; not proof of continuous registration or affiliation. |
 | 28 January 2021, 21:30:02 | RDAP/WHOIS creation event recorded for sanctioned-suicide.net | Domain registration metadata; does not identify operator. |
 | 26 January 2023 | Internet Archive capture of Terms and Rules, Privacy Policy and Contact page reviewed | Historical policy statements only. |
 | 10 February 2023 | Internet Archive capture of Cookie Policy reviewed | Historical policy snapshot only. |
 | 19 February 2023 | Earliest eligible Suicide Discussion listing capture in the filtered inventory | Archive capture boundary, not forum launch or activity start. |
-| 22 March 2019–4 January 2024 | Historical DNS observations for the separate .com domain | Third-party observations; not proof of continuous registration or affiliation. |
 | 1 July 2025 | Ofcom decision records that a UK access restriction message was introduced for redacted domains | Source-described regulatory timeline; identity remains redacted. |
 | 13 May 2026 | Ofcom issued its Confirmation Decision and imposed a £950,000 penalty on the redacted provider | Primary regulatory event; do not state that Ofcom named the target domain. |
 | 22 May 2026 | Non-confidential version of the Confirmation Decision published | Public version contains redactions. |
