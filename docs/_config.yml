@@ -8,7 +8,7 @@ theme: minima
 markdown: kramdown
 permalink: pretty
 twitter:
-  card: summary_large_image
+  card: summary
 social:
   name: "Elarumi"
   links:
