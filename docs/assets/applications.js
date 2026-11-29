@@ -1,46 +1,93 @@
 (() => {
+  "use strict";
+
   const form = document.querySelector("[data-application-form]");
   if (!form) return;
-  const endpoint = form.dataset.apiBase;
-  const result = document.querySelector("[data-application-result]");
+
+  const endpoint = form.dataset.endpoint;
+  const result = form.querySelector("[data-application-result]");
   const submit = form.querySelector('button[type="submit"]');
-  if (!endpoint || endpoint.includes("REPLACE_WITH")) {
-    result.textContent = "Applications are not open yet. Please check back shortly.";
-    submit.disabled = true;
-    return;
-  }
+  const originalButtonText = submit.textContent.trim();
+
+  const optional = (value) => {
+    const cleaned = String(value || "").trim();
+    return cleaned ? cleaned : undefined;
+  };
+
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const data = new FormData(form);
+    const roles = data.getAll("roles");
+    const payload = {
+      discord_username: String(data.get("discord_username") || "").trim(),
+      introduction: String(data.get("introduction") || "").trim(),
+      roles,
+      availability: String(data.get("availability") || "").trim(),
+      standards_agreed: data.get("standards_agreed") === "on",
+      website: String(data.get("website") || "")
+    };
+
+    const preferredName = optional(data.get("preferred_name"));
+    const skills = optional(data.get("skills"));
+    const examplesUrl = optional(data.get("examples_url"));
+    const collaboration = optional(data.get("collaboration"));
+
+    if (preferredName) payload.preferred_name = preferredName;
+    if (skills) payload.skills = skills;
+    if (examplesUrl) payload.examples_url = examplesUrl;
+    if (collaboration) payload.collaboration = collaboration;
+
     result.textContent = "";
+    result.removeAttribute("data-state");
     submit.disabled = true;
     submit.textContent = "Submitting…";
-    const data = new FormData(form);
-    const payload = {
-      discord_username: data.get("discord_username"),
-      preferred_name: data.get("preferred_name"),
-      roles: data.getAll("roles"),
-      introduction: data.get("introduction"),
-      skills: data.get("skills"),
-      examples_url: data.get("examples_url"),
-      availability: data.get("availability"),
-      collaboration: data.get("collaboration"),
-      standards_agreed: data.get("standards_agreed") === "on",
-      website: data.get("website")
-    };
+
     try {
-      const response = await fetch(endpoint.replace(/\/$/, "") + "/api/applications", {
-        method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload)
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        credentials: "omit",
+        mode: "cors"
       });
-      const body = await response.json();
-      if (!response.ok) throw new Error(body.error || "Submission failed.");
-      form.reset();
-      result.textContent = `Thank you. Your application was received. Reference: ${body.reference}. Please keep this reference for your records.`;
+
+      let body = {};
+      try {
+        body = await response.json();
+      } catch {
+        body = {};
+      }
+
+      if (response.status === 201 && body.ok === true && body.reference) {
+        form.reset();
+        result.dataset.state = "success";
+        result.textContent = `Application received successfully. Your reference number is ${String(body.reference)}. Keep this reference for your records.`;
+        result.focus();
+        return;
+      }
+
+      result.dataset.state = "error";
+      if (response.status === 400) {
+        result.textContent = "Some application details are missing or invalid. Please review the required fields and try again.";
+      } else if (response.status === 403) {
+        result.textContent = "The application service rejected this website origin. Please contact the site administrator; your application was not submitted.";
+      } else if (response.status === 429) {
+        result.textContent = "The daily application limit of 5 submissions has been reached for this visitor. Please try again tomorrow.";
+      } else if (response.status === 503) {
+        result.textContent = "The application service is temporarily unable to save applications. Please try again later.";
+      } else {
+        result.textContent = "We could not submit your application. Please try again later.";
+      }
       result.focus();
-    } catch (error) {
-      result.textContent = error.message || "We could not submit your application. Please try again later.";
+    } catch {
+      result.dataset.state = "error";
+      result.textContent = "We could not reach the application service. Check your connection and try again later.";
+      result.focus();
     } finally {
       submit.disabled = false;
-      submit.textContent = "Submit application";
+      submit.textContent = originalButtonText;
     }
   });
 })();
