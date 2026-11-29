@@ -7,7 +7,7 @@ permalink: /transparency/
 
 ## Current publication status
 
-**Public edition 1.2 — 29 November 2026.**
+**Public edition 1.3 — 29 November 2026.**
 
 This is a public-facing summary and assessment, not a complete disclosure of the internal case file. The [public evidence register]({{ '/evidence/' | relative_url }}) describes what is and is not released.
 
@@ -28,6 +28,7 @@ This is a public-facing summary and assessment, not a complete disclosure of the
 | Public edition 1.0 | 29 November 2026 | Original committed public report. |
 | Public edition 1.1 | 29 November 2026 | Added non-endorsement notice, source register, timeline, confidence method, public evidence/release index, collection-method clarification and corrections policy. |
 | Public edition 1.2 | 29 November 2026 | Added research-purpose and reuse notice; clarified that it is not an open-source or Creative Commons licence. |
+| Public edition 1.3 | 29 November 2026 | Clarified that the 451 wording comparison relies on an investigator-held capture whose exact date, request path and response metadata are not included in the public release; distinguished it from later live 403 Cloudflare challenge responses. This makes a material reproducibility limitation explicit without adding evidence or changing the stated confidence assessment. |
 
 The [repository commit history](https://github.com/vaevyrr/sanctioned-suicide-osint/commits/main/) provides a machine-readable record of committed changes.
 
