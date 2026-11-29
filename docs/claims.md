@@ -13,6 +13,12 @@ Confidence applies only to the exact proposition in that row. It must not be tra
 
 ## Key propositions
 
+<div class="table-explorer" data-table-explorer="claims">
+
+<label class="explorer-search">Filter propositions
+<input type="search" data-table-filter placeholder="Search claim IDs, propositions, evidence or limitations…" autocomplete="off"></label>
+<p class="explorer-status" role="status" aria-live="polite">10 public propositions.</p>
+
 | ID | Proposition | Relevant evidence | Assessment | What remains unproven |
 |---|---|---|---|---|
 | C01 | The public Ofcom decision concerns an online suicide discussion service and records regulatory action. | S01–S03 | Directly documented by primary regulatory sources. | The redacted public decision does not identify the provider or service by domain. |
@@ -25,6 +31,8 @@ Confidence applies only to the exact proposition in that row. It must not be tra
 | C08 | The SpiderFoot export contains automated results, including active TCP scan module output. | S11 and the existing case export | Documented in the reviewed export as described in the report. | Automated output is not proof of service ownership, vulnerability, identity or wrongdoing. |
 | C09 | The evidence reviewed does not establish the identity of the website operator. | S01–S14 and the report's release boundaries | Not established. | No identity conclusion should be inferred from infrastructure, registration proxies or automated matches. |
 | C10 | The evidence reviewed does not establish common ownership or control of the .net and .com domains. | S05–S07, S12 | Not established. | Similar names or historical DNS overlap are insufficient to prove a relationship. |
+
+</div>
 
 ## Evidence labels
 
