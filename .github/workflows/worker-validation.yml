@@ -26,6 +26,10 @@ jobs:
           node-version: "22"
       - name: Check Worker JavaScript syntax
         run: node --check worker/src/index.js
+      - name: Check authentication module syntax
+        run: node --check worker/src/auth.js
+      - name: Check account portal JavaScript syntax
+        run: node --check docs/assets/account.js
       - name: Check Google Apps Script syntax
         run: node --check worker/google-apps-script.js
       - name: Check private dashboard JavaScript syntax
@@ -35,6 +39,7 @@ jobs:
           sqlite3 :memory: < worker/schema.sql
           sqlite3 :memory: < worker/schema.sql
           sqlite3 :memory: < worker/migrations/0002_admin_audit.sql
+          sqlite3 :memory: < worker/migrations/0003_accounts.sql
       - name: Confirm application reference formats agree
         run: |
           grep -F 'const bytes = new Uint8Array(16)' worker/src/index.js
