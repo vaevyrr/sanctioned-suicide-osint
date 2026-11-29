@@ -7,6 +7,8 @@ permalink: /print-report/
 
 ## Save a PDF copy for free
 
+**Current release format:** the canonical report is the versioned web page. A separately hosted official PDF is not currently published. These instructions create a reader-generated copy of the current page; they do not create a digitally signed or independently certified edition.
+
 The full report is available as a web page. You can use your browser's built-in print function to create a PDF without installing software, buying a subscription or using credits.
 
 <a class="button-primary" href="{{ '/report/' | relative_url }}">Open the full investigation report ↗</a>
