@@ -11,7 +11,7 @@ Passive, public-source research into the public domain, infrastructure, and publ
 
 - `reports/001-initial-recon.md` — Initial domain and infrastructure reconnaissance.
 - `reports/002-spiderfoot-findings.md` — Consolidated SpiderFoot observations and cautious interpretation.
-- `reports/003-full-public-investigation-report.md` — Full public-facing investigation report (public edition 1.1), including the red non-endorsement notice, source register, timeline, confidence methodology, evidence-release index, collection-method clarification, corrections policy, findings, limitations, and support resources.
+- `reports/003-full-public-investigation-report.md` — Full public-facing investigation report (public edition 1.2), including the red non-endorsement notice, research-purpose and licence notice, source register, timeline, confidence methodology, evidence-release index, collection-method clarification, corrections policy, findings, limitations, and support resources.
 - `evidence/spiderfoot-export-guide.md` — Detailed guide to the SpiderFoot CSV: fields, scan totals, key observations, limitations, and recommended verification.
 - `evidence/README.md` — Evidence inventory and provenance standards.
 - `methodology/README.md` — Collection and verification standards.
@@ -38,3 +38,7 @@ Cloudflare edge addresses are not origin-server attribution. Co-hosted sites, au
 The public report distinguishes observations from inference and does not claim that Ofcom explicitly named `sanctioned-suicide.net`; it assesses the available connection as circumstantial. It also does not establish common ownership or operation of the `.net` and `.com` domains.
 
 This repository is intended for lawful passive research. It does not attempt account access, bypass access controls, identify private individuals, or reproduce suicide instructions. The public report expressly states that Elarumi does not endorse or condone the website or its intentions and includes support resources for readers who may need help.
+
+## Research purpose
+
+This investigation documents public information to help identify and understand potentially harmful behaviour and online-safety risks. It is intended to support awareness, accountability, and safer online environments—not to target private individuals or encourage harassment. See the full report's **Research purpose and licence notice** for the reuse and third-party-rights statement.
