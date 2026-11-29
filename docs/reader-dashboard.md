@@ -16,7 +16,7 @@ Save public pages to revisit and mark pages as read. This dashboard stores its l
     <button type="button" class="reader-danger" data-reader-clear>Clear local data</button>
   </div>
   <section aria-labelledby="reader-saved-title"><h2 id="reader-saved-title">Saved pages</h2><div class="reader-items" data-reader-saved><p>Nothing saved yet. Use “Save to reading list” on a public page.</p></div></section>
-  <section aria-labelledby="reader-read-title"><h2 id="reader-read-title">Pages marked as read</h2><div class="reader-items" data-reader-read><p>No pages marked as read yet.</p></div></section>
+  <section aria-labelledby="reader-read-title"><h2 id="reader-read-title">Pages marked as read</h2><div class="reader-items" data-reader-read><p>No pages marked as read yet.</p></div></section>\n  <section aria-labelledby="reader-progress-title"><h2 id="reader-progress-title">Reading progress</h2><div class="reader-items" data-reader-progress><p>Reading progress will appear here as you browse public pages.</p></div></section>
 </div>
 
 ## Privacy and device limits
