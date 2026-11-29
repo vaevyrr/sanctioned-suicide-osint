@@ -6,6 +6,7 @@ Passive, public-source research into the public domain, infrastructure, and publ
 
 - `reports/001-initial-recon.md` — Initial domain and infrastructure reconnaissance.
 - `reports/002-spiderfoot-findings.md` — Consolidated SpiderFoot observations and cautious interpretation.
+- `reports/003-full-public-investigation-report.md` — Full public-facing investigation report, including scope, disclaimers, findings, limitations, evidence assessment, and support resources.
 - `evidence/spiderfoot-export-guide.md` — Detailed guide to the SpiderFoot CSV: fields, scan totals, key observations, limitations, and recommended verification.
 - `evidence/README.md` — Evidence inventory and provenance standards.
 - `methodology/README.md` — Collection and verification standards.
@@ -29,4 +30,6 @@ The CSV itself has not yet been committed as a raw repository file; the guide do
 
 Cloudflare edge addresses are not origin-server attribution. Co-hosted sites, automated account matches, DNS filter classifications, and redacted WHOIS location fields must not be treated as proof of ownership, identity, or malicious activity. The scan encountered Cloudflare challenge responses and did not retrieve the underlying application.
 
-This repository is intended for lawful passive research. It does not attempt account access, bypass access controls, identify private individuals, or reproduce suicide instructions.
+The public report distinguishes observations from inference and does not claim that Ofcom explicitly named `sanctioned-suicide.net`; it assesses the available connection as circumstantial. It also does not establish common ownership or operation of the `.net` and `.com` domains.
+
+This repository is intended for lawful passive research. It does not attempt account access, bypass access controls, identify private individuals, or reproduce suicide instructions. The public report expressly states that Elarumi does not endorse or condone the website or its intentions and includes support resources for readers who may need help.
