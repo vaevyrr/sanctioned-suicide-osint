@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vaevyrr.github.io/sanctioned-suicide-osint/sitemap.xml
