@@ -58,7 +58,7 @@ Other leading categories:
 
 ## HTTP and port observations
 
-SpiderFoot received HTTP 403 Cloudflare challenge responses for the eight hostnames. Port observations 80, 443, and 8080 were made against a Cloudflare edge IP. Neither result reveals the origin server.
+SpiderFoot received HTTP 403 Cloudflare challenge responses for the eight hostnames. The export includes output from the active TCP port-scan module (`sfp_portscan_tcp`), so the collection was not exclusively passive. Port observations 80, 443, and 8080 were made against a Cloudflare edge IP; neither result reveals the origin server. No additional active port scanning was performed during the later review.
 
 ## Certificates
 
