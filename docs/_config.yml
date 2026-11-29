@@ -9,7 +9,7 @@ markdown: kramdown
 permalink: pretty
 twitter:
   username: "ItsElarumi"
-  card: summary
+  card: summary_large_image
 image: "/assets/social-preview.svg"
 social:
   name: "Elarumi"
