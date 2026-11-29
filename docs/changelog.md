@@ -20,6 +20,7 @@ A website design change is not automatically a change to the investigation's fin
 | 29 November 2026 | Public accountability | Added timeline, transparency, corrections, contact/right-of-reply, privacy, accessibility and security information. | Adds publication context and reader safeguards; no new attribution conclusion. |
 | 29 November 2026 | Public research tools | Added a source directory, claim-to-evidence matrix, verification guide and this change log. | Improves traceability; does not introduce new underlying evidence. |
 | 29 November 2026 | Report access | Added a print-friendly report access guide. | Provides a free browser-based route to save the report as PDF; no change to findings. |
+| 29 November 2026 | Source-reference audit | Reconciled source IDs S01–S13 across the source directory, evidence register and report; separated tool/standards documentation from case evidence and linked S04 to Ofcom's dedicated outcome update. | Corrects source navigation and traceability; no change to the investigation's findings or confidence assessment. |
 
 ## How future entries will be handled
 
