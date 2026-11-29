@@ -17,11 +17,11 @@ Do not frame the report as an official Ofcom investigation, a finding of crimina
 
 The Jekyll site uses jekyll-seo-tag and jekyll-sitemap. The canonical site URL and project base path are configured in docs/_config.yml; page titles and descriptions are set in each page's front matter.
 
-- **Site title:** Elarumi | Independent OSINT Investigation
-- **Page title:** Independent OSINT Investigation | Elarumi
-- **Meta description:** Evidence-led research examining publicly available domain, infrastructure, archived website and regulatory records relating to Sanctioned Suicide, with clear sourcing and limitations.
+- **Site title:** SS-2026-001 | Elarumi Investigations
+- **Page title:** Generated per page by jekyll-seo-tag from each page title and the configured site title.
+- **Meta description:** Evidence-led public-interest research into publicly available domain, infrastructure, archived website and UK online-safety regulatory records, with clear sourcing and attribution limits.
 - **Language:** en-GB
-- **Social card:** summary
+- **Social card:** summary_large_image
 - **Sitemap:** /sanctioned-suicide-osint/sitemap.xml
 - **Robots policy:** allows indexing of public pages and advertises the sitemap.
 
