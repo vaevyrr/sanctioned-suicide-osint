@@ -32,6 +32,41 @@ permalink: /feed.xml
       <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
     </item>
     <item>
+      <title>SS-2026-001 — Investigation scope and boundaries</title>
+      <description>Defines the subject, boundaries, unresolved questions and evidence that could change an assessment.</description>
+      <link>{{ site.url }}{{ site.baseurl }}/scope/</link>
+      <guid>{{ site.url }}{{ site.baseurl }}/scope/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>SS-2026-001 — Reproducibility and collection log</title>
+      <description>Separates publicly repeatable checks from observations limited by unreleased records.</description>
+      <link>{{ site.url }}{{ site.baseurl }}/reproducibility/</link>
+      <guid>{{ site.url }}{{ site.baseurl }}/reproducibility/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>SS-2026-001 — Public evidence integrity manifest</title>
+      <description>Explains the status of released evidence artifacts and checksum limitations.</description>
+      <link>{{ site.url }}{{ site.baseurl }}/evidence-manifest/</link>
+      <guid>{{ site.url }}{{ site.baseurl }}/evidence-manifest/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>SS-2026-001 — Reader safety and wellbeing</title>
+      <description>Content warning and safe reading guidance for the investigation.</description>
+      <link>{{ site.url }}{{ site.baseurl }}/reader-safety/</link>
+      <guid>{{ site.url }}{{ site.baseurl }}/reader-safety/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
+      <title>Elarumi — A little riddle</title>
+      <description>A light-hearted public-profile riddle, separate from the investigation.</description>
+      <link>{{ site.url }}{{ site.baseurl }}/riddle/</link>
+      <guid>{{ site.url }}{{ site.baseurl }}/riddle/</guid>
+      <pubDate>Sun, 29 Nov 2026 00:00:00 +0000</pubDate>
+    </item>
+    <item>
       <title>SS-2026-001 — Claim-to-evidence matrix</title>
       <description>Public matrix showing the sources, assessment level and limitations associated with each principal claim.</description>
       <link>{{ site.url }}{{ site.baseurl }}/claims/</link>
