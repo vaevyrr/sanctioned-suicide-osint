@@ -36,10 +36,12 @@ jobs:
         run: node --check docs/assets/admin.js
       - name: Check D1 schema and migration SQL
         run: |
-          sqlite3 :memory: < worker/schema.sql
-          sqlite3 :memory: < worker/schema.sql
-          sqlite3 :memory: < worker/migrations/0002_admin_audit.sql
-          sqlite3 :memory: < worker/migrations/0003_accounts.sql
+          sqlite3 :memory: <<'SQL'
+          .read worker/schema.sql
+          .read worker/migrations/0002_admin_audit.sql
+          .read worker/migrations/0003_accounts.sql
+          PRAGMA foreign_key_check;
+          SQL
       - name: Confirm application reference formats agree
         run: |
           grep -F 'const bytes = new Uint8Array(16)' worker/src/index.js
