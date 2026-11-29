@@ -9,6 +9,12 @@ permalink: /evidence/
 
 This register summarises the principal source families used in the public investigation. It is not a download directory for the internal case file. A source being listed here does not mean that every raw export, request transcript or working file is publicly released.
 
+<div markdown="1" class="table-explorer" data-table-explorer="evidence">
+
+<label class="explorer-search">Filter evidence records
+<input type="search" data-table-filter placeholder="Search IDs, source types, dates or limitations…" autocomplete="off"></label>
+<p class="explorer-status" role="status" aria-live="polite">14 public source-family records.</p>
+
 | ID | Source family | Public locator | Date relevant to report | Status and limitation |
 |---|---|---|---|---|
 | S01 | Ofcom investigation case page and updates | [Ofcom case page](https://www.ofcom.org.uk/online-safety/illegal-and-harmful-content/investigation-into-an-online-suicide-discussion-forum-and-its-compliance-with-duties-to-protect-its-users-from-illegal-content) | Case opened 9 April 2025; update 20 July 2026 | Primary regulatory source; provider and forum identifiers are withheld. |
@@ -25,6 +31,8 @@ This register summarises the principal source families used in the public invest
 | S12 | Historical DNS export | VuiZ / Mnemonic PassiveDNS dataset retained in case evidence | Observations reported 22 March 2019–4 January 2024 | Third-party dataset; full export and query locator are not public. |
 | S13 | Case integrity records | Internal case manifest and detached SHA-256 records | Final checks 29 November 2026 | Hashes support integrity comparison, not truth or source authenticity. |
 | S14 | Internal HTTP response and page-text observations | Investigator-held request/response records discussed in report Sections 4.2 and 7 | Exact date of the 451 wording capture is not stated in the public edition; separate live 403 challenge requests occurred during 28–29 November 2026 | Raw records are not publicly released. The public report does not provide the exact 451 request path or response metadata, so that comparison cannot be independently reproduced from the public release. Cloudflare 403 challenges establish only what the edge returned. |
+
+</div>
 
 ## Evidence labels
 
