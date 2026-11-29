@@ -19,10 +19,13 @@ This publication aims to be usable across mobile and desktop devices, keyboard n
 - Reduced-motion support for visitors who request it.
 - Text-first report content and horizontally scrollable data tables on narrow screens.
 - Descriptive link text where practical.
+- Application and reviewer forms use visible labels, keyboard-operable controls and live status messages.
+- The private recruitment dashboard uses text-based application cards and audit entries rather than colour alone to communicate status.
+- Reduced-motion preferences are respected by the site's styles and back-to-top control.
 
 ## Known considerations
 
-Some source documents and external websites may not meet the same accessibility standard. Dense tables may require horizontal scrolling on small screens. The theme preference uses browser local storage when available.
+Some source documents and external websites may not meet the same accessibility standard. Dense tables may require horizontal scrolling on small screens. The theme preference uses browser local storage when available. The private reviewer dashboard has not yet undergone a formal assistive-technology audit; reviewer access and API configuration are operational requirements, not accessibility guarantees.
 
 ## Feedback
 
