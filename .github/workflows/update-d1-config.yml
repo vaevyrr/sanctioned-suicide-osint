@@ -1,0 +1,129 @@
+name: Update Cloudflare D1 Database Configuration
+
+on:
+  workflow_dispatch:
+    inputs:
+      database_name:
+        description: "Exact D1 database name shown in Cloudflare"
+        required: true
+        type: string
+        default: "ibsc-applications"
+      database_id:
+        description: "Exact D1 database UUID shown in Cloudflare"
+        required: true
+        type: string
+        default: "4a2c5c70-db2d-41f0-9faf-235c176eb33a"
+      apply:
+        description: "Actually write and commit the change (leave off for a safe preview)"
+        required: true
+        type: boolean
+        default: false
+      confirmation:
+        description: 'When applying, type exactly: UPDATE_DATABASE_CONFIG'
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: d1-config-update
+  cancel-in-progress: false
+
+jobs:
+  update-d1-config:
+    name: Validate and optionally update worker/wrangler.toml
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require the main branch for changes
+        if: inputs.apply
+        shell: bash
+        run: |
+          if [[ "${GITHUB_REF}" != "refs/heads/main" ]]; then
+            echo "::error::Run this workflow on the main branch when applying changes."
+            exit 1
+          fi
+          if [[ "${{ inputs.confirmation }}" != "UPDATE_DATABASE_CONFIG" ]]; then
+            echo "::error::Confirmation text did not match. No changes made."
+            exit 1
+          fi
+
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate inputs and prepare configuration
+        id: prepare
+        env:
+          DB_NAME: ${{ inputs.database_name }}
+          DB_ID: ${{ inputs.database_id }}
+          APPLY: ${{ inputs.apply }}
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import tomllib
+          from pathlib import Path
+
+          path = Path("worker/wrangler.toml")
+          if not path.is_file():
+              raise SystemExit("ERROR: worker/wrangler.toml was not found.")
+
+          name = os.environ["DB_NAME"].strip()
+          database_id = os.environ["DB_ID"].strip()
+
+          if not re.fullmatch(r"[A-Za-z0-9_-]{1,64}", name):
+              raise SystemExit("ERROR: Database name must contain only letters, numbers, underscores or hyphens (max 64 characters).")
+          if not re.fullmatch(
+              r"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}",
+              database_id,
+          ):
+              raise SystemExit("ERROR: Database ID must be a UUID.")
+
+          original = path.read_text(encoding="utf-8")
+          config = tomllib.loads(original)
+          entries = config.get("d1_databases", [])
+          if len(entries) != 1 or entries[0].get("binding") != "DB":
+              raise SystemExit("ERROR: Expected exactly one [[d1_databases]] entry with binding = \"DB\". Refusing to guess which entry to change.")
+
+          # Replace only the database_name and database_id inside the single D1 block.
+          match = re.search(r"(?ms)^\[\[d1_databases\]\]\s*.*?(?=^\[|\Z)", original)
+          if not match:
+              raise SystemExit("ERROR: Could not safely locate the D1 configuration block.")
+
+          block = match.group(0)
+          block, n_name = re.subn(r'(?m)^database_name\s*=\s*".*?"\s*$', f'database_name = "{name}"', block, count=1)
+          block, n_id = re.subn(r'(?m)^database_id\s*=\s*".*?"\s*$', f'database_id = "{database_id}"', block, count=1)
+          if n_name != 1 or n_id != 1:
+              raise SystemExit("ERROR: Could not find exactly one database_name and database_id in the D1 block.")
+
+          updated = original[:match.start()] + block + original[match.end():]
+          # Parse the proposed file again before writing anything.
+          tomllib.loads(updated)
+
+          print("Proposed D1 configuration:")
+          print(f"  binding      = {entries[0]['binding']}")
+          print(f"  database_name = {name}")
+          print(f"  database_id   = {database_id}")
+
+          if os.environ["APPLY"].lower() == "true":
+              path.write_text(updated, encoding="utf-8")
+              print("Configuration file updated.")
+          else:
+              print("PREVIEW ONLY: no files changed. Re-run with apply enabled to write the update.")
+          PY
+
+      - name: Commit and push configuration update
+        if: inputs.apply
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add worker/wrangler.toml
+          if git diff --cached --quiet; then
+            echo "No change required; the configuration already matches the supplied values."
+            exit 0
+          fi
+          git commit -m "Update Cloudflare D1 database configuration"
+          git push
