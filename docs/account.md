@@ -71,4 +71,4 @@ Applicants can create an account to submit and track their own application. Team
 
 ## Account limitations
 
-Email verification and self-service password recovery are not yet available because the project has not configured an outbound email service. If you lose access, contact the project administrator through the published contact channel. Never send your password to anyone. Sessions last seven days and are held only in the current browser tab; refreshing the page requires signing in again.
+Email verification and self-service password recovery are not yet available because the project has not configured an outbound email service. If you lose access, contact the project administrator through the published contact channel. Never send your password to anyone. Sessions last seven days. The session token is held in session storage for the current browser tab and is cleared on sign-out or when the tab is closed. Do not use the portal on a shared device.
