@@ -1,6 +1,16 @@
 name: Public link check
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "reports/**"
+      - "evidence/**"
+      - "methodology/**"
+      - "README.md"
+      - "scripts/check_internal_links.py"
+      - ".github/workflows/link-check.yml"
   workflow_dispatch:
 
 permissions:
@@ -18,6 +28,9 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
+
+      - name: Check internal page routes and source IDs
+        run: python3 scripts/check_internal_links.py
 
       - name: Check external HTTP links
         shell: bash
