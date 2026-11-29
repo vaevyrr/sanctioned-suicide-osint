@@ -1,10 +1,10 @@
 ---
-layout: home
+layout: page
 title: "Independent OSINT Investigation"
 description: "An evidence-led public-interest investigation examining publicly available domain, infrastructure, archived website and UK online-safety regulatory records."
 ---
 
-<div class="site-alert" role="note" aria-label="Important non-endorsement notice">
+<div class="site-alert" markdown="1" role="note" aria-label="Important non-endorsement notice">
 
 **🔴 IMPORTANT — ELARAMI DOES NOT ENDORSE THIS WEBSITE**
 
