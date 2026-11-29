@@ -1,0 +1,58 @@
+name: Report validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: report-validation
+  cancel-in-progress: true
+
+jobs:
+  validate-public-report:
+    name: Validate public report safeguards
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate required report content
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          files = [
+              Path("reports/003-full-public-investigation-report.md"),
+              Path("docs/report.md"),
+          ]
+          required = [
+              "IMPORTANT NOTICE",
+              "does **not** endorse",
+              "## 14. Limitations",
+              "## 17. Where to get help",
+          ]
+
+          failed = False
+          for path in files:
+              if not path.is_file():
+                  print(f"FAIL: Missing {path}")
+                  failed = True
+                  continue
+              text = path.read_text(encoding="utf-8")
+              missing = [item for item in required if item not in text]
+              if missing:
+                  print(f"FAIL: {path} is missing: {', '.join(missing)}")
+                  failed = True
+              else:
+                  print(f"PASS: {path} contains all required safeguards")
+
+          if failed:
+              sys.exit(1)
+          print("PASS: Public report validation completed.")
+          PY
