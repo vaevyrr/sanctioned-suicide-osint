@@ -1,0 +1,42 @@
+---
+---
+
+@import "minima";
+
+.site-alert {
+  border: 2px solid #c62828;
+  border-left-width: 8px;
+  background: #fff1f1;
+  color: #651313;
+  padding: 1rem 1.2rem;
+  margin: 1.5rem 0 2rem;
+  border-radius: 6px;
+}
+
+.site-alert strong {
+  color: #8f1010;
+}
+
+.site-title, .site-title:visited {
+  font-weight: 800;
+  letter-spacing: .02em;
+}
+
+.post-content h2, .page-content h2 {
+  margin-top: 2rem;
+}
+
+a {
+  text-underline-offset: .18em;
+}
+
+@media (prefers-color-scheme: dark) {
+  .site-alert {
+    background: #321919;
+    color: #ffe4e4;
+    border-color: #ef5350;
+  }
+  .site-alert strong {
+    color: #ffb4b4;
+  }
+}
