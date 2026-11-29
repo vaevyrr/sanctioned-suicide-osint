@@ -27,7 +27,7 @@ jobs:
     timeout-minutes: 3
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Check internal page routes and source IDs
         run: python3 scripts/check_internal_links.py
