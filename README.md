@@ -1,4 +1,4 @@
-# Sanctioned Suicide — Independent OSINT Investigation
+# Sanctioned Suicide - Independent OSINT Investigation
 
 **Independent open-source intelligence (OSINT) research into publicly available domain records, DNS and network observations, TLS certificates, archived website material, and UK online-safety regulatory records relating to Sanctioned Suicide.**
 
