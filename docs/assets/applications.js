@@ -18,6 +18,13 @@
     event.preventDefault();
     if (!form.reportValidity()) return;
 
+    const sessionToken = sessionStorage.getItem("elarumi_session") || "";
+    if (!sessionToken) {
+      result.dataset.state = "error";
+      result.textContent = "Please sign in to your applicant account before submitting. Open the Account page to register or sign in.";
+      result.focus();
+      return;
+    }
     const data = new FormData(form);
     const roles = data.getAll("roles");
     const payload = {
@@ -47,7 +54,7 @@
     try {
       const response = await fetch(endpoint, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", "Authorization": "Bearer " + sessionToken },
         body: JSON.stringify(payload),
         credentials: "omit",
         mode: "cors"
