@@ -65,4 +65,4 @@ Submitted at, reference, status, Discord username, preferred name, roles, introd
 
 ## Important limitation
 
-The initial integration makes a best-effort copy when an application is submitted. D1 remains the authoritative record if Google is unavailable. Check Worker logs for a "Google Sheets sync failed" warning and reconcile from the private admin dashboard/database if one occurs. Do not treat the spreadsheet as a backup or sole record.
+The integration makes a best-effort copy when an application is submitted and updates the spreadsheet status when a reviewer changes an application's status in the private dashboard. D1 remains the authoritative record if Google is unavailable. Check Worker logs for a "Google Sheets sync failed" or "Google Sheets status sync failed" warning and reconcile from the private admin dashboard/database if one occurs. Do not treat the spreadsheet as a backup or sole record.
