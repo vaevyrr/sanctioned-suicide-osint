@@ -9,7 +9,7 @@ permalink: /evidence/
 
 This register summarises the principal source families used in the public investigation. It is not a download directory for the internal case file. A source being listed here does not mean that every raw export, request transcript or working file is publicly released.
 
-<div class="table-explorer" data-table-explorer="evidence">
+<div markdown="1" class="table-explorer" data-table-explorer="evidence">
 
 <label class="explorer-search">Filter evidence records
 <input type="search" data-table-filter placeholder="Search IDs, source types, dates or limitations…" autocomplete="off"></label>
