@@ -24,6 +24,7 @@ This register summarises the principal source families used in the public invest
 | S11 | SpiderFoot export | Raw CSV is not publicly released; interpretation appears in the report | Scan 28 November 2026, 17:40:58–18:01:58 UTC | 511 rows; SHA-256: `a57c1ded2813fd42fee56147ecf563f0f5a384049a1471572d1c216b7d71ba9b`. Includes active TCP port-scan module output. |
 | S12 | Historical DNS export | VuiZ / Mnemonic PassiveDNS dataset retained in case evidence | Observations reported 22 March 2019–4 January 2024 | Third-party dataset; full export and query locator are not public. |
 | S13 | Case integrity records | Internal case manifest and detached SHA-256 records | Final checks 29 November 2026 | Hashes support integrity comparison, not truth or source authenticity. |
+| S14 | Public HTTP response observations | Internal request/response records and page-text captures discussed in report Sections 4.2 and 7 | Collection dates are recorded in the underlying case materials | Full raw request/response files are not publicly released. Cloudflare challenge responses are edge responses and do not establish origin-server behaviour. |
 
 ## Evidence labels
 
