@@ -1,0 +1,179 @@
+name: Production Worker deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_migrations:
+        description: "Back up the confirmed D1 database, then apply any missing schema/migrations"
+        required: true
+        type: boolean
+        default: false
+      deploy_worker:
+        description: "Deploy the Worker after migrations and health checks"
+        required: true
+        type: boolean
+        default: false
+      confirm_auth_cpu_test:
+        description: "Confirm authentication PBKDF2 registration/login has been tested on a compatible staging Worker"
+        required: true
+        type: boolean
+        default: false
+      confirmation:
+        description: 'Type exactly: DEPLOY_IBSC_PRODUCTION'
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: elarumi-production-worker
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate source and migration sequence
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --check worker/src/index.js
+      - run: node --check worker/src/auth.js
+      - run: node --experimental-default-type=module -e "import('./worker/src/index.js').then(m => { if (typeof m.default?.fetch !== 'function') process.exit(1); })"
+      - name: Validate SQL from a clean SQLite database
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y sqlite3
+          sqlite3 :memory: <<'SQL'
+          .read worker/schema.sql
+          .read worker/migrations/0002_admin_audit.sql
+          .read worker/migrations/0003_accounts.sql
+          PRAGMA foreign_key_check;
+          SQL
+
+  production:
+    name: Protected production change
+    needs: validate
+    if: inputs.run_migrations || inputs.deploy_worker
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Require explicit production confirmation
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+          RUN_MIGRATIONS: ${{ inputs.run_migrations }}
+          DEPLOY_WORKER: ${{ inputs.deploy_worker }}
+          CPU_TEST: ${{ inputs.confirm_auth_cpu_test }}
+        run: |
+          test "$CONFIRMATION" = "DEPLOY_IBSC_PRODUCTION" || { echo "::error::Confirmation did not match."; exit 1; }
+          if [ "$DEPLOY_WORKER" = "true" ] && [ "$CPU_TEST" != "true" ]; then
+            echo "::error::Do not enable public authentication until PBKDF2 registration and login have been tested on a staging Worker within the account CPU limits."
+            exit 1
+          fi
+          if [ "$RUN_MIGRATIONS" != "true" ] && [ "$DEPLOY_WORKER" != "true" ]; then
+            echo "::error::Select at least one operation."
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Wrangler
+        run: npm install --global wrangler@4
+      - name: Authenticate with Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing CLOUDFLARE_API_TOKEN secret."; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing CLOUDFLARE_ACCOUNT_ID secret."; exit 1; }
+          npx wrangler whoami
+
+      - name: Confirm Wrangler is targeting the approved D1 database
+        run: |
+          python3 - <<'PY'
+          import tomllib
+          from pathlib import Path
+          config = tomllib.loads(Path("worker/wrangler.toml").read_text())
+          entries = config.get("d1_databases", [])
+          expected = {
+              "binding": "DB",
+              "database_name": "ibsc-applications",
+              "database_id": "4a2c5c70-db2d-41f0-9faf-235c176eb33a",
+          }
+          if len(entries) != 1 or any(entries[0].get(k) != v for k, v in expected.items()):
+              raise SystemExit("Refusing production operation: Wrangler D1 binding does not match the explicitly confirmed database.")
+          print("Production D1 target matches the confirmed database.")
+          PY
+
+      - name: Create encrypted pre-migration D1 backup
+        if: inputs.run_migrations
+        working-directory: worker
+        env:
+          BACKUP_ENCRYPTION_KEY: ${{ secrets.BACKUP_ENCRYPTION_KEY }}
+        run: |
+          test -n "$BACKUP_ENCRYPTION_KEY" || { echo "::error::Missing BACKUP_ENCRYPTION_KEY secret. No migration will run."; exit 1; }
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          npx wrangler d1 export ibsc-applications --remote --output="/tmp/ibsc-${stamp}.sql"
+          test -s "/tmp/ibsc-${stamp}.sql"
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in "/tmp/ibsc-${stamp}.sql" -out "/tmp/ibsc-${stamp}.sql.enc" -pass env:BACKUP_ENCRYPTION_KEY
+          rm -f "/tmp/ibsc-${stamp}.sql"
+          echo "BACKUP_FILE=/tmp/ibsc-${stamp}.sql.enc" >> "$GITHUB_ENV"
+          echo "BACKUP_NAME=ibsc-pre-migration-${stamp}" >> "$GITHUB_ENV"
+
+      - name: Store encrypted backup privately for recovery
+        if: inputs.run_migrations
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ env.BACKUP_NAME }}
+          path: ${{ env.BACKUP_FILE }}
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Apply only missing D1 schema and migrations
+        if: inputs.run_migrations
+        working-directory: worker
+        run: |
+          set -euo pipefail
+          npx wrangler d1 execute ibsc-applications --remote --command="SELECT name FROM sqlite_master WHERE type='table' AND name='applications';" --json > /tmp/d1-app-table.json
+          if ! jq -e '.. | objects | select(.name? == "applications")' /tmp/d1-app-table.json >/dev/null; then
+            echo "Initialising base schema on an empty database."
+            npx wrangler d1 execute ibsc-applications --remote --file=schema.sql
+          fi
+
+          npx wrangler d1 execute ibsc-applications --remote --command="PRAGMA table_info(applications);" --json > /tmp/d1-columns.json
+          if jq -e '.. | objects | select(.name? == "account_id")' /tmp/d1-columns.json >/dev/null; then
+            echo "account_id already exists; one-time account migration will not be rerun."
+            npx wrangler d1 execute ibsc-applications --remote --command="SELECT name FROM sqlite_master WHERE type='table' AND name IN ('accounts','auth_sessions','auth_login_limits');" --json > /tmp/d1-auth-tables.json
+            for table in accounts auth_sessions auth_login_limits; do
+              jq -e --arg table "$table" '.. | objects | select(.name? == $table)' /tmp/d1-auth-tables.json >/dev/null || { echo "::error::account_id exists but required table $table is missing; refusing partial migration."; exit 1; }
+            done
+          else
+            echo "Applying account authentication migration once."
+            npx wrangler d1 execute ibsc-applications --remote --file=migrations/0002_admin_audit.sql
+            npx wrangler d1 execute ibsc-applications --remote --file=migrations/0003_accounts.sql
+          fi
+
+          npx wrangler d1 execute ibsc-applications --remote --command="PRAGMA foreign_key_check;"
+          npx wrangler d1 execute ibsc-applications --remote --command="SELECT name FROM sqlite_master WHERE type='table' AND name IN ('applications','admin_audit','accounts','auth_sessions','auth_login_limits');"
+
+      - name: Deploy Worker
+        if: inputs.deploy_worker
+        working-directory: worker
+        run: npx wrangler deploy
+
+      - name: Verify deployed Worker health and unauthenticated auth response
+        if: inputs.deploy_worker
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://elarumi-investigates-applications.xenny8992.workers.dev"
+          health="$(curl --fail --silent --show-error "$base/health")"
+          echo "$health" | jq -e '.ok == true'
+          status="$(curl --silent --output /tmp/auth-me.json --write-out '%{http_code}' "$base/api/auth/me")"
+          test "$status" = "401" || { echo "::error::Expected unauthenticated /api/auth/me to return 401; received $status."; cat /tmp/auth-me.json; exit 1; }
+          jq -e '.error' /tmp/auth-me.json >/dev/null
+          echo "Worker health and unauthenticated auth checks passed."
