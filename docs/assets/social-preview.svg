@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Elarumi Investigations — SS-2026-001</title>
+  <desc id="desc">Evidence. Context. Accountability. Independent public-interest research.</desc>
+  <rect width="1200" height="630" fill="#111315"/>
+  <g fill="none" stroke="#ffffff" opacity=".055">
+    <circle cx="1040" cy="120" r="170"/><circle cx="1040" cy="120" r="225"/><circle cx="1040" cy="120" r="280"/><circle cx="1040" cy="120" r="335"/>
+  </g>
+  <rect x="76" y="72" width="7" height="486" fill="#bd343c"/>
+  <text x="116" y="112" fill="#e16b72" font-family="Arial,sans-serif" font-size="19" font-weight="700" letter-spacing="5">ELARUMI INVESTIGATIONS</text>
+  <text x="116" y="255" fill="#f4f1ea" font-family="Georgia,serif" font-size="92" font-weight="700">Evidence.</text>
+  <text x="116" y="355" fill="#f4f1ea" font-family="Georgia,serif" font-size="92" font-weight="700">Context.</text>
+  <text x="116" y="455" fill="#e66b72" font-family="Georgia,serif" font-size="92" font-style="italic">Accountability.</text>
+  <line x1="116" y1="500" x2="1080" y2="500" stroke="#45494c"/>
+  <text x="116" y="544" fill="#aeb2af" font-family="Arial,sans-serif" font-size="19" letter-spacing="3">CASE SS-2026-001  /  PUBLIC INTEREST RESEARCH</text>
+  <text x="1080" y="585" fill="#777e7b" text-anchor="end" font-family="Arial,sans-serif" font-size="15" letter-spacing="3">BEYOND THE GAME.</text>
+</svg>
