@@ -65,7 +65,15 @@ jobs:
               candidates = markdown_link.findall(content) + bare_url.findall(content)
               for raw in candidates:
                   url = raw.strip().rstrip(".,;:!?'\"\u0060")
-                  host = (urlsplit(url).hostname or "").lower()
+                  parts = urlsplit(url)
+                  host = (parts.hostname or "").lower()
+                  # These are metadata/schema identifiers or preconnect origins, not page links.
+                  if host == "schema.org":
+                      continue
+                  if host in {"fonts.googleapis.com", "fonts.gstatic.com"} and parts.path in ("", "/"):
+                      continue
+                  if host == "vaevyrr.github.io" and parts.path in ("", "/"):
+                      continue
                   if host and host not in excluded_hosts:
                       urls.add(url)
 
