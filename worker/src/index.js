@@ -105,6 +105,8 @@ export default {
       const sheetsSynced = await syncApplicationToSheets(env, application);
       if (!sheetsSynced && env.GOOGLE_SHEETS_URL && env.GOOGLE_SHEETS_TOKEN) {
         console.warn("Google Sheets sync failed for application reference", reference);
+        await env.DB.prepare("INSERT INTO admin_audit (id, application_reference, action, actor_label, created_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(crypto.randomUUID(), reference, "sheets_sync_failed", "system", now).run();
       }
 
       if (env.DISCORD_WEBHOOK_URL) {
@@ -137,7 +139,11 @@ export default {
       const item = await env.DB.prepare("SELECT * FROM applications WHERE id = ?").bind(syncMatch[1]).first();
       if (!item) return response({ error: "Application not found." }, 404, cors);
       const synced = await syncApplicationToSheets(env, { ...item, roles: JSON.parse(item.roles || "[]"), standards_agreed: Boolean(item.standards_agreed) });
-      if (!synced) return response({ error: "Google Sheets sync failed. The D1 record remains safe; check the receiver URL, secret and Apps Script deployment." }, 503, cors);
+      if (!synced) {
+        await env.DB.prepare("INSERT INTO admin_audit (id, application_reference, action, actor_label, created_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(crypto.randomUUID(), item.reference, "sheets_sync_retry_failed", clean(request.headers.get("x-reviewer-label"), 80) || "authorised reviewer", new Date().toISOString()).run();
+        return response({ error: "Google Sheets sync failed. The D1 record remains safe; check the receiver URL, secret and Apps Script deployment." }, 503, cors);
+      }
       await env.DB.prepare("INSERT INTO admin_audit (id, application_reference, action, actor_label, created_at) VALUES (?, ?, ?, ?, ?)").bind(crypto.randomUUID(), item.reference, "sheets_sync_retried", clean(request.headers.get("x-reviewer-label"), 80) || "authorised reviewer", new Date().toISOString()).run();
       return response({ ok: true }, 200, cors);
     }
@@ -154,6 +160,8 @@ export default {
       const sheetDeleted = await syncApplicationToSheets(env, { reference: item.reference }, "delete");
       if (!sheetDeleted && env.GOOGLE_SHEETS_URL && env.GOOGLE_SHEETS_TOKEN) {
         console.warn("Google Sheets deletion sync failed for application reference", item.reference);
+        await env.DB.prepare("INSERT INTO admin_audit (id, application_reference, action, actor_label, created_at) VALUES (?, ?, ?, ?, ?)")
+          .bind(crypto.randomUUID(), item.reference, "sheets_delete_sync_failed", "system", new Date().toISOString()).run();
         return response({ ok: true, warning: "Deleted from D1, but the spreadsheet copy could not be confirmed. Remove that row manually." }, 200, cors);
       }
       return response({ ok: true }, 200, cors);
