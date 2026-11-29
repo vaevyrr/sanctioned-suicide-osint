@@ -1,0 +1,17 @@
+---
+layout: default
+---
+<article class="content-shell">
+  <header class="page-heading">
+    <p class="eyebrow">{% if page.url == '/report/' %}CASE SS-2026-001 · PUBLIC REPORT{% elsif page.url == '/methodology/' %}RESEARCH STANDARD{% elsif page.url == '/corrections/' %}PUBLICATION RECORD{% else %}ELARUMI INVESTIGATION{% endif %}</p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="page-description">{{ page.description | escape }}</p>{% endif %}
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  <div class="page-end">
+    <a href="{{ '/' | relative_url }}">← Back to overview</a>
+    <a href="https://github.com/vaevyrr/sanctioned-suicide-osint" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>
+  </div>
+</article>
