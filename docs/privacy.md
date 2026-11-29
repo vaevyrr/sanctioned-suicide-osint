@@ -30,11 +30,13 @@ Application information is used only to:
 - Organise recruitment review and record an application decision.
 - Maintain the security and integrity of the application service.
 
-Application records are stored in a private database and are intended to be accessible only to authorised recruitment reviewers. To reduce automated or repeated submissions, the service also derives a salted, one-way hash from the request IP address and uses it for a daily submission limit; it does not store the raw IP address in the application database. Short-lived rate-limit counters are removed after 14 days. A Discord notification, when configured, contains the application reference, selected roles, availability and pending status; it does not include the full application or private reviewer notes.
+Application records are stored in a private database and are intended to be accessible only to authorised recruitment reviewers. If the optional Google Sheets integration is enabled, a copy of the application fields is also sent to a restricted Google spreadsheet to help authorised reviewers organise and filter applications. The spreadsheet must not be published to the web or shared with anyone outside the authorised review team. Google may process this information under its [Privacy Policy](https://policies.google.com/privacy). The Cloudflare D1 database remains the primary application record; the spreadsheet is a working copy.
+
+To reduce automated or repeated submissions, the service also derives a salted, one-way hash from the request IP address and uses it for a daily submission limit; it does not store the raw IP address in the application database. Short-lived rate-limit counters are removed after 14 days. A Discord notification, when configured, contains the application reference, selected roles, availability and pending status; it does not include the full application or private reviewer notes.
 
 ## Retention and access
 
-Application records are retained only for as long as they are reasonably needed for recruitment, project administration, safeguarding and record-keeping. Access is restricted to authorised reviewers. Applicants may request access to, correction of or deletion of their application by contacting the official [Elarumi Discord profile](https://discord.com/users/1562507952479277087). A request may need reasonable verification before action is taken.
+Application records are retained only for as long as they are reasonably needed for recruitment, project administration, safeguarding and record-keeping. Access is restricted to authorised reviewers. Copies in Google Sheets must follow the same access restrictions and retention decisions as the primary D1 record. Applicants may request access to, correction of or deletion of their application by contacting the official [Elarumi Discord profile](https://discord.com/users/1562507952479277087). A request may need reasonable verification before action is taken.
 
 Do not send additional sensitive information to verify your identity. The publication may retain limited records where necessary for security, legal or legitimate record-keeping purposes.
 
