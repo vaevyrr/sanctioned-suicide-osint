@@ -128,6 +128,7 @@ permalink: /
     <a class="publication-card" href="{{ '/evidence-manifest/' | relative_url }}"><span class="card-number">19 / INTEGRITY</span><h3>Evidence integrity manifest</h3><p>Public release status, checksum policy and the limits of file hashes.</p><span class="card-arrow">View manifest ↗</span></a>
     <a class="publication-card" href="{{ '/reader-safety/' | relative_url }}"><span class="card-number">20 / WELLBEING</span><h3>Reader safety</h3><p>Content warnings, safe reading guidance and support information.</p><span class="card-arrow">Read safety guidance ↗</span></a>
     <a class="publication-card" href="{{ '/riddle/' | relative_url }}"><span class="card-number">21 / SIDE QUEST</span><h3>A little riddle</h3><p>A light-hearted clue about the public creator identity. No private identity research invited.</p><span class="card-arrow">Solve the riddle ↗</span></a>
+    <a class="publication-card" href="{{ '/outreach/' | relative_url }}"><span class="card-number">22 / EXTERNAL BRIEFING</span><h3>Media &amp; reporting pack</h3><p>Briefings and templates for journalists, regulators, platforms, providers and communities.</p><span class="card-arrow">Open the outreach pack ↗</span></a>
   </div>
 </section>
 
