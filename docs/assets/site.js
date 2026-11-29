@@ -23,5 +23,8 @@
   const onScroll = () => { if (topButton) topButton.hidden = window.scrollY < 500; };
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
-  topButton?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  topButton?.addEventListener("click", () => {
+    const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+  });
 })();
