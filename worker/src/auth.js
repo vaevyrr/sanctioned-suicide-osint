@@ -27,7 +27,21 @@ async function createSession(env, account, request) {
       await sha256((env.RATE_LIMIT_SALT || "session-ip") + ":" + (request.headers.get("CF-Connecting-IP") || "unknown"))).run();
   return { token, expires_at: expires };
 }
-export async function getSession(request, env) {
+export async function registerRateLimited(env, request) {
+  const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+  const key = await sha256("registration:" + ip);
+  const now = Date.now();
+  const row = await env.DB.prepare("SELECT attempts, window_started FROM auth_login_limits WHERE key_hash = ?").bind(key).first();
+  if (row && now - Date.parse(row.window_started) < 60 * 60 * 1000 && row.attempts >= 5) return true;
+  if (!row || now - Date.parse(row.window_started) >= 60 * 60 * 1000) {
+    await env.DB.prepare("INSERT INTO auth_login_limits (key_hash, attempts, window_started) VALUES (?, 1, ?) ON CONFLICT(key_hash) DO UPDATE SET attempts=1, window_started=excluded.window_started")
+      .bind(key, new Date(now).toISOString()).run();
+  } else {
+    await env.DB.prepare("UPDATE auth_login_limits SET attempts=attempts+1 WHERE key_hash=?").bind(key).run();
+  }
+  return false;
+}
+async function getSession(request, env) {
   const auth = request.headers.get("authorization") || "";
   const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
   if (!/^[a-f0-9]{64}$/i.test(token)) return null;
@@ -70,7 +84,7 @@ export async function handleAuth(request, env, url, cors) {
     if (!EMAIL_RE.test(email) || email.length > 254 || !displayName || password.length < 12 || password.length > 128) {
       return json({ error: "Enter a valid email and display name. Passwords must be 12–128 characters." }, 400, cors);
     }
-    if (await loginRateLimited(env, "register:" + email, request)) return json({ error: "Too many attempts. Try again in 15 minutes." }, 429, cors);
+    if (await registerRateLimited(env, request)) return json({ error: "Too many attempts. Try again in 15 minutes." }, 429, cors);
     const id = crypto.randomUUID();
     const saltBytes = new Uint8Array(16); crypto.getRandomValues(saltBytes);
     const salt = b64(saltBytes);
