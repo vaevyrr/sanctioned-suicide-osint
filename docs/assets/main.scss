@@ -495,3 +495,19 @@ html:not([data-theme="dark"]) .article-content table :is(th,td) {
 .public-form :is(input,textarea,select):focus-visible { outline:3px solid var(--focus-ring); outline-offset:2px; }
 .public-form .form-result { min-height:1.5rem; margin:0; color:var(--muted); overflow-wrap:anywhere; }
 @media(max-width:700px) { .public-form { padding:18px 14px; } }
+
+
+/* Quick exit: persistent, high-visibility safety control */
+.masthead-actions { display:flex; align-items:center; gap:.65rem; }
+.quick-exit {
+  display:inline-flex; align-items:center; justify-content:center; gap:.4rem;
+  min-height:40px; padding:.55rem .8rem; border:1px solid var(--red);
+  border-radius:3px; background:var(--red); color:#fff!important;
+  font:800 .72rem var(--sans); letter-spacing:.075em; text-decoration:none;
+  white-space:nowrap;
+}
+.quick-exit:hover,.quick-exit:focus-visible { background:transparent; color:var(--red)!important; outline:2px solid var(--red); outline-offset:3px; }
+@media (max-width: 760px) {
+  .masthead-actions { gap:.4rem; }
+  .quick-exit { min-height:36px; padding:.45rem .55rem; font-size:.66rem; }
+}
