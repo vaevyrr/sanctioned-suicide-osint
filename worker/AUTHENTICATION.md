@@ -19,7 +19,19 @@ After the project owner confirms the intended D1 database, run from worker/:
 npx wrangler d1 execute <CONFIRMED_D1_DATABASE_NAME> --remote --file=migrations/0003_accounts.sql
 ```
 
-Do not run against an unconfirmed database. Existing applications remain intact; their account_id is NULL and they will not appear in applicant portals.
+Do not run against an unconfirmed database. Existing applications remain intact; their account_id is NULL and they will not appear in applicant portals. The migration is one-time because it adds a column; do not run it a second time.
+
+## Safe deployment order
+
+The application page now requires an applicant session. To avoid breaking submissions during cutover, the project owner must:
+1. Confirm the correct D1 database and update `worker/wrangler.toml` using the reviewed D1 configuration workflow.
+2. Back up the confirmed D1 database.
+3. Apply the base schema/missing existing migrations as appropriate, then apply `0003_accounts.sql` exactly once.
+4. Deploy the Worker from this feature branch with the existing secrets configured.
+5. Verify `/health`, applicant registration/login, team pending approval, applicant-only application access, reviewer login, and account status tracking.
+6. Only then merge/deploy the GitHub Pages changes.
+
+Do not deploy the GitHub Pages form changes before the Worker and D1 migration are ready: the new form requires an authenticated applicant session.
 
 ## New Worker secrets
 
