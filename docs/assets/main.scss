@@ -8,8 +8,8 @@
   --ink: #17191b; --muted: #666a6d; --line: #d8d5ce;
   --night: #111315; --night-2: #191c1f; --night-line: #303438;
   --red: #bd343c; --red-dark: #8e252d; --red-wash: #f6e9e7;
-  --serif: Georgia, "Times New Roman", serif;
-  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -167,4 +167,29 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; }
   *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; }
+}
+
+/* Publication polish: typography, navigation state, reading comfort and footer clarity */
+body { font-feature-settings: "kern" 1, "liga" 1; }
+::selection { background: var(--red); color: #fff; }
+.main-nav a[aria-current="page"] { color: #fff; }
+.main-nav a[aria-current="page"]::after { display:block; height:2px; margin-top:7px; background:#e16b72; content:""; }
+.article-content { font-size: 16px; line-height: 1.82; }
+.article-content h2, .article-content h3 { scroll-margin-top: 7rem; }
+.article-content h2 { color: var(--ink); }
+.article-content a { overflow-wrap: anywhere; }
+.article-content img { display:block; max-width:100%; height:auto; margin:1.5rem auto; }
+.article-content :is(ul,ol) { padding-left:1.5rem; }
+.article-content li::marker { color:var(--red); }
+.article-content table { font-size: .9rem; line-height:1.55; }
+.article-content th { color:var(--ink); font-weight:800; }
+.article-mast { position:relative; }
+.article-mast::after { display:block; width:72px; height:3px; margin-top:26px; background:var(--red); content:""; }
+.footer-notice { width:min(1280px,calc(100% - 64px)); margin:0 auto; padding:16px 0; border-top:1px solid var(--night-line); color:#929895; font-size:10px; line-height:1.65; }
+.footer-column a:focus-visible,.main-nav a:focus-visible,.source-link:focus-visible { outline:2px solid #ed777d; outline-offset:5px; }
+.button-primary:focus-visible,.button-quiet:focus-visible { outline:3px solid var(--red); outline-offset:4px; }
+@media(max-width:700px) {
+  .footer-notice { width:calc(100% - 32px); }
+  .main-nav a[aria-current="page"]::after { margin-top:4px; }
+  .article-content { font-size:15px; line-height:1.78; }
 }
