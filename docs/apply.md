@@ -39,7 +39,7 @@ Complete the form below. Please provide only information needed to assess your a
   **Privacy and safety:** Do not submit passwords, identity documents, home addresses, private records, financial information or sensitive personal information. Do not include information about other people. Applications are visible only to authorised recruitment reviewers.
 </div>
 
-<form class="application-form" data-application-form data-api-base="https://REPLACE_WITH_WORKER_SUBDOMAIN.workers.dev">
+<form class="application-form" data-application-form data-endpoint="https://elarumi-investigates-applications.xenny8992.workers.dev/api/applications">
   <div class="form-field">
     <label for="app-discord">Discord username <span aria-hidden="true">*</span></label>
     <input id="app-discord" name="discord_username" type="text" maxlength="100" autocomplete="off" required placeholder="Your Discord username">
