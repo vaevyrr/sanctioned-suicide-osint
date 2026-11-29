@@ -11,6 +11,10 @@ This page indexes supporting documents prepared for journalists, regulators, onl
 
 These documents are publication and submission materials. **Their existence does not mean that any regulator, platform, provider or media organisation has received, accepted or acted on a report.** Record each submission and any response separately.
 
+## Journalist evidence folder
+
+- [Journalist Evidence Folder](https://github.com/vaevyrr/sanctioned-suicide-osint/tree/main/evidence/media-response) — curated public source index, Ofcom reading notes, technical evidence explanations and disclosure safeguards. It does not contain raw private or investigator-held files.
+
 ## Media
 
 - [Media briefing](https://github.com/vaevyrr/sanctioned-suicide-osint/blob/main/reports/004-media-briefing.md) — concise summary, findings, limitations and source links.
