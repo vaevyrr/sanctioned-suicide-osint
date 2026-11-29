@@ -1,0 +1,21 @@
+title: "Elarumi | Independent OSINT Investigation"
+description: "Evidence-led public-interest research into publicly available domain, infrastructure, archived website and UK online-safety regulatory records, with clear sourcing and attribution limits."
+lang: en-GB
+url: "https://vaevyrr.github.io"
+baseurl: "/sanctioned-suicide-osint"
+theme: minima
+markdown: kramdown
+permalink: pretty
+header_pages:
+  - report.md
+  - methodology.md
+  - corrections.md
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
+exclude:
+  - README.md
+  - SEO.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
