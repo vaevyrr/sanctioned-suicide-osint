@@ -5,7 +5,7 @@ description: "The complete public edition 1.2 report for case SS-2026-001, with 
 permalink: /report/
 ---
 
-# Public Open-Source Investigation Report
+## Public Open-Source Investigation Report
 
 ## Case SS-2026-001 --- Sanctioned Suicide
 
