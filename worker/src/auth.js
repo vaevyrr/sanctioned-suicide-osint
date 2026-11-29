@@ -18,6 +18,7 @@ async function derivePassword(password, salt) {
   return b64(bits);
 }
 async function createSession(env, account, request) {
+  await env.DB.prepare("DELETE FROM auth_sessions WHERE expires_at <= ?").bind(new Date().toISOString()).run();
   const token = randomHex(32);
   const now = new Date();
   const expires = new Date(now.getTime() + SESSION_DAYS * 86400000).toISOString();
@@ -110,6 +111,8 @@ export async function handleAuth(request, env, url, cors) {
     if (!account || candidate !== account.password_hash) return json({ error: "Invalid email or password." }, 401, cors);
     if (account.status === "pending") return json({ error: "Your team account is awaiting administrator approval." }, 403, cors);
     if (account.status !== "active") return json({ error: "This account is not active. Contact the project administrator." }, 403, cors);
+    const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+    await env.DB.prepare("DELETE FROM auth_login_limits WHERE key_hash = ?").bind(await sha256(email + ":" + ip)).run();
     const session = await createSession(env, account, request);
     return json({ ok: true, account: publicAccount(account), ...session }, 200, cors);
   }
@@ -136,7 +139,7 @@ export async function handleAuth(request, env, url, cors) {
 
   if (path === "/api/admin/accounts" && request.method === "GET") {
     if (!env.ADMIN_TOKEN || request.headers.get("authorization") !== "Bearer " + env.ADMIN_TOKEN) return json({ error: "Unauthorised." }, 401, cors);
-    const rows = await env.DB.prepare("SELECT id,email,display_name,account_type,status,created_at FROM accounts ORDER BY created_at DESC LIMIT 200").all();
+    const rows = await env.DB.prepare("SELECT id,email,display_name,account_type,status,created_at FROM accounts WHERE account_type='team' ORDER BY created_at DESC LIMIT 200").all();
     return json({ accounts: rows.results || [] }, 200, cors);
   }
 
