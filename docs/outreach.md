@@ -16,6 +16,7 @@ These documents are publication and submission materials. **Their existence does
 - [Media briefing](https://github.com/vaevyrr/sanctioned-suicide-osint/blob/main/reports/004-media-briefing.md) — concise summary, findings, limitations and source links.
 - [Press release](https://github.com/vaevyrr/sanctioned-suicide-osint/blob/main/reports/005-press-release.md) — public announcement draft.
 - [Journalist backgrounder](https://github.com/vaevyrr/sanctioned-suicide-osint/blob/main/reports/006-journalist-backgrounder.md) — background, source distinctions and interview topics.
+- [Media response pack](https://github.com/vaevyrr/sanctioned-suicide-osint/blob/main/reports/010-media-response-pack.md) — journalist Q&A, evidence map, interview protocol, disclosure safeguards, corrections process and submission tracker.
 
 ## Regulatory and platform reporting
 
