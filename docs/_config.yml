@@ -7,11 +7,13 @@ baseurl: "/sanctioned-suicide-osint"
 theme: minima
 markdown: kramdown
 permalink: pretty
-author:
-  name: "Elarumi"
-  url: "https://github.com/ItsElarumi"
 twitter:
-  card: summary
+  card: summary_large_image
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: "/assets/ss-2026-001-social-preview.jpg"
 social:
   name: "Elarumi"
   links:
