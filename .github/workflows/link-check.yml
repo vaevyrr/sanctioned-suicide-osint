@@ -1,0 +1,89 @@
+name: Public link check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-link-check
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Check public Markdown links
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Check external HTTP links
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlsplit
+          import re
+          import sys
+
+          url_pattern = re.compile(r'https?://[^\s<>\])}"]+')
+          excluded_hosts = {
+              "sanctioned-suicide.net",
+              "www.sanctioned-suicide.net",
+              "sanctioned-suicide.com",
+              "www.sanctioned-suicide.com",
+          }
+          ignored_parts = {".git", ".github"}
+          urls = set()
+
+          for path in Path(".").rglob("*.md"):
+              if any(part in ignored_parts for part in path.parts):
+                  continue
+              content = path.read_text(encoding="utf-8")
+              for raw in url_pattern.findall(content):
+                  url = raw.rstrip(".,;:")
+                  host = (urlsplit(url).hostname or "").lower()
+                  if host and host not in excluded_hosts:
+                      urls.add(url)
+
+          if not urls:
+              print("No eligible external links found.")
+              sys.exit(0)
+
+          failures = []
+          for url in sorted(urls):
+              request = Request(
+                  url,
+                  headers={"User-Agent": "Elarumi-Repository-Link-Check/1.0"},
+                  method="GET",
+              )
+              try:
+                  with urlopen(request, timeout=8) as response:
+                      status = response.status
+                  if status >= 400:
+                      failures.append((url, str(status)))
+                  else:
+                      print(f"PASS {status}: {url}")
+              except HTTPError as error:
+                  if error.code in (403, 429):
+                      print(f"SKIP {error.code} (access restricted/rate limited): {url}")
+                  elif error.code in (404, 410):
+                      failures.append((url, str(error.code)))
+                  else:
+                      print(f"WARN {error.code} (inconclusive): {url}")
+              except (URLError, TimeoutError, OSError) as error:
+                  print(f"WARN (inconclusive): {url} — {error}")
+
+          if failures:
+              for url, status in failures:
+                  print(f"FAIL {status}: {url}")
+              sys.exit(1)
+
+          print(f"Finished checking {len(urls)} unique external links.")
+          print("Only confirmed 404/410 responses fail this check; blocked or transient responses are inconclusive.")
+          PY
