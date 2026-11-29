@@ -37,5 +37,6 @@ jobs:
           sqlite3 :memory: < worker/migrations/0002_admin_audit.sql
       - name: Confirm application reference formats agree
         run: |
+          grep -F 'const bytes = new Uint8Array(16)' worker/src/index.js
           grep -F 'return "EI-" +' worker/src/index.js
-          grep -F '/^EI-[A-F0-9]{8}$/i' worker/google-apps-script.js
+          grep -F '/^EI-(?:[A-F0-9]{8}|[A-F0-9]{32})$/i' worker/google-apps-script.js
