@@ -26,6 +26,8 @@ def page_route(path):
         return "/"
     if path.suffix == ".md":
         return "/" + path.stem + "/"
+    if path.suffix == ".scss":
+        return "/" + str(Path(rel).with_suffix(".css"))
     return "/" + rel
 
 def normalize_route(path):
