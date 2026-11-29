@@ -124,6 +124,12 @@ permalink: /
     <a class="publication-card" href="{{ '/changelog/' | relative_url }}"><span class="card-number">15 / CHANGE CONTROL</span><h3>Investigation change log</h3><p>Material publication changes and whether they affect the conclusions.</p><span class="card-arrow">Review changes ↗</span></a>
     <a class="publication-card" href="{{ '/print-report/' | relative_url }}"><span class="card-number">16 / PRINT EDITION</span><h3>Save report as PDF</h3><p>Use your browser's built-in print function to create a PDF for free.</p><span class="card-arrow">Print the report ↗</span></a>
   </div>
+  <a class="publication-card" href="{{ '/scope/' | relative_url }}"><span class="card-number">17 / BOUNDARIES</span><h3>Investigation scope</h3><p>What this investigation examines, what it does not claim, and what could change an assessment.</p><span class="card-arrow">Read the scope ↗</span></a>
+    <a class="publication-card" href="{{ '/reproducibility/' | relative_url }}"><span class="card-number">18 / REPEATABILITY</span><h3>Reproducibility log</h3><p>Which observations can be checked from public sources and which remain limited.</p><span class="card-arrow">Review reproducibility ↗</span></a>
+    <a class="publication-card" href="{{ '/evidence-manifest/' | relative_url }}"><span class="card-number">19 / INTEGRITY</span><h3>Evidence integrity manifest</h3><p>Public release status, checksum policy and the limits of file hashes.</p><span class="card-arrow">View manifest ↗</span></a>
+    <a class="publication-card" href="{{ '/reader-safety/' | relative_url }}"><span class="card-number">20 / WELLBEING</span><h3>Reader safety</h3><p>Content warnings, safe reading guidance and support information.</p><span class="card-arrow">Read safety guidance ↗</span></a>
+    <a class="publication-card" href="{{ '/riddle/' | relative_url }}"><span class="card-number">21 / SIDE QUEST</span><h3>A little riddle</h3><p>A light-hearted clue about the public creator identity. No private identity research invited.</p><span class="card-arrow">Solve the riddle ↗</span></a>
+  </div>
 </section>
 
 <section class="findings-band" aria-labelledby="limits-title">
