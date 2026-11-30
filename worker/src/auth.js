@@ -7,7 +7,8 @@ const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(d
 });
 const clean = (v, max = 160) => typeof v === "string" ? v.trim().slice(0, max) : "";
 const MAX_AUTH_BODY_BYTES = 12 * 1024;
-async function readJsonLimited(request) {
+export async function readJsonLimited(request) {
+  if (!/^application\/json(?:\s*;|\s*$)/i.test(request.headers.get("content-type") || "")) throw new TypeError("Expected application/json");
   const declared = Number(request.headers.get("content-length"));
   if (Number.isFinite(declared) && declared > MAX_AUTH_BODY_BYTES) throw new RangeError("Request too large");
   if (!request.body) throw new SyntaxError("Missing request body");
@@ -36,6 +37,7 @@ const randomHex = (n = 32) => { const b = new Uint8Array(n); crypto.getRandomVal
 const sha256 = async value => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
 const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
 const fromB64 = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
+// Best-effort byte comparison; JavaScript runtimes do not guarantee constant-time execution.
 export function safeEqual(left, right) {
   const a = new TextEncoder().encode(left);
   const b = new TextEncoder().encode(right);
