@@ -19,6 +19,7 @@ const categories = new Set(["Website issue", "Accessibility", "Suggestion", "Rea
 
 const MAX_BODY_BYTES = 12 * 1024;
 async function readJsonLimited(req: Request): Promise<Record<string, unknown>> {
+  if (!/^application\/json(?:\s*;|\s*$)/i.test(req.headers.get("content-type") || "")) throw new TypeError("Expected application/json");
   const declared = Number(req.headers.get("content-length"));
   if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) throw new RangeError("Request too large");
   if (!req.body) throw new SyntaxError("Missing request body");
