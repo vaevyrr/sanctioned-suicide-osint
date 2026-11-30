@@ -1,0 +1,54 @@
+name: Production asset build (preview only)
+
+on:
+  pull_request:
+    paths:
+      - "docs/assets/*.js"
+      - ".github/workflows/production-assets.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-assets-preview
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Minify browser JavaScript without deploying
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install pinned minifier
+        run: npm install --no-save --no-package-lock terser@5.39.0
+
+      - name: Build production copies
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build-preview/assets
+          for source in docs/assets/*.js; do
+            [ -f "$source" ] || continue
+            name="$(basename "$source")"
+            npx --no-install terser "$source" --compress --mangle --format comments=false --output "build-preview/assets/$name"
+            node --check "build-preview/assets/$name"
+            printf '%s: %s -> %s bytes\n' "$name" "$(wc -c < "$source")" "$(wc -c < "build-preview/assets/$name")"
+          done
+          test -n "$(find build-preview/assets -maxdepth 1 -type f -name '*.js' -print -quit)"
+
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: elarumi-production-js-preview
+          path: build-preview/assets/
+          if-no-files-found: error
+          retention-days: 7
