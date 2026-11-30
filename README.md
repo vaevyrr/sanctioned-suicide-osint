@@ -1,6 +1,6 @@
 # Sanctioned Suicide — Independent OSINT Investigation
 
-**An independent, public-interest investigation by Elarumi into publicly available domain records, DNS and network observations, TLS certificates, archived material, and UK online-safety regulatory records relating to Sanctioned Suicide.**
+**An independent, public-interest investigation by Elarumi and Vaeyrr into publicly available domain records, DNS and network observations, TLS certificates, archived material, and UK online-safety regulatory records relating to Sanctioned Suicide.**
 
 This project records what the available evidence supports—and, just as importantly, what it does not establish. It separates direct observations, independently corroborated findings, unverified leads, and cautious analytical interpretation. Its purpose is online-safety awareness, accountable research, and careful evidence preservation.
 
