@@ -27,17 +27,16 @@ async function readJsonLimited(request) {
   const bytes = new Uint8Array(total);
   let offset = 0;
   for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
-  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  const parsed = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new SyntaxError("Expected a JSON object");
+  return parsed;
 }
-const authBodyError = error => error instanceof RangeError
-  ? json({ error: "Request is too large." }, 413)
-  : json({ error: "Invalid request." }, 400);
 const hex = bytes => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
 const randomHex = (n = 32) => { const b = new Uint8Array(n); crypto.getRandomValues(b); return hex(b); };
 const sha256 = async value => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
 const b64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
 const fromB64 = value => Uint8Array.from(atob(value), c => c.charCodeAt(0));
-function safeEqual(left, right) {
+export function safeEqual(left, right) {
   const a = new TextEncoder().encode(left);
   const b = new TextEncoder().encode(right);
   let difference = a.length ^ b.length;
@@ -112,7 +111,6 @@ export async function handleAuth(request, env, url, cors) {
     let body;
     try { body = await readJsonLimited(request); }
     catch (error) {
-      const failure = authBodyError(error);
       return json({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors);
     }
     const email = clean(body.email, 254).toLowerCase();
@@ -122,7 +120,7 @@ export async function handleAuth(request, env, url, cors) {
     if (!EMAIL_RE.test(email) || email.length > 254 || !displayName || password.length < 12 || password.length > 128) {
       return json({ error: "Enter a valid email and display name. Passwords must be 12–128 characters." }, 400, cors);
     }
-    if (await registerRateLimited(env, request)) return json({ error: "Too many attempts. Try again in 15 minutes." }, 429, cors);
+    if (await registerRateLimited(env, request)) return json({ error: "Too many attempts. Try again in one hour." }, 429, cors);
     const id = crypto.randomUUID();
     const saltBytes = new Uint8Array(16); crypto.getRandomValues(saltBytes);
     const salt = b64(saltBytes);
