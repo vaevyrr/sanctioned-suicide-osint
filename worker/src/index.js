@@ -14,6 +14,14 @@ function corsHeaders(origin, env) {
 function clean(value, max = 2000) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
+function safeEqual(left, right) {
+  const a = new TextEncoder().encode(left);
+  const b = new TextEncoder().encode(right);
+  let difference = a.length ^ b.length;
+  const length = Math.max(a.length, b.length);
+  for (let i = 0; i < length; i++) difference |= (a[i] || 0) ^ (b[i] || 0);
+  return difference === 0;
+}
 function validUrl(value) {
   if (!value) return "";
   try { const u = new URL(value); return ["https:", "http:"].includes(u.protocol) ? u.toString().slice(0, 500) : null; }
@@ -21,7 +29,7 @@ function validUrl(value) {
 }
 async function admin(request, env) {
   const token = request.headers.get("authorization") || "";
-  if (env.ADMIN && token === `Bearer ${env.ADMIN}`) return true;
+  if (typeof env.ADMIN === "string" && env.ADMIN.length > 0 && token.startsWith("Bearer ") && safeEqual(token.slice(7), env.ADMIN)) return true;
   const session = await getSession(request, env);
   return Boolean(session && session.account_type === "team" && session.status === "active");
 }
@@ -163,7 +171,7 @@ export default {
 
     const match = url.pathname.match(/^\/api\/admin\/applications\/([a-f0-9-]+)$/i);
     if (match && request.method === "DELETE") {
-      if (!env.ADMIN || request.headers.get("authorization") !== `Bearer ${env.ADMIN}`) return response({ error: "Only the administrator can delete applications." }, 403, cors);
+      if (typeof env.ADMIN !== "string" || !env.ADMIN || !safeEqual((request.headers.get("authorization") || "").startsWith("Bearer ") ? request.headers.get("authorization").slice(7) : "", env.ADMIN)) return response({ error: "Only the administrator can delete applications." }, 403, cors);
       const item = await env.DB.prepare("SELECT id, reference, status FROM applications WHERE id = ?").bind(match[1]).first();
       if (!item) return response({ error: "Application not found." }, 404, cors);
       const now = new Date().toISOString();
