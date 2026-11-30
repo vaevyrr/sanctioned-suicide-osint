@@ -44,6 +44,11 @@ export function safeEqual(left, right) {
   for (let i = 0; i < length; i++) difference |= (a[i] || 0) ^ (b[i] || 0);
   return difference === 0;
 }
+function hasAdminKey(request, env) {
+  const authorization = request.headers.get("authorization") || "";
+  return typeof env.ADMIN === "string" && env.ADMIN.length > 0 &&
+    authorization.startsWith("Bearer ") && safeEqual(authorization.slice(7), env.ADMIN);
+}
 
 async function derivePassword(password, salt) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
@@ -191,14 +196,14 @@ export async function handleAuth(request, env, url, cors) {
   }
 
   if (path === "/api/admin/accounts" && request.method === "GET") {
-    if (!env.ADMIN || request.headers.get("authorization") !== "Bearer " + env.ADMIN) return json({ error: "Unauthorised." }, 401, cors);
+    if (!hasAdminKey(request, env)) return json({ error: "Unauthorised." }, 401, cors);
     const rows = await env.DB.prepare("SELECT id,email,display_name,account_type,status,created_at FROM accounts WHERE account_type='team' ORDER BY created_at DESC LIMIT 200").all();
     return json({ accounts: rows.results || [] }, 200, cors);
   }
 
   const accountMatch = path.match(/^\/api\/admin\/accounts\/([a-f0-9-]+)$/i);
   if (accountMatch && request.method === "PATCH") {
-    if (!env.ADMIN || request.headers.get("authorization") !== "Bearer " + env.ADMIN) return json({ error: "Unauthorised." }, 401, cors);
+    if (!hasAdminKey(request, env)) return json({ error: "Unauthorised." }, 401, cors);
     let body;
     try { body = await readJsonLimited(request); }
     catch (error) {
