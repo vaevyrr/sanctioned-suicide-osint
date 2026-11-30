@@ -48,7 +48,7 @@ jobs:
             fi
             name="$(basename "$source")"
             output="build-preview/assets/$name"
-            terser "$source" --compress --mangle --format comments=false --output "$output"
+            npx --no-install terser "$source" --compress --mangle --format comments=false --output "$output"
             node --check "$output"
             source_bytes="$(wc -c < "$source" | tr -d ' ')"
             output_bytes="$(wc -c < "$output" | tr -d ' ')"
