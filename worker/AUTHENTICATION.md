@@ -8,7 +8,7 @@ This migration adds password-based applicant accounts, seven-day opaque sessions
 - Self-service password reset is not enabled because there is no verified email delivery channel. An administrator must arrange a secure recovery process; never ask users to send passwords.
 - Team registration creates a pending request. Only an administrator using the existing private ADMIN can approve, reject or suspend a team account.
 - The existing reviewer dashboard still uses the shared ADMIN. Team accounts are approval-gated identities, not yet an alternative reviewer-dashboard credential.
-- The browser holds session tokens in memory only; a page refresh requires signing in again. They are not written to localStorage/sessionStorage.
+- The browser holds bearer session tokens in JavaScript memory only. A page refresh requires signing in again. The account portal clears any legacy `sessionStorage` token written by older versions and does not persist new tokens.
 - The GitHub Pages origin and Worker are cross-origin. The API uses bearer tokens, not cookies, to avoid third-party-cookie and CSRF problems. All authenticated requests must use HTTPS.
 
 ## Migration
