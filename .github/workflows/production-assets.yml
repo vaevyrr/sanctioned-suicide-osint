@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   build:
-    name: Minify browser JavaScript without deploying
+    name: Minify approved public JavaScript only
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -31,24 +31,36 @@ jobs:
       - name: Install pinned minifier
         run: npm install --no-save --no-package-lock terser@5.39.0
 
-      - name: Build production copies
+      - name: Build public production copies
         shell: bash
         run: |
           set -euo pipefail
           mkdir -p build-preview/assets
-          for source in docs/assets/*.js; do
-            [ -f "$source" ] || continue
+          sources=(
+            "docs/assets/search.js"
+            "docs/assets/site.js"
+            "docs/assets/public-forms.js"
+          )
+          for source in "${sources[@]}"; do
+            if [ ! -f "$source" ]; then
+              echo "Required public asset missing: $source" >&2
+              exit 1
+            fi
             name="$(basename "$source")"
-            npx --no-install terser "$source" --compress --mangle --format comments=false --output "build-preview/assets/$name"
-            node --check "build-preview/assets/$name"
-            printf '%s: %s -> %s bytes\n' "$name" "$(wc -c < "$source")" "$(wc -c < "build-preview/assets/$name")"
+            output="build-preview/assets/$name"
+            npx --no-install terser "$source" --compress --mangle --format comments=false --output "$output"
+            node --check "$output"
+            source_bytes="$(wc -c < "$source" | tr -d ' ')"
+            output_bytes="$(wc -c < "$output" | tr -d ' ')"
+            printf '%s: %s -> %s bytes\n' "$name" "$source_bytes" "$output_bytes"
           done
-          test -n "$(find build-preview/assets -maxdepth 1 -type f -name '*.js' -print -quit)"
+          echo "Excluded from minification: account.js, admin.js, applications.js"
+          test "$(find build-preview/assets -maxdepth 1 -type f -name '*.js' | wc -l)" -eq 3
 
       - name: Upload preview artifact
         uses: actions/upload-artifact@v4
         with:
-          name: elarumi-production-js-preview
+          name: elarumi-public-js-preview
           path: build-preview/assets/
           if-no-files-found: error
           retention-days: 7
