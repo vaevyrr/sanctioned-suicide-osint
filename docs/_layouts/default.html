@@ -35,22 +35,42 @@
         <span class="wordmark-text"><strong>ELARUMI</strong><small>INDEPENDENT INVESTIGATIONS</small></span>
       </a>
       <nav class="main-nav" aria-label="Main navigation">
-        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Overview</a>
-        <a href="{{ '/report/' | relative_url }}"{% if page.url == '/report/' %} aria-current="page"{% endif %}>The report</a>
-        <a href="{{ '/methodology/' | relative_url }}"{% if page.url == '/methodology/' %} aria-current="page"{% endif %}>Methodology</a>
-        <a href="{{ '/timeline/' | relative_url }}"{% if page.url == '/timeline/' %} aria-current="page"{% endif %}>Timeline</a>
-        <a href="{{ '/evidence/' | relative_url }}"{% if page.url == '/evidence/' %} aria-current="page"{% endif %}>Evidence</a>
-        <a href="{{ '/sources/' | relative_url }}"{% if page.url == '/sources/' %} aria-current="page"{% endif %}>Sources</a>
-        <a href="{{ '/reader-safety/' | relative_url }}"{% if page.url == '/reader-safety/' %} aria-current="page"{% endif %}>Reader safety</a>
-        <a href="{{ '/human-impact/' | relative_url }}"{% if page.url == '/human-impact/' %} aria-current="page"{% endif %}>Human impact</a>
-        <a href="{{ '/outreach/' | relative_url }}"{% if page.url == '/outreach/' %} aria-current="page"{% endif %}>Media pack</a>
-        <a href="{{ '/corrections/' | relative_url }}"{% if page.url == '/corrections/' %} aria-current="page"{% endif %}>Corrections</a>
-        <a href="{{ '/apply/' | relative_url }}"{% if page.url == '/apply/' %} aria-current="page"{% endif %}>Apply</a>
-        <a href="{{ '/account/' | relative_url }}"{% if page.url == '/account/' %} aria-current="page"{% endif %}>Account</a>
-        <a href="{{ '/feedback/' | relative_url }}"{% if page.url == '/feedback/' %} aria-current="page"{% endif %}>Feedback</a>
-        <a href="{{ '/newsletter/' | relative_url }}"{% if page.url == '/newsletter/' %} aria-current="page"{% endif %}>Newsletter</a>
-        <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
-        <a href="{{ '/search/' | relative_url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>Search</a>
+        <a class="nav-home" href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Overview</a>
+        <details class="nav-group">
+          <summary>Publication</summary>
+          <div class="nav-menu">
+            <a href="{{ '/report/' | relative_url }}"{% if page.url == '/report/' %} aria-current="page"{% endif %}>The report</a>
+            <a href="{{ '/timeline/' | relative_url }}"{% if page.url == '/timeline/' %} aria-current="page"{% endif %}>Timeline</a>
+            <a href="{{ '/corrections/' | relative_url }}"{% if page.url == '/corrections/' %} aria-current="page"{% endif %}>Corrections</a>
+            <a href="{{ '/outreach/' | relative_url }}"{% if page.url == '/outreach/' %} aria-current="page"{% endif %}>Media pack</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary>Research</summary>
+          <div class="nav-menu">
+            <a href="{{ '/methodology/' | relative_url }}"{% if page.url == '/methodology/' %} aria-current="page"{% endif %}>Methodology</a>
+            <a href="{{ '/evidence/' | relative_url }}"{% if page.url == '/evidence/' %} aria-current="page"{% endif %}>Evidence</a>
+            <a href="{{ '/sources/' | relative_url }}"{% if page.url == '/sources/' %} aria-current="page"{% endif %}>Sources</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary>People &amp; safety</summary>
+          <div class="nav-menu">
+            <a href="{{ '/reader-safety/' | relative_url }}"{% if page.url == '/reader-safety/' %} aria-current="page"{% endif %}>Reader safety</a>
+            <a href="{{ '/human-impact/' | relative_url }}"{% if page.url == '/human-impact/' %} aria-current="page"{% endif %}>Human impact</a>
+          </div>
+        </details>
+        <details class="nav-group">
+          <summary>Get involved</summary>
+          <div class="nav-menu">
+            <a href="{{ '/apply/' | relative_url }}"{% if page.url == '/apply/' %} aria-current="page"{% endif %}>Apply</a>
+            <a href="{{ '/account/' | relative_url }}"{% if page.url == '/account/' %} aria-current="page"{% endif %}>Account</a>
+            <a href="{{ '/feedback/' | relative_url }}"{% if page.url == '/feedback/' %} aria-current="page"{% endif %}>Feedback</a>
+            <a href="{{ '/newsletter/' | relative_url }}"{% if page.url == '/newsletter/' %} aria-current="page"{% endif %}>Newsletter</a>
+            <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+            <a href="{{ '/search/' | relative_url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}>Search</a>
+          </div>
+        </details>
       </nav>
       <div class="masthead-actions">
         <a class="quick-exit" href="https://www.google.com/search" data-quick-exit aria-label="Quick exit to Google Search">QUICK EXIT <span aria-hidden="true">↗</span></a>
