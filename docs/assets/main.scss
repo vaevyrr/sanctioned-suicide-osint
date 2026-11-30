@@ -685,3 +685,64 @@ html:not([data-theme="dark"]) .article-content table :is(th,td) {
   .quick-exit { min-height:34px; padding:5px 7px; font-size:9px; }
   .theme-toggle { gap:4px; padding:6px; }
 }
+
+
+/* Desktop and tablet content containment: prevent long text and embeds widening layouts */
+main,.page-wrap,.home-content,.article-content,
+.hero,.hero-main,.hero-side,.publication-grid,.publication-card,
+.findings-band,.findings-list,.finding,.footer-main,.footer-column,
+.footer-identity,.footer-bottom,.purpose-strip {
+  min-width:0;
+}
+.home-content > *, .article-content > * { max-width:100%; }
+.home-content :is(p,li,dd,dt,figcaption,a,code),
+.article-content :is(p,li,dd,dt,figcaption,a,code),
+.footer-column a,.footer-bottom > * {
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.home-content :is(img,svg,video,iframe,embed,object),
+.article-content :is(img,svg,video,iframe,embed,object) {
+  max-width:100%;
+}
+.home-content img,.article-content img,
+.home-content video,.article-content video {
+  height:auto;
+}
+.home-content :is(pre,table),.article-content :is(pre,table) {
+  max-width:100%;
+}
+.home-content pre,.article-content pre {
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+}
+.case-detail strong { min-width:0; overflow-wrap:anywhere; }
+.hero-overline { flex-wrap:wrap; }
+.section-heading { min-width:0; }
+.footer-bottom { flex-wrap:wrap; }
+.nav-menu a[aria-current="page"]::after { display:none; }
+
+@media(max-width:860px) and (min-width:701px) {
+  .page-wrap.is-home { width:calc(100% - 48px); }
+  .hero { grid-template-columns:minmax(0,1fr) minmax(220px,.68fr); }
+  .hero-main { padding:clamp(28px,4vw,42px); }
+  .hero-side { padding:26px 22px; }
+  .publication-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .findings-band { grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:26px; padding:30px; }
+  .purpose-strip { align-items:flex-start; flex-direction:column; gap:12px; }
+  .purpose-strip p { max-width:100%; }
+}
+@media(max-width:700px) {
+  .home-content,.article-content { overflow-wrap:anywhere; }
+  .hero-overline { line-height:1.6; }
+  .footer-bottom { align-items:flex-start; }
+}
+@media(max-width:420px) {
+  .page-wrap.is-home { width:calc(100% - 32px); }
+  .hero-main { padding:32px 20px 28px; }
+  .hero-side { padding:22px 20px; }
+  .home-alert { grid-template-columns:1fr; }
+  .home-alert .alert-mark { margin-bottom:2px; }
+  .findings-band { padding:22px 16px; }
+  .article-pagination { flex-wrap:wrap; }
+}
