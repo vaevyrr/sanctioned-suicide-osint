@@ -13,6 +13,14 @@ permalink: /media-safety/
   </div>
 </section>
 
+## Official investigation source
+
+The public investigation website is supported by its source repository. You can review the published files, documentation, and change history here:
+
+[Open the official Elarumi Investigations GitHub repository](https://github.com/vaevyrr/sanctioned-suicide-osint)
+
+This repository link is for reviewing the investigation and its methodology. It is not a link to the website under investigation.
+
 ## Who this applies to
 
 This notice applies to journalists, documentary producers, video creators, livestreamers, commentators, researchers, editors, publishers, and anyone else who uses or discusses material from this investigation.
