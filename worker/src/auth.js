@@ -151,7 +151,6 @@ export async function handleAuth(request, env, url, cors) {
     let body;
     try { body = await readJsonLimited(request); }
     catch (error) {
-      const failure = authBodyError(error);
       return json({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors);
     }
     const email = clean(body.email, 254).toLowerCase();
@@ -203,7 +202,6 @@ export async function handleAuth(request, env, url, cors) {
     let body;
     try { body = await readJsonLimited(request); }
     catch (error) {
-      const failure = authBodyError(error);
       return json({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors);
     }
     const status = clean(body.status, 20);
