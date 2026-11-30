@@ -6,6 +6,32 @@ const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(d
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...headers }
 });
 const clean = (v, max = 160) => typeof v === "string" ? v.trim().slice(0, max) : "";
+const MAX_AUTH_BODY_BYTES = 12 * 1024;
+async function readJsonLimited(request) {
+  const declared = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_AUTH_BODY_BYTES) throw new RangeError("Request too large");
+  if (!request.body) throw new SyntaxError("Missing request body");
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_AUTH_BODY_BYTES) {
+      await reader.cancel();
+      throw new RangeError("Request too large");
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+}
+const authBodyError = error => error instanceof RangeError
+  ? json({ error: "Request is too large." }, 413)
+  : json({ error: "Invalid request." }, 400);
 const hex = bytes => Array.from(new Uint8Array(bytes), b => b.toString(16).padStart(2, "0")).join("");
 const randomHex = (n = 32) => { const b = new Uint8Array(n); crypto.getRandomValues(b); return hex(b); };
 const sha256 = async value => hex(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value)));
@@ -84,7 +110,11 @@ export async function handleAuth(request, env, url, cors) {
 
   if (path === "/api/auth/register" && request.method === "POST") {
     let body;
-    try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400, cors); }
+    try { body = await readJsonLimited(request); }
+    catch (error) {
+      const failure = authBodyError(error);
+      return json({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors);
+    }
     const email = clean(body.email, 254).toLowerCase();
     const displayName = clean(body.display_name, 80);
     const password = typeof body.password === "string" ? body.password : "";
@@ -121,7 +151,11 @@ export async function handleAuth(request, env, url, cors) {
 
   if (path === "/api/auth/login" && request.method === "POST") {
     let body;
-    try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400, cors); }
+    try { body = await readJsonLimited(request); }
+    catch (error) {
+      const failure = authBodyError(error);
+      return json({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors);
+    }
     const email = clean(body.email, 254).toLowerCase();
     const password = typeof body.password === "string" ? body.password : "";
     if (!EMAIL_RE.test(email) || !password || password.length > 128) return json({ error: "Invalid email or password." }, 400, cors);
@@ -134,7 +168,7 @@ export async function handleAuth(request, env, url, cors) {
     if (account.status === "pending") return json({ error: "Your team account is awaiting administrator approval." }, 403, cors);
     if (account.status !== "active") return json({ error: "This account is not active. Contact the project administrator." }, 403, cors);
     const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-    await env.DB.prepare("DELETE FROM auth_login_limits WHERE key_hash = ?").bind(await sha256(email + ":" + ip)).run();
+    await env.DB.prepare("DELETE FROM auth_login_limits WHERE key_hash = ?").bind(await sha256((env.RATE_LIMIT_SALT || "elarumi-auth-rate-limit") + ":" + email + ":" + ip)).run();
     const session = await createSession(env, account, request);
     return json({ ok: true, account: publicAccount(account), ...session }, 200, cors);
   }
@@ -169,7 +203,11 @@ export async function handleAuth(request, env, url, cors) {
   if (accountMatch && request.method === "PATCH") {
     if (!env.ADMIN || request.headers.get("authorization") !== "Bearer " + env.ADMIN) return json({ error: "Unauthorised." }, 401, cors);
     let body;
-    try { body = await request.json(); } catch { return json({ error: "Invalid request." }, 400, cors); }
+    try { body = await readJsonLimited(request); }
+    catch (error) {
+      const failure = authBodyError(error);
+      return json({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors);
+    }
     const status = clean(body.status, 20);
     if (!["active", "rejected", "suspended"].includes(status)) return json({ error: "Invalid account status." }, 400, cors);
     const now = new Date().toISOString();
