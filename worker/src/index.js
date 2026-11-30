@@ -16,6 +16,7 @@ function clean(value, max = 2000) {
 }
 const MAX_APPLICATION_BODY_BYTES = 12 * 1024;
 async function readJsonLimited(request) {
+  if (!/^application\/json(?:\s*;|\s*$)/i.test(request.headers.get("content-type") || "")) throw new TypeError("Expected application/json");
   const declared = Number(request.headers.get("content-length"));
   if (Number.isFinite(declared) && declared > MAX_APPLICATION_BODY_BYTES) throw new RangeError("Request too large");
   if (!request.body) throw new SyntaxError("Missing request body");
