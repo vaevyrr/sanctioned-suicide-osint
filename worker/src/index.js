@@ -14,6 +14,29 @@ function corsHeaders(origin, env) {
 function clean(value, max = 2000) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
+const MAX_APPLICATION_BODY_BYTES = 12 * 1024;
+async function readJsonLimited(request) {
+  const declared = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_APPLICATION_BODY_BYTES) throw new RangeError("Request too large");
+  if (!request.body) throw new SyntaxError("Missing request body");
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_APPLICATION_BODY_BYTES) {
+      await reader.cancel();
+      throw new RangeError("Request too large");
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+}
 function validUrl(value) {
   if (!value) return "";
   try { const u = new URL(value); return ["https:", "http:"].includes(u.protocol) ? u.toString().slice(0, 500) : null; }
@@ -66,7 +89,10 @@ export default {
       const applicant = await getSession(request, env);
       if (!applicant || applicant.account_type !== "applicant") return response({ error: "Create an applicant account and sign in before submitting an application." }, 401, cors);
       let body;
-      try { body = await request.json(); } catch { return response({ error: "Invalid request." }, 400, cors); }
+      try { body = await readJsonLimited(request); }
+      catch (error) {
+        return response({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors);
+      }
       // Honeypot: quietly accept bots without storing their submission.
       if (clean(body.website, 200)) return response({ ok: true, message: "Application received." }, 200, cors);
       const discord = clean(body.discord_username, 100);
@@ -183,7 +209,10 @@ export default {
     if (match && request.method === "PATCH") {
       if (!(await admin(request, env))) return response({ error: "Unauthorised." }, 401, cors);
       let body;
-      try { body = await request.json(); } catch { return response({ error: "Invalid request." }, 400, cors); }
+      try { body = await readJsonLimited(request); }
+      catch (error) {
+        return response({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors);
+      }
       const status = clean(body.status, 30);
       const notes = clean(body.reviewer_notes, 4000);
       if (!STATUSES.has(status)) return response({ error: "Invalid status." }, 400, cors);
