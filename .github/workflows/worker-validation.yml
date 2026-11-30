@@ -14,6 +14,8 @@ on:
     paths:
       - "worker/**"
       - "docs/assets/admin.js"
+      - "docs/assets/account.js"
+      - "backend/supabase/functions/public-forms/index.ts"
       - ".github/workflows/worker-validation.yml"
   workflow_dispatch:
 
