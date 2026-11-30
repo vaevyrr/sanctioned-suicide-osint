@@ -77,7 +77,8 @@
     const root=document.querySelector("[data-reader-dashboard]");
     const summary=root.querySelector("[data-reader-summary]");
     const savedNode=root.querySelector("[data-reader-saved]");
-    const readNode=root.querySelector("[data-reader-read]");\n    const progressNode=root.querySelector("[data-reader-progress]");
+    const readNode=root.querySelector("[data-reader-read]");
+    const progressNode=root.querySelector("[data-reader-progress]");
     const card=(item,kind)=>{
       const article=document.createElement("article"); article.className="reader-item";
       const link=document.createElement("a"); link.href=safePath(item.url)||"#"; link.textContent=item.title||item.url;
@@ -95,7 +96,12 @@
       if(!state.saved.length){const p=document.createElement("p");p.textContent="Nothing saved yet. Use “Save to reading list” on a public page.";savedNode.append(p);}
       else state.saved.forEach(item=>savedNode.append(card(item,"saved")));
       if(!state.read.length){const p=document.createElement("p");p.textContent="No pages marked as read yet.";readNode.append(p);}
-      else state.read.forEach(item=>readNode.append(card(item,"read")));\n      if(progressNode){\n        const entries=Object.entries(state.progress).sort((a,b)=>(b[1]?.updated||"").localeCompare(a[1]?.updated||""));\n        if(!entries.length){const p=document.createElement("p");p.textContent="Reading progress will appear here as you browse public pages.";progressNode.append(p);}\n        entries.forEach(([url,item])=>{const box=document.createElement("article");box.className="reader-item";const link=document.createElement("a");link.href=safePath(url)||"#";link.textContent=typeof item==="object"&&item.title?item.title:url;const percent=typeof item==="number"?item:(item?.percent||0);const label=document.createElement("p");label.textContent=percent+"% viewed";const track=document.createElement("div");track.className="reader-progress-track";const fill=document.createElement("span");fill.style.width=Math.max(0,Math.min(100,percent))+"%";track.append(fill);box.append(link,label,track);progressNode.append(box);});\n      }
+      else state.read.forEach(item=>readNode.append(card(item,"read")));
+      if(progressNode){
+        const entries=Object.entries(state.progress).sort((a,b)=>(b[1]?.updated||"").localeCompare(a[1]?.updated||""));
+        if(!entries.length){const p=document.createElement("p");p.textContent="Reading progress will appear here as you browse public pages.";progressNode.append(p);}
+        entries.forEach(([url,item])=>{const box=document.createElement("article");box.className="reader-item";const link=document.createElement("a");link.href=safePath(url)||"#";link.textContent=typeof item==="object"&&item.title?item.title:url;const percent=typeof item==="number"?item:(item?.percent||0);const label=document.createElement("p");label.textContent=percent+"% viewed";const track=document.createElement("div");track.className="reader-progress-track";const fill=document.createElement("span");fill.style.width=Math.max(0,Math.min(100,percent))+"%";track.append(fill);box.append(link,label,track);progressNode.append(box);});
+      }
     };
     root.querySelector("[data-reader-clear]").addEventListener("click",()=>{
       if(!window.confirm("Clear the saved pages and reading history stored in this browser?"))return;
