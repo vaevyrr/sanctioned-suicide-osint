@@ -5,6 +5,15 @@ description: "An evidence-led public-interest investigation examining publicly a
 permalink: /
 ---
 
+<section class="home-alert" role="alert" aria-label="Mandatory media and publication safety notice">
+  <div class="alert-mark" aria-hidden="true">!</div>
+  <div class="alert-copy">
+    <strong>MANDATORY MEDIA &amp; PUBLICATION SAFETY NOTICE</strong>
+    <p>Anyone livestreaming, recording, producing a documentary, or publishing coverage based on this investigation must not name or identify the website under investigation. Blur or remove all URLs, links, domains, subdomains, QR codes, browser details, branding, and other identifying information. Credit and tag <b>Elarumi / @ItsElarumi</b> and link to the <a href="https://www.youtube.com/@itselarumi" target="_blank" rel="noopener noreferrer">official YouTube channel</a>.</p>
+    <p><a href="{{ '/media-safety/' | relative_url }}">Read the full mandatory media and publication safety requirements ↗</a></p>
+  </div>
+</section>
+
 <section class="home-alert" role="note" aria-label="Important non-endorsement notice">
   <div class="alert-mark" aria-hidden="true">!</div>
   <div class="alert-copy">
