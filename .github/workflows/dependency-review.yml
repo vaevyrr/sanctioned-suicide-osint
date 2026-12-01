@@ -1,0 +1,37 @@
+name: Dependency vulnerability review
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependency-review:
+    name: Review dependency changes
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && vars.DEPENDENCY_GRAPH_ENABLED == 'true'
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Block vulnerable dependency additions or updates
+        uses: actions/dependency-review-action@v4
+        with:
+          fail-on-severity: moderate
+          comment-summary-in-pr: always
+
+  dependency-review-configuration:
+    name: Check dependency review availability
+    runs-on: ubuntu-latest
+    if: github.event_name == 'pull_request' && vars.DEPENDENCY_GRAPH_ENABLED != 'true'
+    steps:
+      - name: Explain required repository setting
+        run: |
+          echo "::warning::GitHub Dependency Review is not active because the repository dependency graph is disabled."
+          echo "Enable Settings > Security > Code security and analysis > Dependency graph, then set the repository Actions variable DEPENDENCY_GRAPH_ENABLED=true."
+          echo "The Trivy filesystem scan remains enabled as a separate dependency vulnerability check."
