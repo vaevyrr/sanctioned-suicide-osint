@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - "worker/**"
+      - "backend/supabase/functions/public-forms/index.ts"
       - "docs/assets/admin.js"
       - "docs/assets/account.js"
       - "docs/assets/applications.js"
@@ -14,6 +15,9 @@ on:
     paths:
       - "worker/**"
       - "docs/assets/admin.js"
+      - "docs/assets/account.js"
+      - "backend/supabase/functions/public-forms/index.ts"
+      - "worker/test/**"
       - ".github/workflows/worker-validation.yml"
   workflow_dispatch:
 
@@ -32,6 +36,8 @@ jobs:
         run: node --check worker/src/index.js
       - name: Check authentication module syntax
         run: node --check worker/src/auth.js
+      - name: Run authentication hardening regression tests
+        run: node --test --experimental-default-type=module worker/test/auth-hardening.test.js
       - name: Check account portal JavaScript syntax
         run: node --check docs/assets/account.js
       - name: Verify Worker module imports and named exports

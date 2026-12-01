@@ -3,7 +3,6 @@
   const root = document.querySelector("[data-account-portal]");
   if (!root) return;
   const api = root.dataset.apiBase.replace(/\/$/, "");
-  const key = "elarumi_session";
   const loginForm = root.querySelector("[data-account-login]");
   const registerForm = root.querySelector("[data-account-register]");
   const message = root.querySelector("[data-account-message]");
@@ -57,7 +56,6 @@
   };
   const setSession = async data => {
     token = data.token;
-    sessionStorage.setItem(key, token);
     root.dataset.accountType = data.account.account_type;
     await showAccount(data.account);
     say("Signed in successfully.");
@@ -100,20 +98,12 @@
   root.querySelector("[data-account-logout]").addEventListener("click", async () => {
     try { await request("/api/auth/logout", { method: "POST" }); } catch (_) {}
     token = "";
-    sessionStorage.removeItem(key);
     panel.hidden = true;
     authForms.hidden = false;
     applications.replaceChildren();
     say("You have been signed out.");
   });
 
-  const existing = sessionStorage.getItem(key);
-  if (existing) {
-    token = existing;
-    request("/api/auth/me").then(data => showAccount(data.account)).catch(() => {
-      token = "";
-      sessionStorage.removeItem(key);
-      say("Your session expired. Please sign in again.");
-    });
-  }
+  // Clear tokens written by older versions; bearer tokens remain memory-only.
+  try { sessionStorage.removeItem("elarumi_session"); } catch (_) {}
 })();

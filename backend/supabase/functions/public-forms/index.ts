@@ -17,6 +17,33 @@ const json = (body: Record<string, unknown>, status = 200) =>
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const categories = new Set(["Website issue", "Accessibility", "Suggestion", "Reader experience", "Other"]);
 
+const MAX_BODY_BYTES = 12 * 1024;
+async function readJsonLimited(req: Request): Promise<Record<string, unknown>> {
+  if (!/^application\/json(?:\s*;|\s*$)/i.test(req.headers.get("content-type") || "")) throw new TypeError("Expected application/json");
+  const declared = Number(req.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_BODY_BYTES) throw new RangeError("Request too large");
+  if (!req.body) throw new SyntaxError("Missing request body");
+  const reader = req.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_BODY_BYTES) {
+      await reader.cancel();
+      throw new RangeError("Request too large");
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  const parsed: unknown = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new SyntaxError("Expected a JSON object");
+  return parsed as Record<string, unknown>;
+}
+
 async function hashRateKey(ip: string, salt: string) {
   const bytes = new TextEncoder().encode(salt + ":" + ip);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
@@ -32,14 +59,11 @@ Deno.serve(async (req) => {
   if (origin !== allowedOrigin) return json({ error: "Origin not allowed." }, 403);
   if (req.method !== "POST") return json({ error: "Method not allowed." }, 405);
 
-  const length = Number(req.headers.get("content-length") || "0");
-  if (length > 12000) return json({ error: "Request is too large." }, 413);
-
   let body: Record<string, unknown>;
   try {
-    body = await req.json();
-  } catch {
-    return json({ error: "Invalid request." }, 400);
+    body = await readJsonLimited(req);
+  } catch (error) {
+    return json({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400);
   }
   if (typeof body.website === "string" && body.website.trim()) {
     return json({ ok: true, message: "Thank you. Your request has been received." }, 200);

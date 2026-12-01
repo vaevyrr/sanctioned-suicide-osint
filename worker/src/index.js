@@ -1,4 +1,4 @@
-import { handleAuth, getSession } from "./auth.js";
+import { handleAuth, getSession, safeEqual } from "./auth.js";
 
 const JSON_HEADERS = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" };
 const STATUSES = new Set(["pending", "reviewing", "waitlisted", "accepted", "declined"]);
@@ -14,6 +14,32 @@ function corsHeaders(origin, env) {
 function clean(value, max = 2000) {
   return typeof value === "string" ? value.trim().slice(0, max) : "";
 }
+const MAX_APPLICATION_BODY_BYTES = 12 * 1024;
+async function readJsonLimited(request) {
+  if (!/^application\/json(?:\s*;|\s*$)/i.test(request.headers.get("content-type") || "")) throw new TypeError("Expected application/json");
+  const declared = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declared) && declared > MAX_APPLICATION_BODY_BYTES) throw new RangeError("Request too large");
+  if (!request.body) throw new SyntaxError("Missing request body");
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > MAX_APPLICATION_BODY_BYTES) {
+      await reader.cancel();
+      throw new RangeError("Request too large");
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
+  const parsed = JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) throw new SyntaxError("Expected a JSON object");
+  return parsed;
+}
 function validUrl(value) {
   if (!value) return "";
   try { const u = new URL(value); return ["https:", "http:"].includes(u.protocol) ? u.toString().slice(0, 500) : null; }
@@ -21,7 +47,8 @@ function validUrl(value) {
 }
 async function admin(request, env) {
   const token = request.headers.get("authorization") || "";
-  if (env.ADMIN && token === `Bearer ${env.ADMIN}`) return true;
+  if (typeof env.ADMIN === "string" && env.ADMIN.length > 0 &&
+      token.startsWith("Bearer ") && safeEqual(token.slice(7), env.ADMIN)) return true;
   const session = await getSession(request, env);
   return Boolean(session && session.account_type === "team" && session.status === "active");
 }
@@ -66,7 +93,10 @@ export default {
       const applicant = await getSession(request, env);
       if (!applicant || applicant.account_type !== "applicant") return response({ error: "Create an applicant account and sign in before submitting an application." }, 401, cors);
       let body;
-      try { body = await request.json(); } catch { return response({ error: "Invalid request." }, 400, cors); }
+      try { body = await readJsonLimited(request); }
+      catch (error) {
+        return response({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors);
+      }
       // Honeypot: quietly accept bots without storing their submission.
       if (clean(body.website, 200)) return response({ ok: true, message: "Application received." }, 200, cors);
       const discord = clean(body.discord_username, 100);
@@ -163,7 +193,11 @@ export default {
 
     const match = url.pathname.match(/^\/api\/admin\/applications\/([a-f0-9-]+)$/i);
     if (match && request.method === "DELETE") {
-      if (!env.ADMIN || request.headers.get("authorization") !== `Bearer ${env.ADMIN}`) return response({ error: "Only the administrator can delete applications." }, 403, cors);
+      const authorization = request.headers.get("authorization") || "";
+      if (typeof env.ADMIN !== "string" || !env.ADMIN ||
+          !authorization.startsWith("Bearer ") || !safeEqual(authorization.slice(7), env.ADMIN)) {
+        return response({ error: "Only the administrator can delete applications." }, 403, cors);
+      }
       const item = await env.DB.prepare("SELECT id, reference, status FROM applications WHERE id = ?").bind(match[1]).first();
       if (!item) return response({ error: "Application not found." }, 404, cors);
       const now = new Date().toISOString();
@@ -183,7 +217,10 @@ export default {
     if (match && request.method === "PATCH") {
       if (!(await admin(request, env))) return response({ error: "Unauthorised." }, 401, cors);
       let body;
-      try { body = await request.json(); } catch { return response({ error: "Invalid request." }, 400, cors); }
+      try { body = await readJsonLimited(request); }
+      catch (error) {
+        return response({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors);
+      }
       const status = clean(body.status, 30);
       const notes = clean(body.reviewer_notes, 4000);
       if (!STATUSES.has(status)) return response({ error: "Invalid status." }, 400, cors);
