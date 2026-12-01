@@ -23,7 +23,7 @@ jobs:
     timeout-minutes: 2
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Validate required report content
         shell: bash
