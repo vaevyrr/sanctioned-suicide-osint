@@ -2,7 +2,7 @@
 
 **An independent, public-interest investigation by Elarumi and Vaeyrr into publicly available domain records, DNS and network observations, TLS certificates, archived material, and UK online-safety regulatory records relating to Sanctioned Suicide.**
 
-**Current public edition: 1.3.** The public report and its supporting publication pages are maintained on the Elarumi Investigates website.
+**Current public edition 1.3.** The public report and its supporting publication pages are maintained on the Elarumi Investigates website.
 
 This project records what the available evidence supports—and, just as importantly, what it does not establish. It separates direct observations, independently corroborated findings, unverified leads, and cautious analytical interpretation. Its purpose is online-safety awareness, accountable research, and careful evidence preservation.
 
