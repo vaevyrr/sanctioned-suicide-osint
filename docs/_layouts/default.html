@@ -24,6 +24,7 @@
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
   <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
   {% if page.url == '/search/' %}<script src="{{ '/assets/search.js' | relative_url }}?v={{ css_version }}" defer></script>{% endif %}
+  {% if page.url == '/community-awareness/' %}<script src="{{ '/assets/community-awareness.js' | relative_url }}?v={{ css_version }}" defer></script>{% endif %}
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -59,6 +60,7 @@
           <div class="nav-menu">
             <a href="{{ '/reader-safety/' | relative_url }}"{% if page.url == '/reader-safety/' %} aria-current="page"{% endif %}>Reader safety</a>
             <a href="{{ '/human-impact/' | relative_url }}"{% if page.url == '/human-impact/' %} aria-current="page"{% endif %}>Human impact</a>
+            <a href="{{ '/community-awareness/' | relative_url }}"{% if page.url == '/community-awareness/' %} aria-current="page"{% endif %}>Community awareness</a>
           </div>
         </details>
         <details class="nav-group">
@@ -106,6 +108,7 @@
         <a href="{{ '/evidence-manifest/' | relative_url }}">Evidence integrity manifest</a>
         <a href="{{ '/reader-safety/' | relative_url }}">Reader safety</a>
         <a href="{{ '/human-impact/' | relative_url }}">Human impact &amp; support</a>
+        <a href="{{ '/community-awareness/' | relative_url }}">Community awareness &amp; participation</a>
         <a href="{{ '/riddle/' | relative_url }}">A little riddle</a>
         <a href="{{ '/outreach/' | relative_url }}">Media &amp; external reporting pack</a>
         <a href="{{ '/media-safety/' | relative_url }}">Mandatory media safety notice</a>
