@@ -50,7 +50,7 @@ Do not send additional sensitive information to verify your identity. The public
 
 ## Website preferences and third parties
 
-The site's theme preference may be stored locally in the visitor's browser using local storage. It is not sent to the publication as an account profile.
+The site's theme preference may be stored locally in the visitor's browser using local storage. It is not sent to the publication as an account profile. The Community Awareness page can also store a visitor's opt-in or opt-out choice for showing an optional reminder on that browser. This preference is stored only in browser local storage under a site-specific key; it is not transmitted to the publication, linked to an identity, used for analytics, or used to send messages. Visitors can change the choice at any time on that page or clear the browser's site data. The reminder is hidden unless the visitor actively opts in.
 
 The site loads web fonts from Google Fonts. A browser requesting those fonts connects to Google's services, which may process technical request information under [Google's Privacy Policy](https://policies.google.com/privacy).
 
