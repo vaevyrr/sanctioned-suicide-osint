@@ -746,3 +746,80 @@ main,.page-wrap,.home-content,.article-content,
   .findings-band { padding:22px 16px; }
   .article-pagination { flex-wrap:wrap; }
 }
+
+
+/* Community awareness resources and visitor-controlled, local-only preferences */
+.community-copy-card,.community-hashtags,.community-preferences {
+  margin:1.25rem 0;
+  padding:clamp(18px,3vw,26px);
+  border:1px solid var(--line);
+  background:var(--paper);
+}
+.community-copy-card { display:grid; gap:.45rem; }
+.community-copy-card p { margin:.25rem 0; }
+.community-copy-heading h3 { margin:.35rem 0 .8rem; }
+.community-copy-heading .section-kicker { display:block; }
+.community-copy-button,.community-secondary-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  margin-top:.6rem;
+  padding:.65rem 1rem;
+  border:1px solid var(--red);
+  border-radius:3px;
+  background:var(--red);
+  color:#fff;
+  font:750 .88rem var(--sans);
+  cursor:pointer;
+}
+.community-secondary-button {
+  border-color:var(--line);
+  background:var(--soft-panel);
+  color:var(--ink);
+}
+.community-copy-button:hover { filter:brightness(.94); }
+.community-secondary-button:hover { border-color:var(--red); }
+.community-copy-status,.community-preference-status {
+  min-height:1.4em;
+  margin:.25rem 0 0;
+  color:var(--muted);
+  font-size:.88rem;
+}
+.community-hashtags code {
+  display:inline-block;
+  margin:.2rem .15rem .5rem 0;
+  padding:.35rem .5rem;
+  border:1px solid var(--line);
+  border-radius:3px;
+  background:var(--soft-panel);
+  color:var(--ink);
+}
+.community-preference-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.65rem;
+  margin:.8rem 0;
+}
+.community-optin-prompt {
+  margin:1rem 0;
+  padding:1rem 1.1rem;
+  border-left:3px solid var(--red);
+  background:var(--soft-panel);
+  color:var(--ink);
+}
+.community-optin-prompt p { margin:.35rem 0 0; }
+.community-preference-footnote {
+  margin:1rem 0 0;
+  color:var(--muted);
+  font-size:.86rem;
+}
+.community-preferences [hidden] { display:none!important; }
+.community-preferences button[aria-pressed="true"] { outline:2px solid var(--ink); outline-offset:3px; }
+@media(max-width:600px) {
+  .community-preference-actions { align-items:stretch; flex-direction:column; }
+  .community-preference-actions button { width:100%; margin-top:0; }
+}
+@media print {
+  .community-copy-button,.community-secondary-button,.community-preferences { display:none!important; }
+}
