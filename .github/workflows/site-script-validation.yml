@@ -1,0 +1,31 @@
+name: Validate publication scripts
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "docs/assets/explorers.js"
+      - "docs/assets/reader.js"
+      - ".github/workflows/site-script-validation.yml"
+  push:
+    paths:
+      - "docs/assets/explorers.js"
+      - "docs/assets/reader.js"
+      - ".github/workflows/site-script-validation.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  javascript-syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Check evidence explorer JavaScript
+        run: node --check docs/assets/explorers.js
+      - name: Check reader tools JavaScript
+        run: node --check docs/assets/reader.js
