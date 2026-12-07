@@ -247,6 +247,45 @@ export default {
       return response({ ok: true }, 200, cors);
     }
 
+
+    // Restricted research directory: active, approved team accounts only.
+    if (url.pathname === "/api/research/records" && (request.method === "GET" || request.method === "POST")) {
+      const member = await getSession(request, env);
+      if (!member || member.account_type !== "team" || member.status !== "active") return response({ error: "Approved research-team access required." }, 401, cors);
+      if (request.method === "GET") {
+        const rows = await env.DB.prepare("SELECT id, title, category, observed_at, status, confidence, summary, evidence_ref, notes, created_at, updated_at FROM research_records ORDER BY updated_at DESC LIMIT 500").all();
+        return response({ records: rows.results || [] }, 200, cors);
+      }
+      let body;
+      try { body = await readJsonLimited(request); }
+      catch (error) { return response({ error: error instanceof RangeError ? "Request is too large." : "Invalid request." }, error instanceof RangeError ? 413 : 400, cors); }
+      const title = clean(body.title, 140);
+      const category = clean(body.category, 60);
+      const observedAt = clean(body.observed_at, 40);
+      const status = clean(body.status, 30);
+      const confidence = clean(body.confidence, 30);
+      const summary = clean(body.summary, 1800);
+      const evidenceRef = clean(body.evidence_ref, 120);
+      const notes = clean(body.notes, 1800);
+      const combined = [title, category, summary, evidenceRef, notes].join(" ");
+      const hasUrl = combined.includes("http://") || combined.includes("https://") || /(?:^|\s)(?:www\.)?[a-z0-9-]+\.(?:onion|com|net|org|xyz|site|forum|io)(?:\b|\/)/i.test(combined);
+      if (!title || !category || !summary || hasUrl || !["observed","corroborated","unverified","interpretation"].includes(status) || !["high","medium","low","not-rated"].includes(confidence)) {
+        return response({ error: "Complete required fields, use valid evidence labels, and omit direct URLs or hostnames." }, 400, cors);
+      }
+      const id = crypto.randomUUID();
+      const now = new Date().toISOString();
+      await env.DB.prepare("INSERT INTO research_records (id,title,category,observed_at,status,confidence,summary,evidence_ref,notes,created_by,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)")
+        .bind(id,title,category,observedAt,status,confidence,summary,evidenceRef,notes,member.email,now,now).run();
+      return response({ ok: true, id }, 201, cors);
+    }
+    const researchMatch = url.pathname.match(/^\/api\/research\/records\/([a-f0-9-]+)$/i);
+    if (researchMatch && request.method === "DELETE") {
+      const member = await getSession(request, env);
+      if (!member || member.account_type !== "team" || member.status !== "active") return response({ error: "Approved research-team access required." }, 401, cors);
+      await env.DB.prepare("DELETE FROM research_records WHERE id = ?").bind(researchMatch[1]).run();
+      return response({ ok: true }, 200, cors);
+    }
+
     return response({ error: "Not found." }, 404, cors);
   }
 };
