@@ -1,0 +1,42 @@
+name: Atlas OS prototype validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - "atlas/**"
+      - "docs/atlas/**"
+      - ".github/workflows/atlas-validation.yml"
+  pull_request:
+    paths:
+      - "atlas/**"
+      - "docs/atlas/**"
+      - ".github/workflows/atlas-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: atlas-validation
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate application JavaScript
+        run: |
+          node --check atlas/app.js
+          node --check docs/atlas/app.js
+      - name: Validate deployment copies
+        run: |
+          cmp atlas/index.html docs/atlas/index.html
+          cmp atlas/styles.css docs/atlas/styles.css
+          cmp atlas/app.js docs/atlas/app.js
+          cmp atlas/README.md docs/atlas/README.md
+          test -s docs/atlas/index.html
+          test -s docs/atlas/styles.css
+          test -s docs/atlas/app.js
+          echo "Atlas source and Pages copies are in sync."

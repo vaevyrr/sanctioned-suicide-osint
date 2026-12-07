@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1014">
+  <meta name="description" content="Atlas — the Elarumi Investigates research operating environment.">
+  <title>Atlas OS · Elarumi Investigates</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Atlas home">
+        <span class="brand-mark">A<span>·</span></span>
+        <span class="brand-copy"><strong>ATLAS</strong><small>ELARUMI INVESTIGATES</small></span>
+      </a>
+      <div class="workspace-switch"><span class="workspace-dot"></span><span><b>Research workspace</b><small>Local prototype</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span>◫</span>Command centre <kbd>01</kbd></button>
+        <button class="nav-item" data-view="cases"><span>▤</span>Case operations <kbd>02</kbd></button>
+        <button class="nav-item" data-view="evidence"><span>▧</span>Evidence ledger <kbd>03</kbd></button>
+        <button class="nav-item" data-view="research"><span>⌘</span>Research desk <kbd>04</kbd></button>
+        <button class="nav-item" data-view="timeline"><span>↗</span>Timeline <kbd>05</kbd></button>
+      </nav>
+      <div class="nav-label nav-gap">GOVERNANCE</div>
+      <nav class="nav-list" aria-label="Governance navigation">
+        <button class="nav-item" data-view="team"><span>♙</span>People & roles</button>
+        <button class="nav-item" data-view="audit"><span>◷</span>Audit trail</button>
+        <button class="nav-item" data-view="settings"><span>⚙</span>System settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="security-card"><span class="shield">◇</span><div><b>Prototype mode</b><small>Browser-only storage</small></div><span class="status-dot"></span></div>
+        <div class="profile"><div class="avatar">E</div><div><b>Elarumi</b><small>Workspace owner · demo</small></div><button class="more" aria-label="Profile menu">···</button></div>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="crumb"><span>ATLAS</span><i>/</i><b id="crumbCurrent">Command centre</b></div>
+        <div class="top-actions"><span class="environment"><i></i> LOCAL ENVIRONMENT</span><button class="icon-button" id="helpButton" title="About Atlas">?</button><div class="top-avatar">E</div></div>
+      </header>
+      <div class="prototype-banner"><span>ⓘ</span><div><b>Local prototype — not approved for confidential material.</b> Changes are saved only in this browser. Do not enter personal data, sensitive source identities, direct access routes or harmful material.</div><button id="dismissBanner" aria-label="Dismiss notice">×</button></div>
+      <section class="view active" id="view-overview">
+        <div class="page-heading"><div><div class="eyebrow">MONDAY, 07 DECEMBER 2026 <span class="live-pill">● WORKSPACE READY</span></div><h1>Command centre<span>.</span></h1><p class="subheading">A clear view of the work, the evidence and what needs attention.</p></div><button class="primary-button" data-action="new-case">＋ New case</button></div>
+        <div class="metric-grid">
+          <article class="metric-card"><div class="metric-top"><span>ACTIVE CASES</span><span class="metric-icon">▤</span></div><strong id="metricCases">02</strong><small><span class="accent-text">+1</span> this workspace</small></article>
+          <article class="metric-card"><div class="metric-top"><span>EVIDENCE ITEMS</span><span class="metric-icon">▧</span></div><strong id="metricEvidence">08</strong><small>Across all case files</small></article>
+          <article class="metric-card"><div class="metric-top"><span>OPEN REVIEW TASKS</span><span class="metric-icon">◷</span></div><strong id="metricTasks">04</strong><small>Awaiting verification</small></article>
+          <article class="metric-card"><div class="metric-top"><span>RECORD INTEGRITY</span><span class="metric-icon">◇</span></div><strong>100<span class="unit">%</span></strong><small>Prototype data checks</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel work-panel"><div class="panel-heading"><div><span class="eyebrow">YOUR WORKSPACE</span><h2>Case operations</h2></div><button class="text-button" data-view="cases">View all ↗</button></div><div id="overviewCases" class="case-list"></div></section>
+          <section class="panel activity-panel"><div class="panel-heading"><div><span class="eyebrow">LATEST CHANGES</span><h2>Activity stream</h2></div><span class="live-label">RECENT</span></div><div id="activityList" class="activity-list"></div></section>
+        </div>
+        <section class="panel focus-panel"><div class="panel-heading"><div><span class="eyebrow">NEXT ACTIONS</span><h2>Research priorities</h2></div><span class="count-chip">03 ITEMS</span></div><div class="priority-grid"><div class="priority"><span class="priority-num">01</span><div><b>Verify source attribution</b><small>Confirm the origin and context of selected public records.</small></div><span class="priority-tag amber">IN REVIEW</span></div><div class="priority"><span class="priority-num">02</span><div><b>Complete evidence notes</b><small>Ensure each item has provenance and a confidence label.</small></div><span class="priority-tag blue">IN PROGRESS</span></div><div class="priority"><span class="priority-num">03</span><div><b>Prepare methodology update</b><small>Document limitations and outstanding uncertainties.</small></div><span class="priority-tag muted">PLANNED</span></div></div></section>
+      </section>
+      <section class="view" id="view-cases">
+        <div class="page-heading"><div><div class="eyebrow">WORKSPACE / CASES</div><h1>Case operations<span>.</span></h1><p class="subheading">Organise projects, decisions and accountable next steps.</p></div><button class="primary-button" data-action="new-case">＋ Create case</button></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="caseSearch" placeholder="Search cases…" aria-label="Search cases"></div><span class="toolbar-note">DEMO RECORDS ONLY</span></div>
+        <div id="caseGrid" class="case-grid"></div>
+      </section>
+      <section class="view" id="view-evidence">
+        <div class="page-heading"><div><div class="eyebrow">WORKSPACE / RECORDS</div><h1>Evidence ledger<span>.</span></h1><p class="subheading">A structured register for provenance, review status and confidence.</p></div><button class="primary-button" data-action="new-evidence">＋ Add record</button></div>
+        <div class="callout"><b>Evidence discipline</b><span>Keep observation separate from interpretation. Use public, non-sensitive references only in this prototype. No file uploads or direct source links are supported here.</span></div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="evidenceSearch" placeholder="Search evidence records…" aria-label="Search evidence"></div><select id="evidenceFilter" aria-label="Filter evidence"><option value="all">All statuses</option><option value="corroborated">Corroborated</option><option value="observed">Observed</option><option value="unverified">Unverified</option><option value="interpretation">Interpretation</option></select></div>
+        <div class="table-wrap"><table><thead><tr><th>RECORD</th><th>CASE</th><th>CLASSIFICATION</th><th>CONFIDENCE</th><th>UPDATED</th></tr></thead><tbody id="evidenceRows"></tbody></table></div>
+      </section>
+      <section class="view" id="view-research">
+        <div class="page-heading"><div><div class="eyebrow">WORKSPACE / ANALYSIS</div><h1>Research desk<span>.</span></h1><p class="subheading">Capture bounded research questions and separate findings from assumptions.</p></div><button class="primary-button" data-action="new-note">＋ New note</button></div>
+        <div class="research-layout"><div class="panel"><div class="panel-heading"><div><span class="eyebrow">RESEARCH REGISTER</span><h2>Working notes</h2></div></div><div id="notesList" class="notes-list"></div></div><div class="panel guidance-panel"><span class="eyebrow">RESEARCH STANDARD</span><h2>Make every claim traceable.</h2><p>Atlas uses four distinct evidence labels. They are not interchangeable and should never be collapsed into a single confidence score.</p><div class="standard-row"><b>OBSERVED</b><span>Directly seen in a documented source.</span></div><div class="standard-row"><b>CORROBORATED</b><span>Supported by independent evidence.</span></div><div class="standard-row"><b>UNVERIFIED</b><span>Not yet independently confirmed.</span></div><div class="standard-row"><b>INTERPRETATION</b><span>Analysis that goes beyond direct observation.</span></div></div></div>
+      </section>
+      <section class="view" id="view-timeline">
+        <div class="page-heading"><div><div class="eyebrow">WORKSPACE / CHRONOLOGY</div><h1>Timeline<span>.</span></h1><p class="subheading">An ordered view of documented project activity.</p></div></div>
+        <div class="panel timeline-panel"><div class="panel-heading"><div><span class="eyebrow">EVENT LOG</span><h2>Workspace chronology</h2></div></div><div id="timelineList" class="timeline-list"></div></div>
+      </section>
+      <section class="view" id="view-team">
+        <div class="page-heading"><div><div class="eyebrow">GOVERNANCE / ACCESS</div><h1>People & roles<span>.</span></h1><p class="subheading">A preview of the future team permission model.</p></div></div>
+        <div class="callout warning"><b>Access control is not active in this prototype.</b><span>These are illustrative roles only. Do not treat this page as authentication or team approval.</span></div>
+        <div class="role-grid"><article class="panel role-card"><span class="role-icon">✦</span><h3>Workspace owner</h3><p>System configuration, case oversight and access approvals.</p><span class="role-label">FULL CONTROL · PLANNED</span></article><article class="panel role-card"><span class="role-icon">⌕</span><h3>Researcher</h3><p>Research notes, case updates and evidence submissions.</p><span class="role-label">CONTRIBUTOR · PLANNED</span></article><article class="panel role-card"><span class="role-icon">✓</span><h3>Verifier</h3><p>Independent source checks and evidence classification.</p><span class="role-label">REVIEWER · PLANNED</span></article><article class="panel role-card"><span class="role-icon">▤</span><h3>Editor</h3><p>Editorial review, corrections and publication readiness.</p><span class="role-label">EDITORIAL · PLANNED</span></article></div>
+      </section>
+      <section class="view" id="view-audit">
+        <div class="page-heading"><div><div class="eyebrow">GOVERNANCE / TRACEABILITY</div><h1>Audit trail<span>.</span></h1><p class="subheading">A local record of changes made in this browser prototype.</p></div><button class="secondary-button" id="exportAudit">Export log</button></div>
+        <div class="callout"><b>Local audit only</b><span>This log can be cleared with browser data and is not tamper-resistant. Production audit records must be server-side and append-only.</span></div>
+        <div class="table-wrap"><table><thead><tr><th>EVENT</th><th>DETAIL</th><th>TIME</th></tr></thead><tbody id="auditRows"></tbody></table></div>
+      </section>
+      <section class="view" id="view-settings">
+        <div class="page-heading"><div><div class="eyebrow">GOVERNANCE / CONFIGURATION</div><h1>System settings<span>.</span></h1><p class="subheading">Prototype information, data controls and future platform settings.</p></div></div>
+        <div class="settings-grid"><div class="panel setting-card"><span class="eyebrow">PLATFORM</span><h2>Atlas OS</h2><p>Build 0.1.0 · Local prototype</p><div class="setting-line"><span>Environment</span><b>Browser only</b></div><div class="setting-line"><span>Backend connection</span><b class="amber-text">Not connected</b></div><div class="setting-line"><span>Authentication</span><b class="amber-text">Not enabled</b></div></div><div class="panel setting-card"><span class="eyebrow">DATA MANAGEMENT</span><h2>Local workspace data</h2><p>Export a copy of your prototype records or restore the starter dataset.</p><div class="setting-actions"><button class="secondary-button" id="exportData">Export workspace JSON</button><button class="danger-button" id="resetData">Restore demo data</button></div></div></div>
+      </section>
+      <footer class="footer"><span>ATLAS OS <b>0.1.0</b> · ELARUMI INVESTIGATES</span><span>BUILT FOR TRACEABLE RESEARCH <i>✳</i></span></footer>
+    </main>
+  </div>
+  <dialog id="recordDialog" class="modal"><form method="dialog" id="recordForm"><div class="modal-head"><div><span class="eyebrow" id="modalEyebrow">NEW RECORD</span><h2 id="modalTitle">Create record</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><div id="modalFields" class="modal-fields"></div><div class="modal-actions"><button class="secondary-button" value="cancel">Cancel</button><button class="primary-button" id="saveRecord" value="default">Save record</button></div></form></dialog>
+  <dialog id="aboutDialog" class="modal"><div class="modal-head"><div><span class="eyebrow">ABOUT THIS BUILD</span><h2>Atlas OS 0.1.0</h2></div><button class="icon-button" id="closeAbout">×</button></div><p>Atlas is a research operating environment designed around traceability, evidence discipline and accountable collaboration.</p><p>This build is a local interface prototype. It has no server authentication, encrypted evidence store, multi-user collaboration or production audit guarantees.</p><button class="primary-button" id="aboutOk">Understood</button></dialog>
+  <script src="./app.js"></script>
+</body>
+</html>
