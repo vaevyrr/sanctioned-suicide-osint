@@ -50,6 +50,7 @@ jobs:
           .read worker/schema.sql
           .read worker/migrations/0002_admin_audit.sql
           .read worker/migrations/0003_accounts.sql
+          .read worker/migrations/0002_research_records.sql
           PRAGMA foreign_key_check;
           SQL
 
@@ -162,8 +163,10 @@ jobs:
             npx wrangler d1 execute ibsc-applications --remote --file=migrations/0003_accounts.sql
           fi
 
+          # Idempotent additive migration for the authenticated research directory.
+          npx wrangler d1 execute ibsc-applications --remote --file=migrations/0002_research_records.sql
           npx wrangler d1 execute ibsc-applications --remote --command="PRAGMA foreign_key_check;"
-          npx wrangler d1 execute ibsc-applications --remote --command="SELECT name FROM sqlite_master WHERE type='table' AND name IN ('applications','admin_audit','accounts','auth_sessions','auth_login_limits');"
+          npx wrangler d1 execute ibsc-applications --remote --command="SELECT name FROM sqlite_master WHERE type='table' AND name IN ('applications','admin_audit','accounts','auth_sessions','auth_login_limits','research_records');"
 
       - name: Deploy Worker
         if: inputs.deploy_worker
