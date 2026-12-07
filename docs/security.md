@@ -30,3 +30,13 @@ The publication relies on GitHub Pages and third-party services such as Google F
 ## Updates
 
 Material changes to site security practices or functionality should be reflected in this notice and the publication history.
+
+## Restricted research directory
+
+The public Subdomain & Infrastructure Analysis page contains non-navigational findings only. The Research Directory is a separate page backed by the Cloudflare Worker and D1 database. API access is restricted to active, administrator-approved team accounts; the static GitHub Pages files do not contain research records.
+
+Team members sign in through the existing account API. The page stores the session token in tab-scoped session storage and sends it in an Authorization header. The Worker checks the session and team-account status on every directory request. The directory is not protected merely by its unlisted URL or its noindex setting.
+
+Records are intentionally structured without a hostname field. The API rejects direct URLs and common hostname-like values. Do not enter direct access routes, raw hostnames, personal information, private messages or harmful material. The directory is for technical observations, evidence references, dates, confidence labels and limitations.
+
+Before enabling the directory in production, apply the worker/migrations/0002_research_records.sql migration to the remote D1 database and deploy the updated Worker. Team accounts must be approved by an administrator through the existing account administration process. Do not share account passwords.
