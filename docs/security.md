@@ -7,7 +7,7 @@ permalink: /security/
 
 ## Scope
 
-This is a static GitHub Pages publication. It does not provide user accounts, authentication, file uploads, payments or a visitor database.
+The public pages are a static GitHub Pages publication. Account registration, sign-in and authenticated application/research APIs are handled separately by the Cloudflare Worker and D1 database; static files do not themselves enforce access control.
 
 ## Recruitment service
 
